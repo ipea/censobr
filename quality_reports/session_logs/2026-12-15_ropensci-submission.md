@@ -1,0 +1,54 @@
+# Session log: 2026-12-15, rOpenSci submission planning
+
+## Goal
+Submit censobr to rOpenSci software peer review. Plan: [plans/2026-12-15_ropensci-submission.md](../plans/2026-12-15_ropensci-submission.md), APPROVED rev. 2.
+
+## Key context
+- CRAN already has 1.0.0, and the Dados 2026 paper is published. rOpenSci prefers review before both.
+- Precedents: ibger #787 (approved, overlaps censobr), healthbR #751 (on hold over AI use), nomisdata #733 (closed for recent churn), datasusr #843 (under review).
+- Moving the repo to `ropensci` is not required (the not_transferred.json route). Recommend staying at `ipea`.
+- Editors pause Dec 18 to Jan 4.
+
+## Decisions / events
+- v1 plan drafted from the devguide, then sent to 3 adversarial reviewers (policy, technical, strategy) on the user's request.
+- Key claims verified directly:
+  - the tests wipe the real cache (test_z_censobr_cache.R:12,40);
+  - every R-CMD-check job sets NOT_CRAN=false;
+  - the `^tests_rafa` buildignore pattern is wrong;
+  - CITATION still says v0.4.0;
+  - censobr_prep_data has no licence;
+  - holiday pause confirmed in #835;
+  - transfer described as "usually" in #787.
+- rev. 2 incorporates the findings:
+  - run pkgcheck first;
+  - inquiry in parallel, posted early January;
+  - no API churn before submission (verbose option and showProgress rename deferred);
+  - full AI disclosure with DESIGN.md;
+  - ibger overlap;
+  - provenance, ethics and IBGE terms;
+  - test isolation.
+- Plan approved. Execution is in check-in mode and paused at Phase 0 (maintainer decisions).
+
+## Open questions
+Phase 0 items 1–5 in the plan.
+
+## Phase 1 (started after the user's go-ahead)
+- Created branch `ropensci-software-review`. Added `.github/workflows/pkgcheck.yaml` (official action, `post-to-issue: false` so nothing is posted publicly).
+- The real pkgcheck can't run locally: no ctags/global, pkgcheck not installed. Ran a local approximation instead. Baseline: [ropensci/phase1-baseline.md](../ropensci/phase1-baseline.md).
+- Result: 5 blocking fails (CONTRIBUTING, ROR, stackdump, dontrun, repostatus), all already in Phase 2. Assignment style is consistent (the regex said otherwise; the parse tree is authoritative).
+- lintr: 86% of the R/ lints are the quotes style. Added B7 (`&` → `&&` in scalar if). Styling policy left to Phase 4.
+- Still open: the Action run (needs commit + push, user consent) for coverage under the bot, unique fn names and the ctb ORCID check.
+
+## Phase 0 decisions (user, 2026-12-15)
+- Repo stays at ipea. No Ipea sign-off needed. Prep-repo licence and IBGE terms: yes (research agent started).
+- `.claude/`, CLAUDE.md, MEMORY.md stay public. The user's AI description covers optimisation, bug hunting and coverage. The repo record also shows AI audited and fixed value labels and adapted the labellers to the v0.7.0 retype. Raised with the user so the disclosure is complete.
+- Submitter @rafapereirabr, co-author @antrologos. No Herszenhut. Suggested reviewer Carol Moreno (COI check pending). 2-year commitment explained, awaiting confirmation.
+- The user did not take up the commit/push question for the pkgcheck Action. Not re-asked.
+- Carol Moreno COI cleared by user (no co-authorship with either author in 3 years, not at Ipea).
+- IBGE terms research done. I verified the key claims myself against IBGE Notas metodológicas 03/2026: controlled files are traceable, and users must not modify, share or cloud-store them, or neutralise traceability. This raises open question A (is the import's Parquet copy compliant?). Added B8 (cloud-sync warning + deletion docs).
+- User: the AI disclosure includes the label audit; the maintainer double-checked a sample of labels across dozens of variables. Drafts written: ropensci/drafts-terms-ethics-ai.md (prep LICENSE, data-terms README, ethics, AI statement).
+- User confirms IBGE policy allows converting controlled-access data to local Parquet. Open question A resolved; ethics draft updated. Suggested keeping a citable record.
+- Committed and pushed MIT LICENSE (copyright: censobr authors) to ipea/censobr_prep_data main as 1e7e2aa, with explicit user consent and no co-author line at the user's request. GitHub now detects MIT.
+- Pushed bilingual (EN/PT) data-terms section to the ipea/censobr_prep_data README, with explicit user consent. Draft §2 is now applied.
+- User confirmed the 2-year maintenance commitment.
+- User confirmed the AI-disclosure claims. Took 'AI also used in censobr_prep_data' as included and added it to the draft. Phase 0 complete.

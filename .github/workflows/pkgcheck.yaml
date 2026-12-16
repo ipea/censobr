@@ -1,0 +1,27 @@
+name: pkgcheck
+
+# rOpenSci pre-submission checks: https://github.com/ropensci-review-tools/pkgcheck-action
+
+# Cancel running jobs once a new run is triggered
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref }}
+  cancel-in-progress: true
+
+on:
+  # Manual trigger under Actions/pkgcheck
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - ropensci-software-review
+
+jobs:
+  pkgcheck:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: ropensci-review-tools/pkgcheck-action@main
+        with:
+          # Results go to the job summary only; no public issue on ipea/censobr
+          post-to-issue: false
