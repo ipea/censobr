@@ -3,6 +3,7 @@ on:
     branches:
       - main
       - dev
+      - ropensci-software-review
   pull_request:
     branches:
       - main
@@ -14,7 +15,7 @@ jobs:
   R-CMD-check:
     runs-on: ${{ matrix.config.os }}
 
-    name: ${{ matrix.config.os }} (${{ matrix.config.r }})
+    name: ${{ matrix.config.os }} (${{ matrix.config.r }})${{ matrix.config.not_cran == 'true' && ' NOT_CRAN' || '' }}
 
     strategy:
       fail-fast: false
@@ -25,6 +26,9 @@ jobs:
         - {os: ubuntu-24.04, r: 'devel', rspm: "https://packagemanager.rstudio.com/cran/__linux__/noble/latest"}
         - {os: ubuntu-24.04, r: 'release', rspm: "https://packagemanager.rstudio.com/cran/__linux__/noble/latest"}
         - {os: ubuntu-24.04, r: 'oldrel', rspm: "https://packagemanager.rstudio.com/cran/__linux__/noble/latest"}
+        # The jobs above run in CRAN mode, which skips every test, example and
+        # vignette that downloads data. This one runs them all.
+        - {os: ubuntu-24.04, r: 'release', rspm: "https://packagemanager.rstudio.com/cran/__linux__/noble/latest", not_cran: 'true'}
 
     env:
       RSPM: ${{ matrix.config.rspm }}
@@ -48,4 +52,4 @@ jobs:
       - uses: r-lib/actions/check-r-package@465b7d8e732ca3921382b1674c59bada9cbf3399 # v2.13.0
         env:
           _R_CHECK_CRAN_INCOMING_: false
-          NOT_CRAN: false
+          NOT_CRAN: ${{ matrix.config.not_cran || 'false' }}

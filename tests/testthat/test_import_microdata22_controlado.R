@@ -3,6 +3,7 @@ skip_if(Sys.getenv("TEST_ONE") != "")
 # the test moves the cache directory, and set_censobr_cache_dir() records the
 # path in a config file outside tempdir(), which CRAN does not allow
 testthat::skip_on_cran()
+testthat::skip_if_offline()
 testthat::skip_if_not_installed("arrow")
 
 

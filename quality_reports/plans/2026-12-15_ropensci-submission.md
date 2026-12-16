@@ -106,8 +106,8 @@ breaking change**, to keep churn low (the nomisdata lesson).
 
 | # | Change |
 |---|---|
-| C1 | Add offline tests for the core paths: small fixture Parquet files in `tests/testthat/fixtures` and/or mocked downloads (`httptest2` or `local_mocked_bindings` on `download_file`). Add `skip_if_offline()` to network tests. Put the GB-scale downloads behind an opt-in env var (`CENSOBR_LONG_TESTS`). |
-| C2 | Add one NOT_CRAN=true job to the R-CMD-check matrix. Today all 5 jobs run with `NOT_CRAN: false`, so they run no tests, examples or vignettes. |
+| C1 | **Decision 2026-12-16: justify, don't fix.** No fixtures. Done: `skip_if_offline()` on 17 network test files, `T` → `TRUE`. CRAN-mode coverage is 3.76% (labellers are 82% of lines) vs 99% full mode. Justification drafted in `ropensci/anticipated.md` §1. |
+| C2 | Done: one `NOT_CRAN=true` job added to `R-CMD-check.yaml`; workflow also triggers on `ropensci-software-review`. |
 | C3 | Re-run pkgcheck. Target: no red crosses, and coverage under the bot of at least 75%. |
 
 **D. Docs that make the case: README, vignettes, AI**

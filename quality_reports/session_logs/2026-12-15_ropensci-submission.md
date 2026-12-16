@@ -74,3 +74,11 @@ Phase 0 items 1–5 in the plan.
 - B8: "Your obligations…" section in import_microdata22 docs; cloud-sync warning in set_censobr_cache_dir.
 - New offline tests: tests/testthat/test_internal_helpers.R (warning class + muffling, user agent, option, mocked request).
 - User edited the import_microdata22() docs (obligations folded into the description; cloud warning kept only in set_censobr_cache_dir()). NEWS bullet adjusted. Removed 10 line-ending-only modifications left by a sed pass. Docs regenerated; 2B committed at the user's request.
+
+## Phase 2C (tests and CI)
+- 2B committed as 3398ddf.
+- CRAN-mode coverage measured locally: 3.76% (256/6802 lines). add_labels_* are 81.7% of lines; 20.6% excluding them. Full mode is 99.07% (Codecov).
+- Asked the user about fixtures. **Decision: justify, don't fix.** No fixture data ships. The draft justification is in ropensci/anticipated.md §1.
+- C1 (reduced): skip_if_offline() added to 17 network test files; na.rm=T → TRUE.
+- C2: NOT_CRAN=true job in R-CMD-check.yaml; the workflow now also runs on ropensci-software-review.
+- At the user's request, the coverage justification now covers data volume: 42 files, 6.49 GB, 17 >100 MB, 5 >500 MB, max 822 MB.
