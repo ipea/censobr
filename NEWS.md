@@ -1,3 +1,15 @@
+# censobr (development version)
+
+**Breaking changes**
+
+* censobr now requires R >= 4.4.0 (previously R >= 4.1.0).
+
+**Minor changes**
+
+* `citation("censobr")` now lists the article published in *Dados* (2026) and the current package version, and reminds users to also cite IBGE as the source of the data.
+* DESCRIPTION now identifies IBGE as the producer of the census data and links to its data files, and adds Ipea's ROR identifier.
+* New contributing guide and code of conduct (the rOpenSci Code of Conduct), including a statement on the use of generative AI in the package's development.
+
 # censobr v1.0.0
 
 * New data release [v1.0.0](https://github.com/ipea/censobr_prep_data/releases/tag/v1.0.0), 

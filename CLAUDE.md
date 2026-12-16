@@ -6,7 +6,7 @@ familiar {dplyr} verbs.
 **Maintainer:** Rafael H. M. Pereira (aut, cre) · **Authors:** Rogério J. Barbosa (aut);
 Diego Rabatone Oliveira, Neal Richardson (ctb) · **Copyright/funding:** Ipea
 **Repo:** https://github.com/ipea/censobr · **Site:** https://ipea.github.io/censobr/
-**Branch:** main · **Version:** 0.6.0.999 (dev) · **Language:** English (NEWS, roxygen, vignettes, messages)
+**Branch:** main · **Version:** 1.0.0 (on CRAN; rOpenSci review prep on branch `ropensci-software-review`) · **Language:** English (NEWS, roxygen, vignettes, messages)
 
 ---
 
@@ -126,8 +126,8 @@ censobr/
 ├── DESCRIPTION / NAMESPACE       # Metadata / GENERATED exports (never hand-edit NAMESPACE)
 ├── NEWS.md                       # User-facing changelog (bump per release)
 ├── cran-comments.md              # CRAN notes — justify every remaining NOTE here
-├── R/                            # Source: 6 read_*, 3 docs, 3 cache fns + utils/onLoad
-├── tests/testthat/               # 16 test files; tests/tests_rafa/ is scratch (Rbuildignored)
+├── R/                            # Source: 6 read_*, 3 docs, 3 cache fns, import_microdata22 + utils/onLoad
+├── tests/testthat/               # 21 test files; tests/tests_rafa/ is scratch (Rbuildignored)
 ├── man/                          # GENERATED .Rd — edit roxygen in R/
 │   └── roxygen/templates/        # 9 shared @template blocks (year, cache, columns, verbose, ...)
 ├── vignettes/                    # censobr, census_tracts_data, documentation, larger_than_memory
@@ -211,7 +211,7 @@ there if ever needed.
 
 ---
 
-## Exported functions (12)
+## Exported functions (13)
 
 | Family | Functions |
 |---|---|
@@ -219,6 +219,7 @@ there if ever needed.
 | Census tracts | `read_tracts()` |
 | Documentation | `data_dictionary()` `questionnaire()` `interview_manual()` |
 | Cache | `censobr_cache()` `set_censobr_cache_dir()` `get_censobr_cache_dir()` |
+| Controlled-access data | `import_microdata22()` (2022 sample microdata obtained from IBGE; never downloaded or redistributed) |
 
 All `read_*()` share the `year`, `columns`, `add_labels`, `as_data_frame`, `showProgress`, `cache`,
 `verbose` roxygen `@template`s in `man/roxygen/templates/` — check those before adding a parameter
@@ -227,6 +228,11 @@ with the same shape.
 ---
 
 ## Pipeline of each function
+
+> **STALE (flagged 2026-12-15):** this section predates v1.0.0. Known drift: `read_population()`
+> now has a live `merge_households` argument and covers 2022; years come from `censobr_years()`
+> (`R/availability.R`), not hard-coded vectors; most line numbers have moved. **Verify every
+> claim below against the source before acting on it.**
 
 Line references are to the current source; re-check them after refactors.
 

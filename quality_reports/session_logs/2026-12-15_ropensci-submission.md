@@ -52,3 +52,12 @@ Phase 0 items 1–5 in the plan.
 - Pushed bilingual (EN/PT) data-terms section to the ipea/censobr_prep_data README, with explicit user consent. Draft §2 is now applied.
 - User confirmed the 2-year maintenance commitment.
 - User confirmed the AI-disclosure claims. Took 'AI also used in censobr_prep_data' as included and added it to the draft. Phase 0 complete.
+
+## Phase 2A (repo hygiene and metadata): done, uncommitted
+- A1: removed bash.exe.stackdump; `.Rbuildignore` `^tests_rafa` → `^tests/tests_rafa$` (scratch no longer ships, verified in the built tarball); `*.stackdump` gitignored.
+- A2: Ipea ROR 02d3hy418 (verified via the ROR API); Description names IBGE and links https://ftp.ibge.gov.br/Censos/ (www.ibge.gov.br returns 403 to bots, which would break the CRAN URL check).
+- A3: CITATION now has the Dados article (DOI …006, the PT original; …006x is the EN version) plus the package manual with meta$Version, and a header asking users to cite IBGE. Avoided `%||%` (base R only from 4.4; the package supports R >= 4.1).
+- A4: .github/CONTRIBUTING.md (hand-written, includes the AI statement and AI policy for contributors); .github/CODE_OF_CONDUCT.md points to rOpenSci's CoC (EN/PT).
+- A5: CLAUDE.md header facts fixed (1.0.0, 13 exports incl. import_microdata22, 21 test files). The pipeline section is flagged STALE rather than rewritten.
+- Local checks now pass except dontrun (B2), repostatus (D1), ctb ORCID (waiting on the Action), and left_assign (false positive, see Phase 1).
+- User decision: keep `%||%` in CITATION and require R >= 4.4.0 (DESCRIPTION Depends). Added a NEWS dev section (breaking: R floor; plus the 2A changes). CI oldrel is 4.5.3, so no matrix change is needed.
