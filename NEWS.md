@@ -18,6 +18,11 @@
   * typo fixes in its messages.
 * `set_censobr_cache_dir()` documentation warns against cloud-synced cache folders when using controlled-access data.
 * The test suite now runs in temporary cache and config directories, so running it no longer deletes or changes the user's censobr cache.
+* Documentation:
+  * the README has new sections on the data and its provenance, the controlled-access 2022 microdata, and data ethics and privacy, an expanded comparison with related packages (including {ibger}, {sidrar}, {PNADcIBGE}, {datazoom.social} and {basedosdados}), and a note on the use of generative AI;
+  * the `microdata_2022` vignette now explains users' obligations under IBGE's terms and how to delete the imported data;
+  * new `DESIGN.md` explaining the package's main design decisions;
+  * the package options `censobr.keep_old_cache` and `censobr.useragent` are documented in `?censobr`.
 
 # censobr v1.0.0
 

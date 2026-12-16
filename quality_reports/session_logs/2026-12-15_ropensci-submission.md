@@ -82,3 +82,17 @@ Phase 0 items 1–5 in the plan.
 - C1 (reduced): skip_if_offline() added to 17 network test files; na.rm=T → TRUE.
 - C2: NOT_CRAN=true job in R-CMD-check.yaml; the workflow now also runs on ropensci-software-review.
 - At the user's request, the coverage justification now covers data volume: 42 files, 6.49 GB, 17 >100 MB, 5 >500 MB, max 822 MB.
+- 2C committed as fa786ff and pushed at the user's request. R-CMD-check (incl. NOT_CRAN job) and a fresh pkgcheck run started on fa786ff; the old pkgcheck run was cancelled by the concurrency group.
+
+## Phase 2D (README and docs): implemented, uncommitted
+- D1: lifecycle stable, repostatus Active, pkgcheck badge.
+- D2/D3: README "About the data" + "Data provenance" (links censobr_prep_data, Decreto 8.777, cite IBGE, link to prep-repo data terms).
+- D4: overlap rewritten: ibger, sidrar, PNADcIBGE, datazoom.social, basedosdados (all verified on CRAN 2026-12-16), geobr, microdadosBrasil.
+- D5: README "Controlled-access microdata of the 2022 census" + "Data ethics and privacy"; vignette microdata_2022 gains "Your obligations under IBGE's terms" + "Deleting the imported data".
+- D6: README AI note → CONTRIBUTING; new DESIGN.md (7 decisions, Rbuildignored). Corrected my invented DuckDB rationale to match R/merge_household.R.
+- ?censobr: Options section (keep_old_cache, useragent); "data data" typo fixed.
+- D7: NEWS bullets. urlchecker: all 75 URLs OK.
+
+### 2026-12-16 — first pkgcheck run (fa786ff) and NOT_CRAN job
+- Both failed on one test: `test_set_censobr_cache_dir.R:30` found the emigration file twice (`TRUE TRUE`). Cause: the 2B sandbox cache lives under `tempdir()`, and the test set its custom cache to `tempdir()` and listed it recursively. Fix: the test uses its own `withr::local_tempdir()`, resets the cache dir with `withr::defer()`, and asserts exactly one match. Passes locally (sandboxed env vars). Otherwise 803 pass: the B1 sandbox works in CI.
+- pkgcheck also reported: coverage failed (consequence of the failing test, so no bot coverage figure yet); "no continuous integration checks" (probably because the run was on a non-default branch; re-check after the next run); a broken URL in README.md (fa786ff README; the 2D README passes urlchecker locally); 4 ctb without ORCID (Souza, Oliveira, Richardson, Svab); goodpractice: long functions (add_labels_*), unused internal fns (R/cache.R:111 + 12), one `expect_equal(typeof())`, missing `@noRd` tags. goodpractice items go to Phase 4.

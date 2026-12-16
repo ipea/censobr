@@ -6,12 +6,24 @@
 \alias{censobr-package}
 \title{censobr: Download Data from Brazil's Population Census}
 \description{
-Download data data from Brazil's population Census.
+Download data from Brazil's population Census.
 }
 \section{Usage}{
 
 Please check the vignettes and data documentation on the
 \href{https://ipea.github.io/censobr/}{website}.
+}
+
+\section{Options}{
+
+censobr reads these options, set with \code{\link[=options]{options()}}:
+\itemize{
+\item \code{censobr.keep_old_cache}: if \code{TRUE}, files from previous data releases are
+kept in the cache instead of being deleted when new data are downloaded.
+Default \code{FALSE}.
+\item \code{censobr.useragent}: the user agent sent with every download. Defaults to
+\code{"censobr/<version> (+https://github.com/ipea/censobr)"}.
+}
 }
 
 \seealso{

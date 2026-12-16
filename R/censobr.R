@@ -1,10 +1,18 @@
 #' censobr: Download Data from Brazil's Population Census
 #'
-#' Download data data from Brazil's population Census.
+#' Download data from Brazil's population Census.
 #'
 #' @section Usage:
 #' Please check the vignettes and data documentation on the
 #' [website](https://ipea.github.io/censobr/).
+#'
+#' @section Options:
+#' censobr reads these options, set with [options()]:
+#' - `censobr.keep_old_cache`: if `TRUE`, files from previous data releases are
+#'   kept in the cache instead of being deleted when new data are downloaded.
+#'   Default `FALSE`.
+#' - `censobr.useragent`: the user agent sent with every download. Defaults to
+#'   `"censobr/<version> (+https://github.com/ipea/censobr)"`.
 #'
 #' @docType package
 #' @name censobr
