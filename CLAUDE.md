@@ -276,7 +276,7 @@ error — if the download fails.
 9. **Add labels** — `:82-86` → `add_labels_population()` (`R/add_labels_population.R:3-446`).
    Recodes categorical variables to Portuguese via `case_when()`, guarded per variable by
    `if ('V0601' %in% cols)` against the column list captured at `:14`.
-10. **1960 warning** — `:89-91`. A base `warning()` explaining that the 1960 microdata combines two
+10. **1960 warning** — `warning_1960_microdata()` (classed `cli_warn`), explaining that the 1960 microdata combines two
     IBGE releases (25% sample + 1.27% sub-sample); see the `1960_census_section` `@template`.
 11. **Return** — `:94-97`. `as_data_frame = TRUE` triggers `dplyr::collect(df)` — **the only point
     where data enters memory** (except the merge path, below). Otherwise the lazy Dataset is returned.
@@ -292,8 +292,9 @@ error — if the download fails.
 - **Steps 8 and 9 are order-dependent.** Columns are selected *before* labels are applied, and the
   labeller only touches variables still present. Selecting a narrow `columns` set silently skips
   labelling for everything dropped — no warning.
-- **The 1960 warning ignores `verbose`.** Every other message in the pipeline is gated on it; this
-  one fires even with `verbose = FALSE`.
+- **The 1960 warning ignores `verbose` — deliberately.** It is a data-validity *warning*, not a
+  message (like the 2022 not-imported warning). It is raised by `warning_1960_microdata()`
+  (`R/utils.R`) with class `censobr_warning_1960`, so users can muffle it by class. Don't gate it on `verbose`.
 - **`assert_string(add_labels, pattern = "pt")` is a regex match**, not equality — `"ptbr"` passes
   both asserts, then silently skips the `lang == 'pt'`-guarded labelling block
   (`R/add_labels_population.R:27`) — no error, no labels.

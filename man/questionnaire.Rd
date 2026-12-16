@@ -44,4 +44,9 @@ library(censobr)
 questionnaire(year = 2010, type = 'long', showProgress = FALSE)
 \dontshow{\}) # examplesIf}
 }
-\concept{Questionnaire}
+\seealso{
+Other Census documentation:
+\code{\link[=data_dictionary]{data_dictionary()}},
+\code{\link[=interview_manual]{interview_manual()}}
+}
+\concept{Census documentation}

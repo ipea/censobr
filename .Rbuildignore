@@ -1,6 +1,7 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^\.github$
+^\.git$
 ^tests/tests_rafa$
 ^data_prep
 ^CRAN-SUBMISSION$

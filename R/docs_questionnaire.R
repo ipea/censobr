@@ -17,7 +17,7 @@
 #'         session is interactive, the file is also opened and the path is
 #'         returned invisibly.
 #' @export
-#' @family Questionnaire
+#' @family Census documentation
 #' @examplesIf identical(tolower(Sys.getenv("NOT_CRAN")), "true")
 #' library(censobr)
 #'

@@ -30,7 +30,7 @@ add_labels_population <- function(
   }
 
   # YEAR 2022 ------------------------------------------------------------------
-  if (year == 2022 & lang == 'pt') {
+  if (year == 2022 && lang == 'pt') {
     # NOTE: variable names follow the CD2022 PESS layout (Controlled Access).
     # Every block below checks var %in% cols first, so this same function
     # works on the Public Access layout too -- variables that only exist in
@@ -1014,7 +1014,7 @@ add_labels_population <- function(
   }
 
   # YEAR 2010 ------------------------------------------------------------------
-  if (year == 2010 & lang == 'pt') {
+  if (year == 2010 && lang == 'pt') {
     # RELACAO DE PARENTESCO OU DE CONVIVENCIA COM A PESSOA RESPONSAVEL PELO DOMICILIO
     if ('V0502' %in% cols) {
       arrw <- dplyr::mutate(
@@ -1591,7 +1591,7 @@ add_labels_population <- function(
   }
 
   # YEAR 2000----------------------------------------------------------------
-  if (year == 2000 & lang == 'pt') {
+  if (year == 2000 && lang == 'pt') {
     # NOTE: labels transcribed from the 'Population' sheet of the 2000 microdata
     # dictionary, `data_dictionary(2000, "microdata")`. Where that sheet spells a
     # category as "<short label>: <long explanation>" (V0408, V0411-V0413, V0414,
@@ -2103,7 +2103,7 @@ add_labels_population <- function(
   }
 
   # YEAR 1960 ------------------------------------------------------------------
-  if (year == 1960 & lang == 'pt') {
+  if (year == 1960 && lang == 'pt') {
     # NOTE: labels transcribed from the 1960 population dictionary,
     # `data_dictionary(1960, "population")`, normalised to sentence case as in
     # the other blocks. Unlike 2000/2010, the 1960 codes are stored as integers,
@@ -2593,7 +2593,7 @@ add_labels_population <- function(
   }
 
   # YEAR 1970 ------------------------------------------------------------------
-  if (year == 1970 & lang == 'pt') {
+  if (year == 1970 && lang == 'pt') {
     # NOTE: labels transcribed from the 1970 population dictionary, normalised to
     # sentence case and cross-checked against the 1970 sample questionnaire
     # (CD 1.01, `questionnaire(1970)`); where the two disagree the comment on the
@@ -3146,7 +3146,7 @@ add_labels_population <- function(
   }
 
   # YEAR 1980 ------------------------------------------------------------------
-  if (year == 1980 & lang == 'pt') {
+  if (year == 1980 && lang == 'pt') {
     # NOTE: labels transcribed from the 1980 microdata dictionary
     # (`data_dictionary(1980, "population")` / `1980_dictionary_microdata.xlsx`,
     # both sheets), normalised to sentence case and cross-checked against the
@@ -4135,7 +4135,7 @@ add_labels_population <- function(
   }
 
   # YEAR 1991 ------------------------------------------------------------------
-  if (year == 1991 & lang == 'pt') {
+  if (year == 1991 && lang == 'pt') {
     # NOTE: labels transcribed from the 1991 microdata dictionary
     # (`data_dictionary(1991, "population")` / `1991_dictionary_microdata.xlsx`,
     # both sheets), normalised to sentence case and cross-checked against the

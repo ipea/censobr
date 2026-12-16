@@ -21,6 +21,12 @@ Set custom directory for caching files from the censobr package. The user
 only needs to run this function once. This set directory is persistent across
 R sessions.
 }
+\details{
+If you import the 2022 controlled-access microdata with \code{\link[=import_microdata22]{import_microdata22()}},
+do not set the cache directory inside a cloud-synced or shared folder (e.g.
+Dropbox, OneDrive, Google Drive or a network drive): IBGE's terms of use do not
+allow these data to be kept where others can reach them.
+}
 \examples{
 \dontshow{if (identical(tolower(Sys.getenv("NOT_CRAN")), "true")) withAutoprint(\{ # examplesIf}
 

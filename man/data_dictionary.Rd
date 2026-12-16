@@ -60,6 +60,7 @@ data_dictionary(
 }
 \seealso{
 Other Census documentation:
-\code{\link[=interview_manual]{interview_manual()}}
+\code{\link[=interview_manual]{interview_manual()}},
+\code{\link[=questionnaire]{questionnaire()}}
 }
 \concept{Census documentation}

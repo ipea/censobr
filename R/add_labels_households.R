@@ -30,7 +30,7 @@ add_labels_households <- function(
   }
 
   # YEAR 2022 ------------------------------------------------------------------
-  if (year == 2022 & lang == 'pt') {
+  if (year == 2022 && lang == 'pt') {
     # NOTE: variable names follow the CD2022 DOMI layout (Controlled Access).
     # Every block below checks var %in% cols first, so this same function
     # works on the Public Access layout too -- variables that only exist in
@@ -336,7 +336,7 @@ add_labels_households <- function(
   }
 
   # YEAR 2010 ------------------------------------------------------------------
-  if (year == 2010 & lang == 'pt') {
+  if (year == 2010 && lang == 'pt') {
     # Private vs collective household
     if ('V4001' %in% cols) {
       arrw <- mutate(
@@ -580,7 +580,7 @@ add_labels_households <- function(
   }
 
   # YEAR 2000----------------------------------------------------------------
-  if (year == 2000 & lang == 'pt') {
+  if (year == 2000 && lang == 'pt') {
     # REGIAO METROPOLITANA
     if ('V1004' %in% cols) {
       arrw <- mutate(
@@ -866,7 +866,7 @@ add_labels_households <- function(
   } # nocov end
 
   # YEAR 1960 ------------------------------------------------------------------
-  if (year == 1960 & lang == 'pt') {
+  if (year == 1960 && lang == 'pt') {
     # NOTE: labels transcribed from the 1960 households dictionary,
     # `data_dictionary(1960, "households")`, normalised to sentence case as in
     # the other blocks and identical to the household variables of the 1960
@@ -1080,7 +1080,7 @@ add_labels_households <- function(
   }
 
   # YEAR 1970 ------------------------------------------------------------------
-  if (year == 1970 & lang == 'pt') {
+  if (year == 1970 && lang == 'pt') {
     # NOTE: labels transcribed from the 1970 households dictionary,
     # `data_dictionary(1970, "households")`, identical to the household
     # variables of the 1970 block in add_labels_population() (see there for
@@ -1244,7 +1244,7 @@ add_labels_households <- function(
   }
 
   # YEAR 1980 ------------------------------------------------------------------
-  if (year == 1980 & lang == 'pt') {
+  if (year == 1980 && lang == 'pt') {
     # NOTE: labels transcribed from the 'households' sheet of the 1980
     # microdata dictionary (`data_dictionary(1980, "households")` /
     # `1980_dictionary_microdata.xlsx`), normalised to sentence case and
@@ -1493,7 +1493,7 @@ add_labels_households <- function(
   }
 
   # YEAR 1991 ------------------------------------------------------------------
-  if (year == 1991 & lang == 'pt') {
+  if (year == 1991 && lang == 'pt') {
     # NOTE: labels transcribed from the 'households' sheet of the 1991
     # microdata dictionary (`data_dictionary(1991, "households")` /
     # `1991_dictionary_microdata.xlsx`), normalised to sentence case and

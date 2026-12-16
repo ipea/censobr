@@ -9,6 +9,15 @@
 * `citation("censobr")` now lists the article published in *Dados* (2026) and the current package version, and reminds users to also cite IBGE as the source of the data.
 * DESCRIPTION now identifies IBGE as the producer of the census data and links to its data files, and adds Ipea's ROR identifier.
 * New contributing guide and code of conduct (the rOpenSci Code of Conduct), including a statement on the use of generative AI in the package's development.
+* Downloads now identify censobr in the HTTP user agent (`censobr/<version>`), which can be changed with `options(censobr.useragent = "...")`, and retry transient server errors up to 3 times.
+* The 1960 warning of `read_population()` and `read_households()` now has class `censobr_warning_1960`, so it can be muffled specifically. It is still a warning, so it is not silenced by `verbose = FALSE`.
+* `import_microdata22()`:
+  * deletes the `csv` files extracted to a temporary directory once the import finishes, so no copy of the controlled-access data is left behind;
+  * its documentation now explains that the Parquet copy is a local working copy, how to delete the imported data, and reminds users of IBGE's *Termo de Compromisso de Confidencialidade e Responsabilidade*;
+  * its example is now run in checks (with `@examplesIf`) and restores the user's cache directory afterwards;
+  * typo fixes in its messages.
+* `set_censobr_cache_dir()` documentation warns against cloud-synced cache folders when using controlled-access data.
+* The test suite now runs in temporary cache and config directories, so running it no longer deletes or changes the user's censobr cache.
 
 # censobr v1.0.0
 

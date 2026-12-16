@@ -73,9 +73,9 @@ read_households <- function(year,
   }
 
   # 1960 warning
-  if(year==1960){
-    warning("This version of the 1960 microdata was compiled by {censobr} from two different releases elaborated by IBGE. The data was processed to ensure consistency and new variables added. See the documentation.")
-    }
+  if (year == 1960) {
+    warning_1960_microdata()
+  }
 
   ### output format
   if (isTRUE(as_data_frame)) { return( dplyr::collect(df) )

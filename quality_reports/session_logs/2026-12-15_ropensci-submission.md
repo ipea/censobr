@@ -61,3 +61,16 @@ Phase 0 items 1–5 in the plan.
 - A5: CLAUDE.md header facts fixed (1.0.0, 13 exports incl. import_microdata22, 21 test files). The pipeline section is flagged STALE rather than rewritten.
 - Local checks now pass except dontrun (B2), repostatus (D1), ctb ORCID (waiting on the Action), and left_assign (false positive, see Phase 1).
 - User decision: keep `%||%` in CITATION and require R >= 4.4.0 (DESCRIPTION Depends). Added a NEWS dev section (breaking: R floor; plus the 2A changes). CI oldrel is 4.5.3, so no matrix change is needed.
+
+## Phase 2B (safety and correctness): implemented, uncommitted
+- 2A committed as f91ad3c. The user kept `%||%` in CITATION and set R >= 4.4.
+- B1: tests/testthat/setup.R points R_USER_CACHE_DIR / R_USER_CONFIG_DIR at a temp dir via withr + teardown_env(); CENSOBR_TEST_CACHE opts into a reusable test cache. The NOT_CRAN=true verification run (two destructive test files) was BLOCKED by the auto-mode classifier and is waiting on the user.
+- B2: \dontrun → @examplesIf (NOT_CRAN); the example saves and restores the cache dir.
+- B3: checkmate asserts on zip_path, on.exit(unlink(temp)), "\\.csv$" regex (ignore.case), typos fixed, explicit invisible(NULL).
+- B4: censobr_user_agent() (option censobr.useragent) + req_retry(max_tries = 3) in download_file().
+- B5: warning_1960_microdata() with class censobr_warning_1960 (cli_warn); CLAUDE.md gotcha rewritten. Mistake caught: the helper was inserted under warning_microdata22_not_imported's roxygen block, which deleted its Rd. Fixed.
+- B6: questionnaire → "Census documentation"; import_microdata22 → "Controlled-access data" (pkgdown group renamed too).
+- B7: 29 scalar if() `&` → `&&` across 8 files.
+- B8: "Your obligations…" section in import_microdata22 docs; cloud-sync warning in set_censobr_cache_dir.
+- New offline tests: tests/testthat/test_internal_helpers.R (warning class + muffling, user agent, option, mocked request).
+- User edited the import_microdata22() docs (obligations folded into the description; cloud warning kept only in set_censobr_cache_dir()). NEWS bullet adjusted. Removed 10 line-ending-only modifications left by a sed pass. Docs regenerated; 2B committed at the user's request.

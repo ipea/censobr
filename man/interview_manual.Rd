@@ -42,6 +42,7 @@ interview_manual(
 }
 \seealso{
 Other Census documentation:
-\code{\link[=data_dictionary]{data_dictionary()}}
+\code{\link[=data_dictionary]{data_dictionary()}},
+\code{\link[=questionnaire]{questionnaire()}}
 }
 \concept{Census documentation}

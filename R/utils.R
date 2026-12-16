@@ -26,6 +26,24 @@ download_is_incomplete <- function(actual, expected, encoding) {
   return(FALSE)
 }
 
+#' User agent sent with every download
+#'
+#' @return String. `getOption("censobr.useragent")` if set, otherwise
+#'   `"censobr/<version> (+https://github.com/ipea/censobr)"`.
+#'
+#' @keywords internal
+censobr_user_agent <- function() {
+  ua <- getOption("censobr.useragent")
+  if (is.null(ua)) {
+    ua <- paste0(
+      "censobr/", utils::packageVersion("censobr"),
+      " (+https://github.com/ipea/censobr)"
+    )
+  }
+  checkmate::assert_string(ua, min.chars = 1)
+  ua
+}
+
 #' Download file from url
 #'
 #' @param file_url String. A url.
@@ -67,12 +85,16 @@ download_file <- function(
   cache_message(local_file, cache, verbose)
 
   # this is necessary to silence download message when reading local file
-  if (file.exists(local_file) & isTRUE(cache)) {
+  if (file.exists(local_file) && isTRUE(cache)) {
     return(local_file)
   }
 
-  # download file
+  # download file. The user agent identifies censobr to the server (it can be
+  # changed with options(censobr.useragent = "...")), and transient server
+  # errors (429, 503) are retried
   req <- httr2::request(file_url)
+  req <- httr2::req_user_agent(req, censobr_user_agent())
+  req <- httr2::req_retry(req, max_tries = 3)
   if (isTRUE(showProgress)) {
     req <- httr2::req_progress(req)
   }
@@ -250,25 +272,25 @@ cache_message <- function(
   if (isTRUE(verbose)) {
     ## if file already exists
     # YES cache
-    if (file.exists(local_file) & isTRUE(cache)) {
+    if (file.exists(local_file) && isTRUE(cache)) {
       cli::cli_alert_info('Reading data cached locally.')
     }
 
     # NO cache
-    if (file.exists(local_file) & isFALSE(cache)) {
+    if (file.exists(local_file) && isFALSE(cache)) {
       cli::cli_alert_info('Overwriting data cached locally.')
     }
 
     ## if file does not exist yet
     # YES cache
-    if (!file.exists(local_file) & isTRUE(cache)) {
+    if (!file.exists(local_file) && isTRUE(cache)) {
       cli::cli_alert_info(
         'Downloading data and storing it locally for future use.'
       )
     }
 
     # NO cache
-    if (!file.exists(local_file) & isFALSE(cache)) {
+    if (!file.exists(local_file) && isFALSE(cache)) {
       cli::cli_alert_info(
         "Downloading data. Setting 'cache = TRUE' is strongly recommended to speed up future use. File will be stored locally at: {dir_name}"
       )
@@ -397,6 +419,32 @@ error_missing_datasets <- function(d) {
   )
 } # nocov end
 
+
+#' Warn that the 1960 microdata combine two IBGE releases
+#'
+#' A warning, not a message, because it concerns the validity of the data, so
+#' it is not silenced by `verbose = FALSE`. It has class
+#' `censobr_warning_1960`, so users can muffle it specifically, e.g. with
+#' `withCallingHandlers(..., censobr_warning_1960 = function(w) invokeRestart("muffleWarning"))`.
+#'
+#' @param call Environment used to attribute the warning to the `read_` function
+#'        the user called, and not to this helper.
+#'
+#' @return Called for its side effect of signalling a warning.
+#'
+#' @keywords internal
+warning_1960_microdata <- function(call = rlang::caller_env()) {
+  cli::cli_warn(
+    c(
+      "This version of the 1960 microdata was compiled by {.pkg censobr} from two
+      different releases elaborated by IBGE.",
+      "i" = "The data was processed to ensure consistency and new variables
+             were added. See the documentation."
+    ),
+    class = "censobr_warning_1960",
+    call = call
+  )
+}
 
 #' Warning when the 2022 microdata have not been imported yet
 #'

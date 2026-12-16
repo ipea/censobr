@@ -14,7 +14,7 @@ add_labels_families <- function(arrw,
   cols <- names(arrw)
 
   # YEAR 2022 ------------------------------------------------------------------
-  if (year == 2022 & lang == 'pt') {
+  if (year == 2022 && lang == 'pt') {
     # NOTE: variable names follow the CD2022 FAMI layout (Controlled Access).
     # Every block below checks var %in% cols first, so this same function
     # works on the Public Access layout too -- variables that only exist in
@@ -202,7 +202,7 @@ add_labels_families <- function(arrw,
 
 
   # YEAR 2000 ------------------------------------------------------------------
-  if(year == 2000 & lang == 'pt'){ # nocov start
+  if(year == 2000 && lang == 'pt'){ # nocov start
 
     # REGIAO METROPOLITANA
     if ('V1004' %in% cols) {

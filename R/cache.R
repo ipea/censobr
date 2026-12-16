@@ -17,6 +17,11 @@ get_config_cache_file <- function() { # nocov start
 #' only needs to run this function once. This set directory is persistent across
 #' R sessions.
 #'
+#' If you import the 2022 controlled-access microdata with [import_microdata22()],
+#' do not set the cache directory inside a cloud-synced or shared folder (e.g.
+#' Dropbox, OneDrive, Google Drive or a network drive): IBGE's terms of use do not
+#' allow these data to be kept where others can reach them.
+#'
 #' @param path String. The path to an existing directory. It defaults to
 #'        `path = NULL`, to use the default directory
 #' @template verbose
@@ -166,7 +171,7 @@ censobr_cache <- function(list_files = TRUE,
   checkmate::assert_character(delete_file, null.ok = TRUE)
   checkmate::assert_logical(verbose, null.ok = FALSE)
 
-  if(isFALSE(list_files) & isTRUE(print_tree)) {
+  if(isFALSE(list_files) && isTRUE(print_tree)) {
     cli::cli_abort("The parameter 'print_tree' can only be TRUE if list_files = TRUE")
   }
 
@@ -256,7 +261,7 @@ censobr_cache <- function(list_files = TRUE,
     }
 
     # print dir as a tree
-    if(isTRUE(print_tree) & dir.exists(cache_dir)){
+    if(isTRUE(print_tree) && dir.exists(cache_dir)){
       fs::dir_tree(cache_dir)
     }
   }

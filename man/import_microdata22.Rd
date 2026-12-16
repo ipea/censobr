@@ -49,16 +49,24 @@ in the cache directory even if censobr  updates to a new data release.
 This means you only need to import the data \strong{once}. Nonetheless, we
 strongly recommend you \strong{store the original \code{.zip} from IBGE somewhere safe}
 in case you need to import that data again.
+
+The conversion to Parquet is a local working copy for your own analysis; the
+original zip from IBGE is not modified. The extracted \code{csv} files are deleted
+when the import finishes. To delete the imported data from your cache, run
+\code{censobr_cache(delete_file = "controlado")}. See IBGE's \emph{Notas metodológicas
+03/2026} on the statistical confidentiality of the 2022 census microdata.
+Remember  that to use the controlled-access microdata you must follow the
+\emph{Termo de Compromisso de Confidencialidade e Responsabilidade} from IBGE you
+must have signed.
 }
 \examples{
-\dontrun{
+\dontshow{if (identical(tolower(Sys.getenv("NOT_CRAN")), "true")) withAutoprint(\{ # examplesIf}
+# use a temporary cache dir, so this example does not touch your real cache
+old_cache_dir <- censobr::get_censobr_cache_dir()
+censobr::set_censobr_cache_dir(fs::path_temp("censobr_example"), verbose = FALSE)
 
-# **pointing to a temp cache dir just so this example does not overite cache**
-temp_cache_dir <- fs::path_temp("temp_example")
-censobr::set_censobr_cache_dir(temp_cache_dir)
-
-# path to fake zip file
-# **the real zip file has to be requested from IBGE beforehand**
+# path to a fake zip file shipped with the package, with the same structure
+# as the real one. **The real zip file has to be requested from IBGE**
 path_to_zip <- system.file(
   "extdata/microdata_2022_controlado_fake.zip",
   package = "censobr"
@@ -70,9 +78,8 @@ censobr::import_microdata22(zip_path = path_to_zip)
 # check files in cache dir
 censobr::censobr_cache()
 
-# set cache back to original dir
-censobr::set_censobr_cache_dir(path = NULL)
+# restore your previous cache dir
+censobr::set_censobr_cache_dir(old_cache_dir, verbose = FALSE)
+\dontshow{\}) # examplesIf}
 }
-
-}
-\concept{Support function}
+\concept{Controlled-access data}
