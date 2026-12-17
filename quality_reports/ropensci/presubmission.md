@@ -177,7 +177,7 @@ For the 2022 census, IBGE releases the full sample microdata only under controll
 
 1. **Repository location.** We would like censobr to stay in the `ipea` GitHub organisation, alongside {geobr} and our other packages, rather than be transferred to rOpenSci. We will adopt the rOpenSci Code of Conduct (already done in `.github/CODE_OF_CONDUCT.md`). Is that acceptable?
 2. **Data hosted outside the package.** The data files are published as releases of a separate repository, [ipea/censobr_prep_data](https://github.com/ipea/censobr_prep_data) (MIT licence for the code, terms of use for the data in its README). The package pins one data release, and the cache is versioned by that release. Is the review scope the package only, or should we expect reviewers to look at the data pipeline as well?
-3. **Test coverage in CRAN mode.** Almost all of the code acts on downloaded census files (42 files, about 6.5 GB, the largest 822 MB). Our tests run on the real data and are skipped on CRAN, so pkgcheck reports low coverage when it runs the tests in CRAN mode. With `NOT_CRAN=true` the same tests cover 99% of the code ([Codecov](https://app.codecov.io/gh/ipea/censobr)), and CI runs them on every push in a dedicated job. Download failures are tested offline with mocked responses. We would like to know whether this is acceptable, or whether you would expect offline fixtures.
+3. **Tests need the network.** Almost all of the code acts on downloaded census files (42 files, about 6.5 GB, the largest 822 MB), so the tests run on the real data. They are skipped on CRAN, and run on every push in CI. With network access, pkgcheck reports 99.1% coverage. Download failures are also tested offline, with mocked responses. We mention this in case the bot's environment cannot reach GitHub Releases, which would make the coverage figure look very low.
 4. **A package already on CRAN.** censobr has been on CRAN since 2023 and is at version 1.0.0. While preparing this inquiry we made some changes (contributing guide, code of conduct, safer tests, documentation of data provenance and ethics), all listed in NEWS.md. The API has not changed.
 
 ## Use of Generative AI
@@ -202,8 +202,8 @@ The package design, the API, the data pipeline and the data-release policy were 
 
 - **Category.** Only "data retrieval" is ticked, as planned. "geospatial data" would invite a spatial
   review the package does not need.
-- **Questions to editors.** Items 1–3 are the ones most likely to change how the review is run;
-  asking now avoids surprises in the full submission. Item 4 answers in advance the "recent churn"
+- **Questions to editors.** Items 1–2 are the ones most likely to change how the review is run;
+  asking now avoids surprises in the full submission. Item 3 explains the coverage figure in advance; item 4 answers in advance the "recent churn"
   concern raised for another package (nomisdata, #733).
 - **AI section.** Same facts as the confirmed statement in `drafts-terms-ethics-ai.md` §4 and in
   CONTRIBUTING.md. Keep them identical: a mismatch between the two is the first thing an editor

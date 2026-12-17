@@ -6,6 +6,8 @@
 
 ## 1. Test coverage reported by pkgcheck vs Codecov
 
+**Update 2026-12-17:** the pkgcheck Action (run 49944592528, commit `4ffa46f`) runs the tests with network access and reports **99.1% coverage**, in line with Codecov. The low CRAN-mode figure below only matters if the bot's environment cannot reach GitHub Releases. Keep the draft text in reserve for that case; the inquiry now mentions it in one paragraph only.
+
 **Decision (maintainer, 2026-12-16):** justify the gap. No offline fixtures.
 
 **Facts, measured locally on the `ropensci-software-review` branch, commit `3398ddf`:**
@@ -40,7 +42,7 @@
 > records with the package. We are happy to discuss adding small offline fixtures if reviewers
 > think they would add value.
 
-**Still to check:** the pkgcheck Action's own coverage figure, from run 49700760464 or a re-run. Replace "about 4% locally" with the bot's number.
+**Checked:** the pkgcheck Action reports 99.1% (run 49944592528). "About 4% locally" refers to CRAN mode only and stays as is.
 
 ---
 
