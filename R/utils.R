@@ -220,20 +220,34 @@ open_censobr_data <- function(dataset, year, showProgress, cache, verbose) {
 #' Safely use arrow to open a Parquet file
 #'
 #' This function handles some failure modes, including if the Parquet file is
-#' corrupted.
+#' corrupted. A corrupted downloaded file is removed, so the next call
+#' downloads it again. A corrupted controlled-access file (`*controlado*`) is
+#' never removed: it cannot be downloaded, only imported again from the IBGE
+#' zip file with [import_microdata22()].
 #'
 #' @param filename A local Parquet file
-#' @return An `arrow::Dataset`
+#' @return An `arrow::Dataset`, or `invisible(NULL)` if the file cannot be
+#'   opened.
 #'
 #' @keywords internal
 arrow_open_dataset <- function(filename) {
-  # nocov start
-
   tryCatch(
     arrow::open_dataset(filename),
     error = function(e) {
-      # remove the corrupted file so the next call downloads it again, and
       # fail gracefully instead of throwing (CRAN policy)
+      if (grepl("controlado", basename(filename), fixed = TRUE)) {
+        # controlled-access data come from the user's IBGE zip file and
+        # cannot be downloaded again, so censobr never deletes them
+        cli::cli_alert_danger(paste0(
+          "The controlled-access file in the censobr cache seems to be ",
+          "corrupted: {.file {filename}}. It has not been removed. Please ",
+          "import it again from the zip file you obtained from IBGE with ",
+          "{.run censobr::import_microdata22()}."
+        ))
+        return(invisible(NULL))
+      }
+
+      # remove the corrupted file so the next call downloads it again
       unlink(filename)
       msg <- paste(
         "The file cached locally seems to be corrupted, and has been removed.",
@@ -245,7 +259,7 @@ arrow_open_dataset <- function(filename) {
       return(invisible(NULL))
     }
   )
-} # nocov end
+}
 
 #' Message when caching file
 #'

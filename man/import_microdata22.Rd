@@ -55,7 +55,7 @@ original zip from IBGE is not modified. The extracted \code{csv} files are delet
 when the import finishes. To delete the imported data from your cache, run
 \code{censobr_cache(delete_file = "controlado")}. See IBGE's \emph{Notas metodológicas
 03/2026} on the statistical confidentiality of the 2022 census microdata.
-Remember  that to use the controlled-access microdata you must follow the
+Remember that to use the controlled-access microdata you must follow the
 \emph{Termo de Compromisso de Confidencialidade e Responsabilidade} from IBGE you
 must have signed.
 }

@@ -17,6 +17,7 @@
   * its example is now run in checks (with `@examplesIf`) and restores the user's cache directory afterwards;
   * typo fixes in its messages.
 * `set_censobr_cache_dir()` documentation warns against cloud-synced cache folders when using controlled-access data.
+* A corrupted controlled-access 2022 file in the cache is no longer deleted. censobr now keeps it and asks the user to import it again with `import_microdata22()`, because these files cannot be downloaded. Corrupted downloaded files are still removed so that the next call downloads them again.
 * The test suite now runs in temporary cache and config directories, so running it no longer deletes or changes the user's censobr cache.
 * Documentation:
   * the README has new sections on the data and its provenance, the controlled-access 2022 microdata, and data ethics and privacy, an expanded comparison with related packages (including {ibger}, {sidrar}, {PNADcIBGE}, {datazoom.social} and {basedosdados}), and a note on the use of generative AI;

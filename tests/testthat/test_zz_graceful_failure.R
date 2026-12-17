@@ -154,6 +154,24 @@ test_that("a corrupted cached file fails gracefully and is removed", {
 })
 
 
+test_that("a corrupted controlled-access file fails gracefully and is kept", {
+
+  # *controlado* files come from the user's IBGE zip file and cannot be
+  # downloaded again, so censobr must never delete them, even when corrupted.
+  # The message must point to import_microdata22(), not to a new download.
+  dir <- withr::local_tempdir()
+  corrupt <- file.path(dir, "2022_population.controlado_v1.0.0.parquet")
+  writeLines("this is not a parquet file", corrupt)
+
+  testthat::expect_message(
+    out <- arrow_open_dataset(corrupt),
+    "import_microdata22"
+  )
+  testthat::expect_null( out )
+  testthat::expect_true( file.exists(corrupt) )
+})
+
+
 # NOTE: the read_*() variant of the corrupted-cache test is deliberately NOT
 # included here. It would have to write a corrupt file into the user's real cache
 # directory, at the exact path a real data file occupies. If the unlink() then

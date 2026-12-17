@@ -35,7 +35,7 @@
 #' when the import finishes. To delete the imported data from your cache, run
 #' `censobr_cache(delete_file = "controlado")`. See IBGE's *Notas metodológicas
 #' 03/2026* on the statistical confidentiality of the 2022 census microdata.
-#' Remember  that to use the controlled-access microdata you must follow the
+#' Remember that to use the controlled-access microdata you must follow the
 #' *Termo de Compromisso de Confidencialidade e Responsabilidade* from IBGE you
 #' must have signed.
 #'

@@ -46,11 +46,141 @@
 
 ## 2. Deferred items (from plan Phase 2, "Deferred to review feedback")
 
-To be drafted in this file:
-- `censobr.verbose` option
-- `showProgress` naming
-- labeller size (5,677 lines)
-- `import_*` vs `read_*` naming
-- failed downloads returning `invisible(NULL)` rather than a classed condition
-- integrity checks on cache hits
-- codemeta
+These are design choices a reviewer may question. We have not changed them before submission,
+because each would alter the user-facing interface of a package that is already on CRAN. For
+each one: the likely question, how censobr behaves today (checked against the code on
+`ropensci-software-review`, 2026-12-16), why we kept it, and what we would do if reviewers ask.
+
+### 2.1 A package-wide `censobr.verbose` option
+
+**Likely question:** users must pass `verbose = FALSE` to every call; why no global option?
+
+**Today:** the exported functions take a `verbose = TRUE` argument. The two options censobr reads are
+`censobr.keep_old_cache` and `censobr.useragent`, documented in `?censobr`. The documentation
+functions open a file only when `verbose = TRUE` *and* `interactive()`; otherwise they return
+the path invisibly (`R/data_dictionary.R`, `R/docs_questionnaire.R`,
+`R/docs_interview_manual.R`).
+
+**Draft answer:**
+
+> We agree this would be convenient. It is not a one-line change in censobr, because `verbose`
+> also decides whether the documentation functions open the downloaded file. A global option
+> would therefore change what those functions do, not only what they print. If reviewers think
+> it is worthwhile, we would add `verbose = getOption("censobr.verbose", TRUE)` as the default
+> in all exported functions, document it in `?censobr`, and keep the per-call argument.
+
+**Effort if requested:** small. One default per exported function, the shared `verbose` roxygen template, a NEWS entry.
+
+### 2.2 `showProgress` is camelCase
+
+**Likely question:** the rOpenSci guide recommends snake_case arguments
+(`show_progress`).
+
+**Today:** `showProgress` appears in all six `read_*()` functions and the three documentation
+functions. The name follows the convention of the sibling package geobr, which censobr users
+often use together, and has been in the public API since the first CRAN release.
+
+**Draft answer:**
+
+> Renaming would break existing user code for a cosmetic gain, and censobr deliberately shares
+> this argument name with geobr. If reviewers prefer, we would add `show_progress` and keep
+> `showProgress` as a deprecated alias for at least one release, using
+> `lifecycle::deprecate_warn()`, so no existing script breaks without warning.
+
+**Effort if requested:** moderate. Nine functions, a shared roxygen template, deprecation tests,
+and adding `lifecycle` to Imports.
+
+### 2.3 Size of the value labellers
+
+**Likely question:** `R/add_labels_population.R` is 5,677 lines; goodpractice also flags the
+`add_labels_*` functions as too long. Could the labels be data rather than code?
+
+**Today:** the five labellers total 8,424 lines (population 5,677; households 1,882;
+families 387; emigration 253; mortality 225). Each is a sequence of `dplyr::case_when()`
+recodes, guarded per variable, applied lazily to the Arrow Dataset so labelling does not pull
+the data into memory.
+
+**Draft answer:**
+
+> The labellers are long because the censuses have many categorical variables, not because the
+> logic is complex: each block maps codes to the labels in IBGE's data dictionary. We kept them
+> as code so that each label can be read next to the variable it belongs to and checked against
+> the dictionary, which is how we audited them (see `DESIGN.md`). Moving them into lookup tables
+> joined lazily on the Arrow Dataset is a reasonable alternative, and we would consider it as a
+> separate refactor, with tests that the labelled output is unchanged.
+
+**Note:** the labellers are also why CRAN-mode coverage is low (§1). They account for most of
+the lines and can only be tested on downloaded data.
+
+### 2.4 `import_microdata22()` vs `read_*()` naming
+
+**Likely question:** why a different verb?
+
+**Today:** `import_microdata22()` reads the zip file a user obtained from IBGE under the
+controlled-access agreement, converts it to Parquet, and stores it in the censobr cache. It
+returns `invisible(NULL)`. The `read_*()` functions then use that file automatically for 2022
+(`open_censobr_data()` in `R/utils.R` checks for the controlled-access file first, and falls
+back to the public sample with a warning).
+
+**Draft answer:**
+
+> The verb is different on purpose. `read_*()` functions return data and can be called many
+> times. `import_microdata22()` is a one-off setup step with a side effect (it writes a file
+> to the cache) and returns nothing. After it runs, users go on reading the 2022 data with the
+> same `read_*()` functions they use for every other census. We think a distinct name makes that
+> difference clear.
+
+### 2.5 Failed downloads return `invisible(NULL)` instead of an error
+
+**Likely question:** a failure that returns `NULL` can go unnoticed in a script; why not an
+error, or at least a classed condition?
+
+**Today:** `download_file()` (`R/utils.R`) retries up to three times, then, on an HTTP error,
+a network error, or an incomplete file, deletes the partial file, prints a `cli_alert_danger()`
+message saying what went wrong, and returns `invisible(NULL)`. The `read_*()` functions pass
+the `NULL` on. This follows CRAN's policy that packages using internet resources should fail
+gracefully with an informative message rather than error, so that checks do not fail when the
+server is unreachable. It is tested offline with mocked responses
+(`tests/testthat/test_zz_graceful_failure.R`).
+
+**Draft answer:**
+
+> This is a deliberate choice to comply with CRAN's policy for packages that use internet
+> resources. We see the downside: in a pipeline, a `NULL` may surface later as a confusing
+> error. If reviewers prefer, we could signal the failure as a classed warning (for example
+> `censobr_download_failed`) in addition to the message, so users can catch it with
+> `tryCatch()` or turn it into an error, without changing the `NULL` return that CRAN relies on.
+
+**Effort if requested:** small. One helper, tests for the class.
+
+### 2.6 No integrity check on cache hits
+
+**Likely question:** a cached file is reused without checking it; what if it is corrupt?
+
+**Today:** on download, censobr compares the file size with the server's `content-length` when
+the response is not compressed, and rejects files under 5 kB. On a cache hit the file is
+reused without a check. If Arrow cannot open it, `arrow_open_dataset()` (`R/utils.R`) deletes
+it, tells the user to run the function again, and returns `invisible(NULL)`.
+
+**Draft answer:**
+
+> A corrupt cached file is detected when Arrow opens it, deleted, and downloaded again on the
+> next call. We did not add checksums on every cache hit, because hashing files of up to 822 MB
+> each time they are read would make every call noticeably slower. If reviewers think it is
+> worth it, we could publish checksums with each data release and verify them once after
+> download.
+
+**Found while drafting this, fixed 2026-12-16 (uncommitted):** `arrow_open_dataset()` used to
+delete a corrupt **controlled-access** 2022 file too, and told the user to run the function again
+"to download it", but that file cannot be downloaded. It now keeps `*controlado*` files and points
+the user to `import_microdata22()`; tested in `tests/testthat/test_zz_graceful_failure.R`.
+
+### 2.7 codemeta
+
+**Likely question:** rOpenSci packages usually include a `codemeta.json`.
+
+**Today:** there is no `codemeta.json` in the repository.
+
+**Plan:** generate it with `codemetar::write_codemeta()` after acceptance, or before submission
+if the bot asks, and add it to `.Rbuildignore`. No reviewer argument needed; this is a
+to-do, not a design choice.
