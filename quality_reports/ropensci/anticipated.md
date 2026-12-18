@@ -172,7 +172,7 @@ it, tells the user to run the function again, and returns `invisible(NULL)`.
 > worth it, we could publish checksums with each data release and verify them once after
 > download.
 
-**Found while drafting this, fixed 2026-12-16 (uncommitted):** `arrow_open_dataset()` used to
+**Found while drafting this, fixed 2026-12-16 (commit `a68fb51`):** `arrow_open_dataset()` used to
 delete a corrupt **controlled-access** 2022 file too, and told the user to run the function again
 "to download it", but that file cannot be downloaded. It now keeps `*controlado*` files and points
 the user to `import_microdata22()`; tested in `tests/testthat/test_zz_graceful_failure.R`.
@@ -186,3 +186,55 @@ the user to `import_microdata22()`; tested in `tests/testthat/test_zz_graceful_f
 **Plan:** generate it with `codemetar::write_codemeta()` after acceptance, or before submission
 if the bot asks, and add it to `.Rbuildignore`. No reviewer argument needed; this is a
 to-do, not a design choice.
+
+## 3. Function names shared with other packages
+
+**Source:** pkgcheck (run 49963100144) lists three exported names that also exist elsewhere on
+CRAN: `data_dictionary()` (pacta.loanbook, nadaverse), `questionnaire()` (iai, support.CEs) and
+`read_population()` (aopdata).
+
+**Draft answer:**
+
+> We kept these names. `read_population()` has been in the public API since censobr 0.1.0
+> (2023) and `data_dictionary()` and `questionnaire()` since 0.2.0; they appear in the
+> vignettes and in users' scripts, and renaming them would break that code for little gain.
+> Three of the four packages behind `data_dictionary()` and `questionnaire()` (pacta.loanbook,
+> iai, support.CEs) work in unrelated domains. nadaverse is closer: it browses microdata
+> catalogs through the 'NADA' API.
+> Users who load both can call
+> `censobr::data_dictionary()`. `aopdata` is also an Ipea package from the same team; its `read_population()`
+> returns population counts on a spatial grid (derived from the census), not census
+> microdata. Users who load both can call `censobr::read_population()`. If reviewers prefer,
+> we can add prefixed aliases (e.g. `census_`) and soft-deprecate the current names with
+> `lifecycle::deprecate_soft()`, without breaking existing code.
+
+## 4. lintr and goodpractice findings
+
+**Source:** pkgcheck's goodpractice section and a local `lintr::lint_package()` run
+(2026-12-17, default linters, `tests/tests_rafa/` and `data_prep/` excluded: 6,066 lints).
+
+**Fixed in Phase 4:**
+
+- Removed the unused internal `using_default_censobr_cache_dir()` (`R/cache.R`).
+- Removed dead locals: `datasets_available` in `questionnaire()` and `file_name`/`dir_name`
+  in `cache_message()`.
+- Added `fixed = TRUE` where the pattern is a literal string (`R/utils.R`,
+  `R/data_dictionary.R`, `R/import_microdata22_controlado.R`). In `data_dictionary()` this
+  also fixes a regex `.` that matched any character in `gsub(".pdf", ...)`.
+- `dataset %in% c("microdata")` is now `dataset == "microdata"`.
+- Tests: `anyNA()`, `anyDuplicated()`, `grep(value = TRUE)` and `expect_length()` where flagged.
+
+**Kept, with reasons:**
+
+| Finding | Why kept |
+|---|---|
+| 4,801 `quotes_linter` (single quotes), plus whitespace/brace/indentation lints | Style only. Reformatting ~8,000 lines would bury the review diff in noise. |
+| Long and complex functions (`add_labels_*`, cyclomatic 334 for population) | See §2.3. They are flat lookup tables, one `case_when()` per variable, not branching logic. |
+| 400+ lines over 80 characters | Mostly IBGE label strings in the labellers and cli messages; splitting them hurts searchability. |
+| "Duplicate argument", `R/utils.R:482` | False positive: two `"i"` bullets in a `cli::cli_abort()` message vector, which cli renders in order. |
+| "Single-quote package names in Title/Description" | False positive: 'Arrow' and 'dplyr' are already quoted. The check matches "arrow" and "dplyr" inside the two URLs. |
+| `paste(x, collapse = ", ")` → `toString()` | Style; the `collapse` is explicit and some messages use `" "`. |
+| `c(2010)` in `.censobr_availability` | Kept so the entry reads the same as its multi-year siblings. |
+| `object_usage_linter`: "no visible global function" / "assigned but may not be used" | False positives: the helpers are internal functions, and the locals are used through cli's `{var}` interpolation. |
+| `censobr:::` in tests, `expect_true(x > y)`, `expect_equal` vs `expect_identical` | Test style; the assertions are correct. We will move them to the dedicated expectations if reviewers ask. |
+| Items in `tests/tests_rafa/` (`setwd()`, empty arguments, unreachable code) | A personal scratch folder, `.Rbuildignore`d and not part of the package or the test suite. |

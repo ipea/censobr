@@ -173,7 +173,7 @@ open_censobr_data <- function(dataset, year, showProgress, cache, verbose) {
 
   if (year == 2022) {
     # check first if controlled-access data is available in cache
-    file_name <- gsub("_v", ".controlado_v", file_name)
+    file_name <- gsub("_v", ".controlado_v", file_name, fixed = TRUE)
 
     local_file <- fs::path(
       get_censobr_cache_dir(),
@@ -277,10 +277,7 @@ cache_message <- function(
 ) {
   # nocov start
 
-  #  local_file <- 'C:\\Users\\user\\AppData\\Local/R/cache/R/censobr_v0.1/2010_deaths.parquet'
-
-  # name of local file
-  file_name <- basename(local_file[1])
+  # used by the cli message below, through {dir_name}
   dir_name <- dirname(local_file[1])
 
   if (isTRUE(verbose)) {

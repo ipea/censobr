@@ -53,7 +53,6 @@ questionnaire <- function(year,
   if (missing(type) || is.null(type)) { error_arg_not_declared('type', data_sets) }
   checkmate::assert_string(type)
   if (isFALSE(type %in% data_sets)) {
-    datasets_available <- paste(data_sets, collapse = ", ")
     cli::cli_abort(
       "Questionnaire currently only available for the types: {data_sets}.",
       call = rlang::caller_env()

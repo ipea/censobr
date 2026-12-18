@@ -356,7 +356,7 @@ explicitly (`:115`); the other two return the value of `utils::browseURL()`.
   back to the default. Every download resolves its destination through this.
 - **`censobr_cache(list_files, print_tree, delete_file, verbose)`** — `R/cache.R:158-263`. Lists
   recursively from the cache **root** (`:177`), so files from *all* data releases are visible.
-  `delete_file` is a `grepl()` **pattern**, not an exact name (`:206-213`) — it deletes every match.
+  `delete_file` takes **exact file names** (one or more), never a pattern (changed 2026-12-17; it used to be a `grepl()` pattern).
   Two values are **keywords, not patterns** (`:192`): `"all"` unlinks the whole cache dir (`:216`),
   and `"old"` calls `delete_old_cache_dirs()` (`:195`).
 

@@ -100,3 +100,17 @@ Phase 0 items 1–5 in the plan.
 - Fixed: arrow_open_dataset() keeps corrupt *controlado* files and points to import_microdata22(); new offline test; NEWS bullet. Uncommitted.
 - Drafted quality_reports/ropensci/presubmission.md from the official template B (fetched via gh). Merge to main before posting: DESIGN.md, CONTRIBUTING.md and .claude/ are only on the review branch.
 - 2026-12-17: CI on 4ffa46f all green (6 R-CMD-check jobs incl. NOT_CRAN; pkgcheck success, "Your package is in great shape!"). pkgcheck: CI detected, coverage 99.1%, 0 errors / 0 warnings. Remaining: 4 ctb ORCIDs; 3 function names shared with other packages (data_dictionary, questionnaire, read_population); goodpractice style items for Phase 4. The duplicate-argument flag at R/utils.R:468 is a false positive (two cli "i" bullets). Updated anticipated.md §1 and inquiry item 3.
+
+## 2026-12-17: Phase 4 (self-review), in progress
+
+- CI on 65b444c: pkgcheck and all 6 R-CMD-check jobs green.
+- lintr (6,066 lints, 4,801 quotes) + urlchecker (all OK) + pkgcheck goodpractice triaged. Fixed
+  real items (unused internal fn, dead locals, fixed = TRUE, c() single arg, 4 test idioms);
+  the rest justified in anticipated.md §4. Added §3 (shared function names).
+- **Mistake caught by the independent reviewer agent:** removing `dir_name` from `cache_message()`
+  broke the `cache = FALSE` download message (cli interpolates `{dir_name}`). Restored; offline
+  test of all branches added. Lesson: before deleting "unused" locals, grep for `{var}` in cli strings.
+- Mock review written to quality_reports/ropensci/self-review.md (16 comments); quick doc fixes
+  applied (set_censobr_cache_dir docs/example, Arrow Dataset wording). Behaviour items still open.
+- 2026-12-17: censobr_cache() returns paths invisibly; version 1.0.0.9000. Session-only cache option (censobr.cache_dir) deferred by user.
+- 2026-12-17: user decided censobr_cache(delete_file) matches exact names only (no regex). Done + tests + NEWS breaking change; CLAUDE.md line updated.

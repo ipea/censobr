@@ -32,9 +32,11 @@
 #'
 #' The conversion to Parquet is a local working copy for your own analysis; the
 #' original zip from IBGE is not modified. The extracted `csv` files are deleted
-#' when the import finishes. To delete the imported data from your cache, run
-#' `censobr_cache(delete_file = "controlado")`. See IBGE's *Notas metodológicas
-#' 03/2026* on the statistical confidentiality of the 2022 census microdata.
+#' when the import finishes. To delete the imported data from your cache, pass
+#' the exact names of these files to `censobr_cache(delete_file = ...)`; the
+#' vignette `vignette("microdata_2022", package = "censobr")` shows how. See
+#' IBGE's *Notas metodológicas 03/2026* on the statistical confidentiality of
+#' the 2022 census microdata.
 #' Remember that to use the controlled-access microdata you must follow the
 #' *Termo de Compromisso de Confidencialidade e Responsabilidade* from IBGE you
 #' must have signed.
@@ -128,7 +130,7 @@ import_microdata22 <- function(zip_path, verbose = TRUE) {
     }
 
     # detect files
-    tbl_files <- tempfiles[grepl(i, tempfiles)]
+    tbl_files <- tempfiles[grepl(i, tempfiles, fixed = TRUE)]
 
     tbl_name <- switch(
       i,

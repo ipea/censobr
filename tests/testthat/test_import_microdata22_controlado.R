@@ -157,9 +157,9 @@ test_that("the schemas cover every column of their table", {
   for (i in seq_len(nrow(tables))) {
     sch <- schemas[[tables$censo[i]]]
     testthat::expect_s3_class(sch, "Schema")
-    testthat::expect_equal(length(sch$names), tables$ncol[i])
+    testthat::expect_length(sch$names, tables$ncol[i])
     # no column may be left untyped
-    testthat::expect_false(any(duplicated(sch$names)))
+    testthat::expect_identical(anyDuplicated(sch$names), 0L)
   }
 })
 

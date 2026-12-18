@@ -87,7 +87,7 @@ The first time the user runs a function, **{censobr}** will download the file an
 
 ## Larger-than-memory Data
 
-Microdata of Brazilian census are often be too big to load in users' RAM memory. To avoid this problem, **{censobr}** will by default return an [Arrow table](https://arrow.apache.org/docs/r/articles/arrow.html#tabular-data-in-arrow), which can be analyzed like a regular `data.frame` using the `dplyr` package without loading the full data to memory.
+Microdata of Brazilian census are often too big to load in users' RAM memory. To avoid this problem, **{censobr}** will by default return an [Arrow Dataset](https://arrow.apache.org/docs/r/articles/arrow.html#tabular-data-in-arrow), which can be analyzed like a regular `data.frame` using the `dplyr` package without loading the full data to memory.
 
 
 More info in the package [vignette](https://ipea.github.io/censobr/).

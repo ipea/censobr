@@ -22,11 +22,12 @@ get_config_cache_file <- function() { # nocov start
 #' Dropbox, OneDrive, Google Drive or a network drive): IBGE's terms of use do not
 #' allow these data to be kept where others can reach them.
 #'
-#' @param path String. The path to an existing directory. It defaults to
-#'        `path = NULL`, to use the default directory
+#' @param path String. The path to an existing directory. Use `path = NULL` to
+#'        go back to the default directory.
 #' @template verbose
 #'
-#' @return A message pointing to the directory where censobr files are cached.
+#' @return The path to the cache directory, invisibly. Called for its side
+#'         effect of recording that path for future sessions.
 #'
 #' @export
 #'
@@ -34,12 +35,18 @@ get_config_cache_file <- function() { # nocov start
 #'
 #' @examplesIf identical(tolower(Sys.getenv("NOT_CRAN")), "true")
 #'
+#' # keep the current setting, to restore it at the end
+#' old_dir <- get_censobr_cache_dir()
+#'
 #' # Set custom cache directory
 #' tempd <- tempdir()
 #' set_censobr_cache_dir(path = tempd)
 #'
-#' # back to default path
+#' # back to the default path
 #' set_censobr_cache_dir(path = NULL)
+#'
+#' # restore the previous setting
+#' set_censobr_cache_dir(path = old_dir)
 #'
 set_censobr_cache_dir <- function(path,
                                   verbose = TRUE) {
@@ -104,26 +111,6 @@ get_censobr_cache_dir <- function() {
   return(cache_dir)
 }
 
-#' Check if user is using the default cache dir of censobr
-#'
-#' @return TRUE or FALSE
-#' @keywords internal
-using_default_censobr_cache_dir <- function(){ # nocov start
-
-  # default dir
-  deafault_dir <- get_default_cache_dir()
-
-  # current cache cir
-  config_file <- get_config_cache_file()
-  if (fs::file_exists(config_file)) {
-    cache_dir <- readLines(config_file)
-    cache_dir <- fs::path_norm(cache_dir)
-  }
-
-  check <- dirname(deafault_dir) == cache_dir
-  return(check)
-} # nocov end
-
 #' Manage cached files from the censobr package
 #'
 #' @param list_files Logical. Whether to print a message with the address of all
@@ -131,12 +118,14 @@ using_default_censobr_cache_dir <- function(){ # nocov start
 #' @param print_tree Logical. Whether the cache files should be printed in a
 #'        tree-like format. This parameter only works if `list_files = TRUE`.
 #'        Defaults to `FALSE`.
-#' @param delete_file String. The file name or a string pattern that matches the
-#'        file path of a file cached locally and which should be deleted.
+#' @param delete_file Character. The exact name of one or more cached files to
+#'        delete, including the extension, e.g. `"2010_mortality_v1.0.0.parquet"`.
+#'        Names are matched exactly, not as patterns, so a partial name deletes
+#'        nothing. Run `censobr_cache()` to see the names of the cached files.
 #'        Defaults to `NULL`, so that no file is deleted. Two values are read as
-#'        keywords rather than as patterns: `delete_file = "all"` deletes all of
-#'        the cached files, and `delete_file = "old"` deletes only the files
-#'        cached from previous data releases.
+#'        keywords: `delete_file = "all"` deletes all of the cached files, and
+#'        `delete_file = "old"` deletes only the files cached from previous data
+#'        releases.
 #' @template verbose
 #'
 #' @details
@@ -149,16 +138,17 @@ using_default_censobr_cache_dir <- function(){ # nocov start
 #' `import_microdata22()` are never deleted automatically, because
 #' censobr cannot download them again.
 #'
-#' @return A message indicating which file exist and/or which ones have been
-#'         deleted from the local cache directory.
+#' @return Invisibly, a character vector with the paths of the files still in
+#'         the cache directory, after any deletion. It is empty if the cache is
+#'         empty. Messages list the cached files and report what was deleted.
 #' @export
 #' @family Cache data
 #' @examplesIf identical(tolower(Sys.getenv("NOT_CRAN")), "true")
 #' # list all files cached
 #' censobr_cache(list_files = TRUE)
 #'
-#' # delete particular file
-#' censobr_cache(delete_file = '2010_deaths')
+#' # delete a particular file, by its exact name
+#' censobr_cache(delete_file = '2010_mortality_v1.0.0.parquet')
 #'
 censobr_cache <- function(list_files = TRUE,
                           print_tree = FALSE,
@@ -168,7 +158,8 @@ censobr_cache <- function(list_files = TRUE,
   # check inputs
   checkmate::assert_logical(list_files, any.missing = FALSE, len = 1)
   checkmate::assert_logical(print_tree, any.missing = FALSE, len = 1)
-  checkmate::assert_character(delete_file, null.ok = TRUE)
+  checkmate::assert_character(delete_file, any.missing = FALSE, min.len = 1,
+                              null.ok = TRUE)
   checkmate::assert_logical(verbose, null.ok = FALSE)
 
   if(isFALSE(list_files) && isTRUE(print_tree)) {
@@ -185,15 +176,14 @@ censobr_cache <- function(list_files = TRUE,
 
   if (length(files)==0) {
     if (isTRUE(verbose)) { cli::cli_alert_info("Cache directory is currently empty.") }
-    return(character(0))
+    return(invisible(character(0)))
   }
 
   # if wants to dele file
   # delete_file = "2_families.parquet"
   if (!is.null(delete_file)) {
 
-    # "all" and "old" are keywords, not file patterns, so a cache path that
-    # happens to contain either word is not matched as a file below
+    # "all" and "old" are keywords, not file names
     keyword <- identical(delete_file, "all") || identical(delete_file, "old")
 
     # Delete files cached from previous data releases
@@ -201,24 +191,31 @@ censobr_cache <- function(list_files = TRUE,
       delete_old_cache_dirs(verbose = verbose)
     }
 
-    # IF file does not exist, print message
-    if (isFALSE(keyword) && !any(grepl(delete_file, files))) {
-      if (isTRUE(verbose)){
-        cli::cli_alert_warning("The file {delete_file} is not cached.")
-        }
-    }
+    # delete files by their exact name. Names are not used as patterns, because
+    # a pattern such as "2010" or "population" would delete far more files than
+    # the user meant, including controlled-access microdata that cannot be
+    # downloaded again
+    if (isFALSE(keyword)) {
+      to_delete <- files[basename(files) %in% delete_file]
+      not_cached <- setdiff(delete_file, basename(files))
 
-    # IF file exists, delete file
-    if (isFALSE(keyword) && any(grepl(delete_file, files))) {
-      f <- files[grepl(delete_file, files)]
-      unlink(f, recursive = TRUE)
-      if (isTRUE(verbose)) {
-        cli::cli_alert_success("The file {delete_file} has been removed.")
+      if (length(to_delete) > 0) {
+        unlink(to_delete, force = TRUE)
+        if (isTRUE(verbose)) {
+          removed <- basename(to_delete)
+          cli::cli_alert_success("Removed {.file {removed}}.")
         }
+      }
+
+      if (length(not_cached) > 0 && isTRUE(verbose)) {
+        cli::cli_alert_warning(
+          "Not cached: {.file {not_cached}}. Use the exact file name, as listed by {.run censobr::censobr_cache()}."
+        )
+      }
     }
 
     # Delete ALL file
-    if (delete_file=='all') {
+    if (identical(delete_file, 'all')) {
 
       # arrow memory-maps the Parquet files it has open, and Windows refuses to
       # remove a file that is still mapped. Collecting the datasets the user no
@@ -265,6 +262,8 @@ censobr_cache <- function(list_files = TRUE,
       fs::dir_tree(cache_dir)
     }
   }
+
+  return(invisible(files))
 }
 
 

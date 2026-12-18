@@ -52,9 +52,11 @@ in case you need to import that data again.
 
 The conversion to Parquet is a local working copy for your own analysis; the
 original zip from IBGE is not modified. The extracted \code{csv} files are deleted
-when the import finishes. To delete the imported data from your cache, run
-\code{censobr_cache(delete_file = "controlado")}. See IBGE's \emph{Notas metodológicas
-03/2026} on the statistical confidentiality of the 2022 census microdata.
+when the import finishes. To delete the imported data from your cache, pass
+the exact names of these files to \code{censobr_cache(delete_file = ...)}; the
+vignette \code{vignette("microdata_2022", package = "censobr")} shows how. See
+IBGE's \emph{Notas metodológicas 03/2026} on the statistical confidentiality of
+the 2022 census microdata.
 Remember that to use the controlled-access microdata you must follow the
 \emph{Termo de Compromisso de Confidencialidade e Responsabilidade} from IBGE you
 must have signed.

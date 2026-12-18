@@ -183,7 +183,7 @@ The first time the user runs a function, **{censobr}** will download the file an
 
 # Larger-than-memory Data
 
-Data of Brazilian censuses are often too big to load in users' RAM memory. To avoid this problem, **{censobr}** will by default return an [Arrow table](https://arrow.apache.org/docs/r/articles/arrow.html#tabular-data-in-arrow), which can be analyzed like a regular `data.frame` using the `dplyr` package without loading the full data to memory.
+Data of Brazilian censuses are often too big to load in users' RAM memory. To avoid this problem, **{censobr}** will by default return an [Arrow Dataset](https://arrow.apache.org/docs/r/articles/arrow.html#tabular-data-in-arrow), which can be analyzed like a regular `data.frame` using the `dplyr` package without loading the full data to memory.
 
 Let's see how **{censobr}** works in a couple examples:
 
@@ -373,9 +373,9 @@ censobr::censobr_cache(
   )
 ```
 
-Delete a particular file:
+Delete a particular file, using its exact name as listed by `censobr_cache()`:
 ```{r warning=FALSE, eval=FALSE}
-censobr::censobr_cache(delete_file = "2010_emigration")
+censobr::censobr_cache(delete_file = "2010_emigration_v1.0.0.parquet")
 
 ```
 

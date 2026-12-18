@@ -3,9 +3,11 @@
 **Breaking changes**
 
 * censobr now requires R >= 4.4.0 (previously R >= 4.1.0).
+* `censobr_cache(delete_file = )` now matches exact file names only, such as `"2010_mortality_v1.0.0.parquet"`, and no longer treats the value as a pattern. A pattern such as `"2010"` could delete many more files than intended, including the controlled-access 2022 microdata, which cannot be downloaded again. It also accepts several names at once. Run `censobr_cache()` to see the exact names of the cached files. The keywords `"all"` and `"old"` work as before.
 
 **Minor changes**
 
+* `censobr_cache()` now returns, invisibly, the paths of the files left in the cache, so the result can be used in code. It used to return no defined value.
 * `citation("censobr")` now lists the article published in *Dados* (2026) and the current package version, and reminds users to also cite IBGE as the source of the data.
 * DESCRIPTION now identifies IBGE as the producer of the census data and links to its data files, and adds Ipea's ROR identifier.
 * New contributing guide and code of conduct (the rOpenSci Code of Conduct), including a statement on the use of generative AI in the package's development.

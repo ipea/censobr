@@ -91,7 +91,7 @@ data_dictionary <- function(
   ### Get url
 
   # MICRODATA
-  if (dataset %in% c("microdata")) {
+  if (dataset == "microdata") {
     fname <- paste0(year, '_dictionary_', dataset, '.xlsx')
     file_url <- paste0(
       "https://github.com/ipea/censobr_prep_data/releases/download/censo_docs/",
@@ -108,7 +108,7 @@ data_dictionary <- function(
     )
 
     if (year == 2022) {
-      file_url <- gsub(".pdf", ".xlsx", file_url)
+      file_url <- gsub(".pdf", ".xlsx", file_url, fixed = TRUE)
     }
   }
 

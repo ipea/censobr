@@ -9,7 +9,7 @@ test_that("every registry entry is a well formed year vector", {
 
     testthat::expect_true(is.numeric(y), info = key)
     testthat::expect_gt(length(y), 0)
-    testthat::expect_false(any(is.na(y)), info = key)
+    testthat::expect_false(anyNA(y), info = key)
     testthat::expect_identical(y, sort(y), info = key)
     testthat::expect_identical(anyDuplicated(y), 0L, info = key)
     testthat::expect_true(all(y >= 1960), info = key)

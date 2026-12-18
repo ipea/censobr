@@ -112,6 +112,10 @@ The imported files are never deleted automatically, not even when
 your project ends, run:
 
 ```{r, eval = FALSE}
-censobr::censobr_cache(delete_file = "controlado")
+# exact names of the imported files in the cache
+cached <- basename(censobr::censobr_cache(list_files = FALSE))
+imported <- cached[grepl("controlado", cached, fixed = TRUE)]
+
+censobr::censobr_cache(delete_file = imported)
 ```
 
