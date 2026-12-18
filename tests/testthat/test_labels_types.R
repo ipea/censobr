@@ -44,7 +44,7 @@ labelled_vars <- function(fn, year) {
     unlist(lapply(parts, walk))
   }
   strs <- unique(walk(block))
-  setdiff(strs[grepl("^[A-Za-z][A-Za-z0-9_.]*$", strs)], "pt")
+  setdiff(grep("^[A-Za-z][A-Za-z0-9_.]*$", strs, value = TRUE), "pt")
 }
 
 # A one-row arrow Dataset with every column stored as int32. A Dataset (not

@@ -1,6 +1,7 @@
 # skip tests because they take too much time
 skip_if(Sys.getenv("TEST_ONE") != "")
 testthat::skip_on_cran()
+testthat::skip_if_offline()
 testthat::skip_if_not_installed("arrow")
 
 
@@ -59,7 +60,7 @@ test_that("censobr_cache", {
   testthat::expect_message( censobr_cache(delete_file ='aaa') )
 
 
-  # check is output is "fs_path" when print_tree = TRUE
+  # the cached paths are returned (invisibly) also when print_tree = TRUE
   censobr::read_emigration(year = 2010, showProgress = FALSE, cache = TRUE)
   testthat::expect_message(censobr_cache(list_files = TRUE, print_tree = TRUE))
   temp <- censobr_cache(list_files = TRUE, print_tree = TRUE)
@@ -86,7 +87,7 @@ test_that("censobr_cache", {
   testthat::expect_error(censobr_cache(print_tree = 999))
   testthat::expect_error(censobr_cache(delete_file = 999))
 
-  # check is output is "fs_path" when print_tree = TRUE
+  # the cached paths are returned (invisibly) also when print_tree = TRUE
   testthat::expect_error(censobr_cache(list_files = FALSE, print_tree = TRUE))
 
   # no messages

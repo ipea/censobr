@@ -6,12 +6,15 @@
    downloads](https://cranlogs.r-pkg.org/badges/grand-total/censobr?color=blue)](https://CRAN.R-project.org/package=censobr) [![Codecov test
 coverage](https://codecov.io/gh/ipea/censobr/branch/main/graph/badge.svg)](https://app.codecov.io/gh/ipea/censobr?branch=main)
 [![Lifecycle:
-     maturing](https://img.shields.io/badge/lifecycle-maturing-yellow.svg)](https://lifecycle.r-lib.org/articles/stages.html)
+     stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
+[![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 [![R-CMD-check](https://github.com/ipea/censobr/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main)](https://github.com/ipea/censobr/actions?query=branch%3Amain)
+[![pkgcheck](https://github.com/ipea/censobr/actions/workflows/pkgcheck.yaml/badge.svg?branch=main)](https://github.com/ipea/censobr/actions/workflows/pkgcheck.yaml)
 [![Paper](https://img.shields.io/badge/DOI-10.1590%2Fdados--2026--69--1--006-blue)](https://doi.org/10.1590/dados.2026.69.1.006x)
 
 
 **{censobr}** is an R package to download data from Brazil's Population Census. It provides a very simple and efficient way to download and read the data sets and documentation of all the population censuses taken in and after 1960 in the country. The package is built on top of the [Arrow platform](https://arrow.apache.org/docs/r/), which allows users to work with larger-than-memory census data using [{dplyr} familiar functions](https://arrow.apache.org/docs/r/articles/arrow.html#analyzing-arrow-data-with-dplyr).
+
 
 
 ## Installation
@@ -50,6 +53,10 @@ Finally, the package includes three functions to help users manage the data cach
 11. `set_censobr_cache_dir()`
 12. `get_censobr_cache_dir()`
 
+And one function to bring in the controlled-access microdata of the 2022 census, which users obtain directly from IBGE (see [below](#controlled-access-microdata-of-the-2022-census)):
+
+13. `import_microdata22()`
+
 
 The syntax of all **{censobr}** functions to read data operate on the same logic so it becomes intuitive to download any data set using a single line of code. Like this:
 
@@ -80,20 +87,88 @@ The first time the user runs a function, **{censobr}** will download the file an
 
 ## Larger-than-memory Data
 
-Microdata of Brazilian census are often be too big to load in users' RAM memory. To avoid this problem, **{censobr}** will by default return an [Arrow table](https://arrow.apache.org/docs/r/articles/arrow.html#tabular-data-in-arrow), which can be analyzed like a regular `data.frame` using the `dplyr` package without loading the full data to memory.
+Microdata of Brazilian census are often too big to load in users' RAM memory. To avoid this problem, **{censobr}** will by default return an [Arrow Dataset](https://arrow.apache.org/docs/r/articles/arrow.html#tabular-data-in-arrow), which can be analyzed like a regular `data.frame` using the `dplyr` package without loading the full data to memory.
 
 
 More info in the package [vignette](https://ipea.github.io/censobr/).
 
 
+## About the data
+
+Brazil's Population Census (*Censo Demográfico*) is carried out roughly every ten 
+years by the Brazilian Institute of Geography and Statistics ([IBGE](https://www.ibge.gov.br/)), 
+the national statistical office. The original files are available from IBGE's 
+[microdata portal](https://microdados.ibge.gov.br/) and [file server](https://ftp.ibge.gov.br/Censos/), 
+but they come in different formats, layouts and variable names from census to census.
+
+**{censobr}** gives access to:
+
+- **Microdata** of the census sample, for people, households, families, deaths 
+and emigrants, from 1960 to 2022 (availability varies by year; see each function's 
+documentation);
+- **Census tract data**, for 2000, 2010 and 2022;
+- **Documentation**: data dictionaries, questionnaires and interview manuals.
+
+
+### Data provenance
+
+The data sets read by **{censobr}** are prepared from IBGE's original public files 
+by an open pipeline in the [`ipea/censobr_prep_data`](https://github.com/ipea/censobr_prep_data) 
+repository. It harmonises column names and types across census years, adds geography 
+columns compatible with [{geobr}](https://github.com/ipea/geobr/), fixes documented 
+inconsistencies, and saves each data set as a Parquet file in a versioned data 
+release. The changes in each data release are listed in the package 
+[NEWS](https://ipea.github.io/censobr/news/index.html). These files are not official 
+IBGE products, and results may differ slightly from IBGE's published tables.
+
+IBGE's public census data can be freely reused and redistributed provided IBGE is 
+credited as the source (Brazil's Open Data Policy, [Decreto nº 8.777/2016](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm)). 
+**If you use data from {censobr}, please cite IBGE as the original source of the data**, 
+as well as the package (see the Credits section below). See the [data terms of use](https://github.com/ipea/censobr_prep_data#data-licence-and-terms-of-use).
+
+
+## Controlled-access microdata of the 2022 census
+
+For 2022, IBGE releases the full sample microdata only under controlled access, 
+so **{censobr}** cannot download or redistribute it. Researchers request the data 
+from IBGE at [microdados.ibge.gov.br](https://microdados.ibge.gov.br/) and must 
+sign IBGE's *Termo de Compromisso de Confidencialidade e Responsabilidade*. Once 
+you have the zip file from IBGE, `import_microdata22()` converts it into a local 
+Parquet copy in your **{censobr}** cache, and the `read_*()` functions then use 
+it. See the [2022 microdata vignette](https://ipea.github.io/censobr/articles/microdata_2022.html).
+
+
+## Data ethics and privacy
+
+**{censobr}** only gives access to data that IBGE has released, and does not try 
+to identify individuals or households. The public microdata were de-identified by 
+IBGE before release.
+
+
 ## Contributing to censobr
-If you would like to contribute to **{censobr}**, you're welcome to open an issue to explain the proposed a contribution.
+
+Contributions are welcome. Please read the [contributing guide](.github/CONTRIBUTING.md) 
+before opening an issue or a pull request. Everyone taking part in this project 
+agrees to follow the [rOpenSci Code of Conduct](https://ropensci.org/code-of-conduct/).
+
+**Use of generative AI.** The maintainers have used an AI coding assistant in 
+parts of the package's development, including checking value labels against IBGE's 
+data dictionaries. Every change was reviewed by the maintainers. See the 
+[contributing guide](.github/CONTRIBUTING.md#use-of-generative-ai) for what it was 
+used for and how it was checked, and [DESIGN.md](DESIGN.md) for the package's design decisions.
 
 -----
 
 #### **Related projects**
 
-As far as we know, **{censobr}** is the only R package that provides fast and convenient access to the complete data sets and documentation of Brazilian censuses. The [microdadosBrasil](https://github.com/lucasmation/microdadosBrasil) package used to provide access to microdata of several public data sets, but unfortunately, it has been discontinued.
+As far as we know, **{censobr}** is the only R package that gives harmonised access to the census **microdata** and **census tract data** of every Brazilian census since 1960, with their documentation, in a format that works with larger-than-memory data. Other R packages give access to IBGE data, and complement **{censobr}**:
+
+- [{geobr}](https://github.com/ipea/geobr/): official spatial data sets of Brazil, our sister package. **{censobr}** data use {geobr} geography codes, so the two can be joined directly.
+- [{ibger}](https://docs.ropensci.org/ibger/) and [{sidrar}](https://CRAN.R-project.org/package=sidrar): aggregate tables from IBGE's SIDRA API, including census tables. Use them for published aggregates; use **{censobr}** for microdata, census tract data and custom tabulations.
+- [{PNADcIBGE}](https://CRAN.R-project.org/package=PNADcIBGE): microdata of IBGE's continuous household survey (PNAD Contínua), not the census.
+- [{datazoom.social}](https://CRAN.R-project.org/package=datazoom.social): several Brazilian social surveys.
+- [{basedosdados}](https://CRAN.R-project.org/package=basedosdados): client for the Base dos Dados data lake, which hosts many Brazilian public data sets in Google BigQuery and needs a Google Cloud account.
+- [microdadosBrasil](https://github.com/lucasmation/microdadosBrasil) used to read the microdata of several Brazilian public data sets, but it has been discontinued.
 
 #### **Similar packages for other countries**
 
@@ -106,7 +181,12 @@ As far as we know, **{censobr}** is the only R package that provides fast and co
 
 ## Credits <a href="https://www.ipea.gov.br"><img align="right" src="man/figures/ipea_logo.png" alt="IPEA" width="300" /></a>
 
-Original Census data is collected by the Brazilian Institute of Geography and Statistics (IBGE). The **{censobr}** package is developed by a team at the Institute for Applied Economic Research (Ipea), Brazil. If you want to cite this package, you can cite it as:
+Original Census data is collected by the Brazilian Institute of Geography and 
+Statistics (IBGE). The **{censobr}** package is developed by a team at the 
+Institute for Applied Economic Research (Ipea), Brazil. When you use data from 
+**{censobr}**, please cite IBGE as the source of the data (e.g. "Fonte: IBGE, 
+Censo Demográfico 2010") and cite the package. In R, `citation("censobr")` gives 
+the reference below:
 
 - Pereira, R. H., & Barbosa, R. J. (2026). {censobr}: Fácil Acesso aos Dados dos Censos Demográficos Brasileiros. Dados, 69(1), e20240150. https://doi.org/10.1590/dados.2026.69.1.006
 

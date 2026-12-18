@@ -26,6 +26,24 @@ download_is_incomplete <- function(actual, expected, encoding) {
   return(FALSE)
 }
 
+#' User agent sent with every download
+#'
+#' @return String. `getOption("censobr.useragent")` if set, otherwise
+#'   `"censobr/<version> (+https://github.com/ipea/censobr)"`.
+#'
+#' @keywords internal
+censobr_user_agent <- function() {
+  ua <- getOption("censobr.useragent")
+  if (is.null(ua)) {
+    ua <- paste0(
+      "censobr/", utils::packageVersion("censobr"),
+      " (+https://github.com/ipea/censobr)"
+    )
+  }
+  checkmate::assert_string(ua, min.chars = 1)
+  ua
+}
+
 #' Download file from url
 #'
 #' @param file_url String. A url.
@@ -67,12 +85,16 @@ download_file <- function(
   cache_message(local_file, cache, verbose)
 
   # this is necessary to silence download message when reading local file
-  if (file.exists(local_file) & isTRUE(cache)) {
+  if (file.exists(local_file) && isTRUE(cache)) {
     return(local_file)
   }
 
-  # download file
+  # download file. The user agent identifies censobr to the server (it can be
+  # changed with options(censobr.useragent = "...")), and transient server
+  # errors (429, 503) are retried
   req <- httr2::request(file_url)
+  req <- httr2::req_user_agent(req, censobr_user_agent())
+  req <- httr2::req_retry(req, max_tries = 3)
   if (isTRUE(showProgress)) {
     req <- httr2::req_progress(req)
   }
@@ -151,7 +173,7 @@ open_censobr_data <- function(dataset, year, showProgress, cache, verbose) {
 
   if (year == 2022) {
     # check first if controlled-access data is available in cache
-    file_name <- gsub("_v", ".controlado_v", file_name)
+    file_name <- gsub("_v", ".controlado_v", file_name, fixed = TRUE)
 
     local_file <- fs::path(
       get_censobr_cache_dir(),
@@ -198,20 +220,34 @@ open_censobr_data <- function(dataset, year, showProgress, cache, verbose) {
 #' Safely use arrow to open a Parquet file
 #'
 #' This function handles some failure modes, including if the Parquet file is
-#' corrupted.
+#' corrupted. A corrupted downloaded file is removed, so the next call
+#' downloads it again. A corrupted controlled-access file (`*controlado*`) is
+#' never removed: it cannot be downloaded, only imported again from the IBGE
+#' zip file with [import_microdata22()].
 #'
 #' @param filename A local Parquet file
-#' @return An `arrow::Dataset`
+#' @return An `arrow::Dataset`, or `invisible(NULL)` if the file cannot be
+#'   opened.
 #'
 #' @keywords internal
 arrow_open_dataset <- function(filename) {
-  # nocov start
-
   tryCatch(
     arrow::open_dataset(filename),
     error = function(e) {
-      # remove the corrupted file so the next call downloads it again, and
       # fail gracefully instead of throwing (CRAN policy)
+      if (grepl("controlado", basename(filename), fixed = TRUE)) {
+        # controlled-access data come from the user's IBGE zip file and
+        # cannot be downloaded again, so censobr never deletes them
+        cli::cli_alert_danger(paste0(
+          "The controlled-access file in the censobr cache seems to be ",
+          "corrupted: {.file {filename}}. It has not been removed. Please ",
+          "import it again from the zip file you obtained from IBGE with ",
+          "{.run censobr::import_microdata22()}."
+        ))
+        return(invisible(NULL))
+      }
+
+      # remove the corrupted file so the next call downloads it again
       unlink(filename)
       msg <- paste(
         "The file cached locally seems to be corrupted, and has been removed.",
@@ -223,7 +259,7 @@ arrow_open_dataset <- function(filename) {
       return(invisible(NULL))
     }
   )
-} # nocov end
+}
 
 #' Message when caching file
 #'
@@ -241,34 +277,31 @@ cache_message <- function(
 ) {
   # nocov start
 
-  #  local_file <- 'C:\\Users\\user\\AppData\\Local/R/cache/R/censobr_v0.1/2010_deaths.parquet'
-
-  # name of local file
-  file_name <- basename(local_file[1])
+  # used by the cli message below, through {dir_name}
   dir_name <- dirname(local_file[1])
 
   if (isTRUE(verbose)) {
     ## if file already exists
     # YES cache
-    if (file.exists(local_file) & isTRUE(cache)) {
+    if (file.exists(local_file) && isTRUE(cache)) {
       cli::cli_alert_info('Reading data cached locally.')
     }
 
     # NO cache
-    if (file.exists(local_file) & isFALSE(cache)) {
+    if (file.exists(local_file) && isFALSE(cache)) {
       cli::cli_alert_info('Overwriting data cached locally.')
     }
 
     ## if file does not exist yet
     # YES cache
-    if (!file.exists(local_file) & isTRUE(cache)) {
+    if (!file.exists(local_file) && isTRUE(cache)) {
       cli::cli_alert_info(
         'Downloading data and storing it locally for future use.'
       )
     }
 
     # NO cache
-    if (!file.exists(local_file) & isFALSE(cache)) {
+    if (!file.exists(local_file) && isFALSE(cache)) {
       cli::cli_alert_info(
         "Downloading data. Setting 'cache = TRUE' is strongly recommended to speed up future use. File will be stored locally at: {dir_name}"
       )
@@ -397,6 +430,32 @@ error_missing_datasets <- function(d) {
   )
 } # nocov end
 
+
+#' Warn that the 1960 microdata combine two IBGE releases
+#'
+#' A warning, not a message, because it concerns the validity of the data, so
+#' it is not silenced by `verbose = FALSE`. It has class
+#' `censobr_warning_1960`, so users can muffle it specifically, e.g. with
+#' `withCallingHandlers(..., censobr_warning_1960 = function(w) invokeRestart("muffleWarning"))`.
+#'
+#' @param call Environment used to attribute the warning to the `read_` function
+#'        the user called, and not to this helper.
+#'
+#' @return Called for its side effect of signalling a warning.
+#'
+#' @keywords internal
+warning_1960_microdata <- function(call = rlang::caller_env()) {
+  cli::cli_warn(
+    c(
+      "This version of the 1960 microdata was compiled by {.pkg censobr} from two
+      different releases elaborated by IBGE.",
+      "i" = "The data was processed to ensure consistency and new variables
+             were added. See the documentation."
+    ),
+    class = "censobr_warning_1960",
+    call = call
+  )
+}
 
 #' Warning when the 2022 microdata have not been imported yet
 #'

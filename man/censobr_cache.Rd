@@ -19,19 +19,22 @@ censobr data sets cached locally. Defaults to \code{TRUE}.}
 tree-like format. This parameter only works if \code{list_files = TRUE}.
 Defaults to \code{FALSE}.}
 
-\item{delete_file}{String. The file name or a string pattern that matches the
-file path of a file cached locally and which should be deleted.
+\item{delete_file}{Character. The exact name of one or more cached files to
+delete, including the extension, e.g. \code{"2010_mortality_v1.0.0.parquet"}.
+Names are matched exactly, not as patterns, so a partial name deletes
+nothing. Run \code{censobr_cache()} to see the names of the cached files.
 Defaults to \code{NULL}, so that no file is deleted. Two values are read as
-keywords rather than as patterns: \code{delete_file = "all"} deletes all of
-the cached files, and \code{delete_file = "old"} deletes only the files
-cached from previous data releases.}
+keywords: \code{delete_file = "all"} deletes all of the cached files, and
+\code{delete_file = "old"} deletes only the files cached from previous data
+releases.}
 
 \item{verbose}{A logical. Whether the function should print informative
 messages. Defaults to \code{TRUE}.}
 }
 \value{
-A message indicating which file exist and/or which ones have been
-deleted from the local cache directory.
+Invisibly, a character vector with the paths of the files still in
+the cache directory, after any deletion. It is empty if the cache is
+empty. Messages list the cached files and report what was deleted.
 }
 \description{
 Manage cached files from the censobr package
@@ -51,8 +54,8 @@ censobr cannot download them again.
 # list all files cached
 censobr_cache(list_files = TRUE)
 
-# delete particular file
-censobr_cache(delete_file = '2010_deaths')
+# delete a particular file, by its exact name
+censobr_cache(delete_file = '2010_mortality_v1.0.0.parquet')
 \dontshow{\}) # examplesIf}
 }
 \seealso{

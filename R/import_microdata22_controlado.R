@@ -23,12 +23,23 @@
 #' | `Mortalidade` | `2022_mortality.controlado_<data release>.parquet` |
 #' | `Pessoas` | `2022_population.controlado_<data release>.parquet` |
 #'
-#' After that the tables sit in the cache and are read from disk, with no 
-#' further processing. The data imported via `import_microdata22()` lives 
-#' in the cache directory even if censobr  updates to a new data release. 
-#' This means you only need to import the data **once**. Nonetheless, we 
-#' strongly recommend you **store the original `.zip` from IBGE somewhere safe** 
+#' After that the tables sit in the cache and are read from disk, with no
+#' further processing. The data imported via `import_microdata22()` lives
+#' in the cache directory even if censobr  updates to a new data release.
+#' This means you only need to import the data **once**. Nonetheless, we
+#' strongly recommend you **store the original `.zip` from IBGE somewhere safe**
 #' in case you need to import that data again.
+#'
+#' The conversion to Parquet is a local working copy for your own analysis; the
+#' original zip from IBGE is not modified. The extracted `csv` files are deleted
+#' when the import finishes. To delete the imported data from your cache, pass
+#' the exact names of these files to `censobr_cache(delete_file = ...)`; the
+#' vignette `vignette("microdata_2022", package = "censobr")` shows how. See
+#' IBGE's *Notas metodológicas 03/2026* on the statistical confidentiality of
+#' the 2022 census microdata.
+#' Remember that to use the controlled-access microdata you must follow the
+#' *Termo de Compromisso de Confidencialidade e Responsabilidade* from IBGE you
+#' must have signed.
 #'
 #' @param zip_path String. Path to the local zip file with the controlled-microdata
 #'        of the 2022 census sample saved, as provided by IBGE. The original file
@@ -41,16 +52,15 @@
 #'         whose location can be checked with [get_censobr_cache_dir()].
 #'
 #' @export
-#' @family Support function
+#' @family Controlled-access data
 #'
-#' @examples \dontrun{
+#' @examplesIf identical(tolower(Sys.getenv("NOT_CRAN")), "true")
+#' # use a temporary cache dir, so this example does not touch your real cache
+#' old_cache_dir <- censobr::get_censobr_cache_dir()
+#' censobr::set_censobr_cache_dir(fs::path_temp("censobr_example"), verbose = FALSE)
 #'
-#' # **pointing to a temp cache dir just so this example does not overite cache**
-#' temp_cache_dir <- fs::path_temp("temp_example")
-#' censobr::set_censobr_cache_dir(temp_cache_dir)
-#'
-#' # path to fake zip file
-#' # **the real zip file has to be requested from IBGE beforehand**
+#' # path to a fake zip file shipped with the package, with the same structure
+#' # as the real one. **The real zip file has to be requested from IBGE**
 #' path_to_zip <- system.file(
 #'   "extdata/microdata_2022_controlado_fake.zip",
 #'   package = "censobr"
@@ -62,23 +72,23 @@
 #' # check files in cache dir
 #' censobr::censobr_cache()
 #'
-#' # set cache back to original dir
-#' censobr::set_censobr_cache_dir(path = NULL)
-#' }
+#' # restore your previous cache dir
+#' censobr::set_censobr_cache_dir(old_cache_dir, verbose = FALSE)
 #'
 import_microdata22 <- function(zip_path, verbose = TRUE) {
-  # check if file exists
-  if (isFALSE(file.exists(zip_path))) {
-    stop(paste('File does not exist', zip_path))
-  }
+  # check inputs
+  checkmate::assert_string(zip_path)
+  checkmate::assert_file_exists(zip_path)
   checkmate::assert_logical(verbose)
 
-  # unzip file to temp dir
+  # unzip file to temp dir. The extracted controlled-access csv files are
+  # deleted when the function exits, so no copy is left behind in tempdir()
   temp <- tempfile(pattern = 'microdata_2022_controlado')
   dir.create(temp, showWarnings = FALSE)
+  on.exit(unlink(temp, recursive = TRUE), add = TRUE)
 
   if (isTRUE(verbose)) {
-    cli::cli_alert_info("Unzinping files to temporary directory")
+    cli::cli_alert_info("Unzipping files to temporary directory")
   }
 
   utils::unzip(zip_path, exdir = temp, overwrite = TRUE)
@@ -91,9 +101,9 @@ import_microdata22 <- function(zip_path, verbose = TRUE) {
   )
 
   # check whether these are the .csv or .txt files
-  if (!all(grepl(".csv", tempfiles))) {
+  if (!all(grepl("\\.csv$", tempfiles, ignore.case = TRUE))) {
     cli::cli_abort(
-      "Please make sure to donwload from IBGE the zip file with the data saved in `.csv`format."
+      "Please make sure to download from IBGE the zip file with the data saved in {.code .csv} format."
     )
   }
 
@@ -120,7 +130,7 @@ import_microdata22 <- function(zip_path, verbose = TRUE) {
     }
 
     # detect files
-    tbl_files <- tempfiles[grepl(i, tempfiles)]
+    tbl_files <- tempfiles[grepl(i, tempfiles, fixed = TRUE)]
 
     tbl_name <- switch(
       i,
@@ -176,6 +186,8 @@ import_microdata22 <- function(zip_path, verbose = TRUE) {
       )
     )
   }
+
+  return(invisible(NULL))
 }
 
 

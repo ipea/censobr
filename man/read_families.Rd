@@ -15,7 +15,8 @@ read_families(
 )
 }
 \arguments{
-\item{year}{Numeric. Year of reference in the format \code{yyyy}.}
+\item{year}{Numeric. Year of reference in the format \code{yyyy}. Available years:
+2000, 2022.}
 
 \item{columns}{String. A vector of column names to keep. The rest of the
 columns are not read. Defaults to \code{NULL} and read all columns. If the

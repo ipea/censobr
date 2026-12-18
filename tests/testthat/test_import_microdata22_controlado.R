@@ -3,6 +3,7 @@ skip_if(Sys.getenv("TEST_ONE") != "")
 # the test moves the cache directory, and set_censobr_cache_dir() records the
 # path in a config file outside tempdir(), which CRAN does not allow
 testthat::skip_on_cran()
+testthat::skip_if_offline()
 testthat::skip_if_not_installed("arrow")
 
 
@@ -156,9 +157,9 @@ test_that("the schemas cover every column of their table", {
   for (i in seq_len(nrow(tables))) {
     sch <- schemas[[tables$censo[i]]]
     testthat::expect_s3_class(sch, "Schema")
-    testthat::expect_equal(length(sch$names), tables$ncol[i])
+    testthat::expect_length(sch$names, tables$ncol[i])
     # no column may be left untyped
-    testthat::expect_false(any(duplicated(sch$names)))
+    testthat::expect_identical(anyDuplicated(sch$names), 0L)
   }
 })
 

@@ -4,6 +4,7 @@
 #' Open on a browser the questionnaire used in the data collection of Brazil's
 #' censuses
 #'
+#' @templateVar years_key questionnaire
 #' @template year
 #' @param type Character. The type of questionnaire used in the survey, whether
 #'        the `"long"` one used in the sample component of the census, or the
@@ -17,7 +18,7 @@
 #'         session is interactive, the file is also opened and the path is
 #'         returned invisibly.
 #' @export
-#' @family Questionnaire
+#' @family Census documentation
 #' @examplesIf identical(tolower(Sys.getenv("NOT_CRAN")), "true")
 #' library(censobr)
 #'
@@ -53,7 +54,6 @@ questionnaire <- function(year,
   if (missing(type) || is.null(type)) { error_arg_not_declared('type', data_sets) }
   checkmate::assert_string(type)
   if (isFALSE(type %in% data_sets)) {
-    datasets_available <- paste(data_sets, collapse = ", ")
     cli::cli_abort(
       "Questionnaire currently only available for the types: {data_sets}.",
       call = rlang::caller_env()

@@ -3,6 +3,7 @@
 #' @description
 #' Download census tract-level aggregate data from Brazil's censuses.
 #'
+#' @templateVar years_key tracts
 #' @template year
 #' @param dataset Character. The dataset to be opened. The following options are
 #'        available for each edition of the census:
@@ -97,15 +98,15 @@ read_tracts <- function(year,
   # check requested data set
   dataset <- tolower(dataset)
 
-  if (year==2000 & isFALSE(dataset %in% tolower(data_sets_2000))) {
+  if (year==2000 && isFALSE(dataset %in% tolower(data_sets_2000))) {
     error_missing_datasets(data_sets_2000)
   }
 
-  if (year==2010 & isFALSE(dataset %in% tolower(data_sets_2010))) {
+  if (year==2010 && isFALSE(dataset %in% tolower(data_sets_2010))) {
     error_missing_datasets(data_sets_2010)
   }
 
-  if (year==2022 & isFALSE(dataset %in% tolower(data_sets_2022))) {
+  if (year==2022 && isFALSE(dataset %in% tolower(data_sets_2022))) {
     error_missing_datasets(data_sets_2022)
   }
 

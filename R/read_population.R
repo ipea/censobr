@@ -4,6 +4,7 @@
 #' Download microdata of population records from Brazil's census. Data collected
 #' in the sample component of the questionnaire.
 #'
+#' @templateVar years_key population
 #' @template year
 #' @template columns
 #' @template add_labels
@@ -143,9 +144,7 @@ read_population <- function(
 
   # 1960 warning
   if (year == 1960) {
-    warning(
-      "This version of the 1960 microdata was compiled by {censobr} from two different releases elaborated by IBGE. The data was processed to ensure consistency and new variables added. See the documentation."
-    )
+    warning_1960_microdata()
   }
 
   ### output format

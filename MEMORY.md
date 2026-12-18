@@ -510,3 +510,5 @@ year error away from the public function. Refactor the *lookup*, leave the *guar
 [LEARN:process] **`NEWS.md` has two `* bug fixes` headings** (dev at ~line 60, an older release at
 ~160). A scripted edit anchored on that string must target the first occurrence, or it silently
 lands the bullet in a shipped release section.
+
+[LEARN:lint] **lintr `object_usage_linter` flags locals used only inside cli `{var}` strings as "assigned but may not be used"** -> before deleting one, grep the function for `{var}`; removing `dir_name` from `cache_message()` broke downloads with `cache = FALSE` (caught 2026-12-17).

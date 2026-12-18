@@ -4,6 +4,7 @@
 #' Open on a browser the interview manual of the data collection of Brazil's
 #' censuses
 #'
+#' @templateVar years_key interview_manual
 #' @template year
 #' @template showProgress
 #' @template cache

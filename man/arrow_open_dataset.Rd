@@ -10,10 +10,14 @@ arrow_open_dataset(filename)
 \item{filename}{A local Parquet file}
 }
 \value{
-An \code{arrow::Dataset}
+An \code{arrow::Dataset}, or \code{invisible(NULL)} if the file cannot be
+opened.
 }
 \description{
 This function handles some failure modes, including if the Parquet file is
-corrupted.
+corrupted. A corrupted downloaded file is removed, so the next call
+downloads it again. A corrupted controlled-access file (\verb{*controlado*}) is
+never removed: it cannot be downloaded, only imported again from the IBGE
+zip file with \code{\link[=import_microdata22]{import_microdata22()}}.
 }
 \keyword{internal}
