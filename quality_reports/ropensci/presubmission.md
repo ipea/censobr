@@ -13,10 +13,6 @@
       exist only on the review branch today.
 - [ ] pkgcheck green on `main`, or every remaining item explained (see `anticipated.md` §1).
 - [ ] Re-paste the DESCRIPTION below from `main` if it changed after merging.
-- [ ] Contributor ORCIDs: add any you have (Souza, Oliveira, Richardson, Svab). The bot flags
-      them, but this is not a blocker.
-- [ ] Keep a citable record of IBGE allowing the local Parquet conversion of controlled-access
-      data (an IBGE e-mail or page), in case editors ask (`drafts-terms-ethics-ai.md`, question A).
 - [ ] Read the whole text once more in your own voice. Everything between the two lines below
       is what you paste into the issue.
 
@@ -41,7 +37,7 @@ Language: <!--language-->en<!--end-language-->
 Type: Package
 Package: censobr
 Title: Download Data from Brazil's Population Census
-Version: 1.0.0
+Version: 1.0.0.9000
 Authors@R: 
     c(person(given="Rafael H. M.", family="Pereira", 
              email="rafa.pereira.br@gmail.com", 

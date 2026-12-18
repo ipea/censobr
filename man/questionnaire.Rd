@@ -7,7 +7,8 @@
 questionnaire(year, type, showProgress = TRUE, cache = TRUE, verbose = TRUE)
 }
 \arguments{
-\item{year}{Numeric. Year of reference in the format \code{yyyy}.}
+\item{year}{Numeric. Year of reference in the format \code{yyyy}. Available years:
+1960, 1970, 1980, 1991, 2000, 2010, 2022.}
 
 \item{type}{Character. The type of questionnaire used in the survey, whether
 the \code{"long"} one used in the sample component of the census, or the

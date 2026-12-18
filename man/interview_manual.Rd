@@ -7,7 +7,8 @@
 interview_manual(year, showProgress = TRUE, cache = TRUE, verbose = TRUE)
 }
 \arguments{
-\item{year}{Numeric. Year of reference in the format \code{yyyy}.}
+\item{year}{Numeric. Year of reference in the format \code{yyyy}. Available years:
+1960, 1970, 1980, 1991, 2000, 2010, 2022.}
 
 \item{showProgress}{Logical. Defaults to \code{TRUE} display download progress
 bar. The progress bar only reflects only the downloading

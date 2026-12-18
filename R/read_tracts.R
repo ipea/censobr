@@ -3,6 +3,7 @@
 #' @description
 #' Download census tract-level aggregate data from Brazil's censuses.
 #'
+#' @templateVar years_key tracts
 #' @template year
 #' @param dataset Character. The dataset to be opened. The following options are
 #'        available for each edition of the census:

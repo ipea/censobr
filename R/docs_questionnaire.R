@@ -4,6 +4,7 @@
 #' Open on a browser the questionnaire used in the data collection of Brazil's
 #' censuses
 #'
+#' @templateVar years_key questionnaire
 #' @template year
 #' @param type Character. The type of questionnaire used in the survey, whether
 #'        the `"long"` one used in the sample component of the census, or the

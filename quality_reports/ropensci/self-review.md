@@ -276,3 +276,7 @@ validation with a `withr` temp cache).
   A pattern can no longer reach the controlled-access files. The docs and vignettes now use exact
   names; the 2022 vignette builds the list from `censobr_cache()`'s return value. Breaking
   change, noted in NEWS.
+- **rv05 fixed**: every function taking `year` lists its years, generated from
+  `R/availability.R`. **rv06 and the README demo (rv09): declined by the maintainer.**
+  **rv10 fixed** (install instructions). **rv11 fixed** (table translated; two wrong
+  availability marks corrected). **codemeta.json added.**

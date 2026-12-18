@@ -179,13 +179,8 @@ the user to `import_microdata22()`; tested in `tests/testthat/test_zz_graceful_f
 
 ### 2.7 codemeta
 
-**Likely question:** rOpenSci packages usually include a `codemeta.json`.
-
-**Today:** there is no `codemeta.json` in the repository.
-
-**Plan:** generate it with `codemetar::write_codemeta()` after acceptance, or before submission
-if the bot asks, and add it to `.Rbuildignore`. No reviewer argument needed; this is a
-to-do, not a design choice.
+**Done 2026-12-17:** `codemeta.json` generated with `codemetar::write_codemeta()` and added to
+`.Rbuildignore`. Re-run it after changing DESCRIPTION (authors, version, dependencies).
 
 ## 3. Function names shared with other packages
 

@@ -114,3 +114,8 @@ Phase 0 items 1–5 in the plan.
   applied (set_censobr_cache_dir docs/example, Arrow Dataset wording). Behaviour items still open.
 - 2026-12-17: censobr_cache() returns paths invisibly; version 1.0.0.9000. Session-only cache option (censobr.cache_dir) deferred by user.
 - 2026-12-17: user decided censobr_cache(delete_file) matches exact names only (no regex). Done + tests + NEWS breaking change; CLAUDE.md line updated.
+- 2026-12-17 user decisions: no contributor ORCIDs; no IBGE record needed (removed from inquiry
+  checklist); 2022 warning class NO; README demo NO. Done: years in help pages (roxygen inline R
+  from .censobr_availability via year.R template + templateVar), vignette install now matches README
+  (dev branch is stale), codemeta.json (+ .Rbuildignore), intro vignette table translated (user-approved
+  terms) and its wrong X marks fixed (families 2000/2022, emigration 2010). Inquiry DESCRIPTION -> 1.0.0.9000.

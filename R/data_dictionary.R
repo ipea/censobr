@@ -3,7 +3,10 @@
 #' @description
 #' Open on a browser the data dictionary of Brazil's census data.
 #'
-#' @template year
+#' @param year Numeric. Year of reference in the format `yyyy`. Available years
+#'        depend on `dataset`: for `"microdata"`,
+#'        `r paste(censobr_years("dictionary_microdata"), collapse = ", ")`; for
+#'        `"tracts"`, `r paste(censobr_years("dictionary_tracts"), collapse = ", ")`.
 #' @param dataset Character (case insensitive). The type of data dictionary to
 #'        be opened, either `"microdata"` or `"tracts"`. With `"microdata"`, the
 #'        function opens a single Excel file with the data dictionary of all
