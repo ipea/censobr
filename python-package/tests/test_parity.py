@@ -25,6 +25,11 @@ pytestmark = pytest.mark.r_parity
 
 HERE = Path(__file__).parent
 FACTS = registry()
+FAKE_ZIP = (
+    HERE.parents[1] / "inst" / "extdata" / "microdata_2022_controlado_fake.zip"
+).as_posix()
+#: Folders that Python uses in place of those that R uses in the same call
+IN_PYTHON = {"imported-r": "imported-again", "imported-python": "imported-r"}
 MICRODATA = ["population", "households", "families", "mortality", "emigration"]
 
 
@@ -89,7 +94,30 @@ def _calls():
     add("data-frame", "public", "read_mortality", year=2010, as_data_frame=True,
         add_labels="pt", verbose=False)  # fmt: skip
 
+    for function, key in (("data_dictionary", "microdata"), ("data_dictionary", "tracts")):
+        for year in FACTS["years"][f"dictionary_{key}"]:
+            add(f"{function}-{key}-{year}", "public", function, year=year, dataset=key)
+    for year in FACTS["years"]["questionnaire"]:
+        for kind in ("long", "short"):
+            add(f"questionnaire-{year}-{kind}", "public", "questionnaire", year=year,
+                type=kind)  # fmt: skip
+    for year in FACTS["years"]["interview_manual"]:
+        add(f"manual-{year}", "public", "interview_manual", year=year)
+
+    # each language imports the 2022 data, and then reads what the other wrote
+    calls["import"] = ("imported-r", "import_microdata22", {"zip_path": FAKE_ZIP})
+    for dataset in FACTS["import_2022"]["tables"].values():
+        add(f"imported-{dataset}", "imported-python", f"read_{dataset}", year=2022)
+
     # errors
+    for dataset in ("microdata", "tracts", "x", "Families", *MICRODATA):
+        add(f"bad-year-dictionary-{dataset}", "public", "data_dictionary", year=1950,
+            dataset=dataset)  # fmt: skip
+    add("no-dictionary", "public", "data_dictionary", year=2010)
+    add("no-type", "public", "questionnaire", year=2010)
+    add("bad-type", "public", "questionnaire", year=2010, type="x")
+    add("bad-year-questionnaire", "public", "questionnaire", year=1950, type="long")
+    add("bad-year-manual", "public", "interview_manual", year=1950)
     add("no-year", "public", "read_population")
     for dataset in MICRODATA:
         add(f"bad-year-{dataset}", "public", f"read_{dataset}", year=2005)
@@ -116,6 +144,19 @@ def folders(tmp_path_factory):
         made_up.write(root / "public", name)
     for dataset in ("population", "households", "families", "mortality"):
         made_up.write_controlled(root / "controlled", dataset)
+    release = root / "public" / f"data_release_{FACTS['data_release']}"
+    years = FACTS["years"]["questionnaire"]
+    for name in (
+        *(f"{year}_dictionary_microdata.xlsx" for year in years),
+        *(f"{year}_dictionary_tracts.pdf" for year in years if year != 2022),
+        "2022_dictionary_tracts.xlsx",
+        *(f"{year}_questionnaire_{kind}.pdf" for year in years for kind in ("long", "short")),
+        *(f"{year}_interview_manual.pdf" for year in years),
+    ):  # fmt: skip
+        (release / name).write_bytes(b"x" * 6000)
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(_cache, "cache_dir", lambda: root / "imported-python")
+        censobr.import_microdata22(FAKE_ZIP, verbose=False)
     return root
 
 
@@ -158,7 +199,8 @@ def _as_python(text):
 def test_same_as_r(call, folders, r_answers, capsys, monkeypatch, new_duckdb):
     folder, function, arguments = CALLS[call]
     in_r = r_answers[call]
-    monkeypatch.setattr(_cache, "cache_dir", lambda: folders / folder)
+    in_python = IN_PYTHON.get(folder, folder)
+    monkeypatch.setattr(_cache, "cache_dir", lambda: folders / in_python)
 
     result, error = None, None
     with warnings.catch_warnings(record=True) as caught:
@@ -171,7 +213,7 @@ def test_same_as_r(call, folders, r_answers, capsys, monkeypatch, new_duckdb):
     said = [_flat(line) for line in capsys.readouterr().err.splitlines()]
     only_python = _flat(_messages.text_of("controlled_data"))
     assert [line for line in said if line != only_python] == [
-        _as_python(line) for line in in_r["messages"]
+        _as_python(line).replace(folder, in_python) for line in in_r["messages"]
     ]
 
     # R warns twice for a merged 1960 table, and ends the 2022 warning in
@@ -184,6 +226,9 @@ def test_same_as_r(call, folders, r_answers, capsys, monkeypatch, new_duckdb):
     assert (error is None) == ("error" not in in_r), (error, in_r.get("error"))
     if error is not None:
         assert _flat(error) == _as_python(in_r["error"])
+        return
+    if isinstance(result, str) or result is None:
+        assert result == in_r.get("path")
         return
     _assert_same_data(result, folders / "out" / f"{call}.parquet")
 

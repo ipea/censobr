@@ -5,16 +5,11 @@ come from the R code, through `helpers/export_from_r.R`.
 
 ## Functions without code
 
-These functions exist in R but do not work in Python yet. Each one is listed
-here with the reason, and leaves the list when its code is written. The tests
-check both.
+None. If a function is added in R before its Python code is written, it is
+listed here with the reason. The tests check it.
 
 | Function | Reason |
 |---|---|
-| `data_dictionary` | in development |
-| `import_microdata22` | in development |
-| `interview_manual` | in development |
-| `questionnaire` | in development |
 
 ## Different on purpose
 
@@ -31,3 +26,5 @@ check both.
 | `columns = character(0)` | A table with no columns | An error |
 | 1960 or 2022 warning | At every call | Once for each line of code, as Python does |
 | Household merge | Written to a temporary file | Part of the query, with nothing written |
+| `import_microdata22()`, csv files on disk | All tables at once | One table at a time |
+| `import_microdata22()`, no csv file for a table | An error while reading, after saving the tables before it | An error before saving anything |

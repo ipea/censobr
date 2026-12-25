@@ -189,7 +189,7 @@ def test_two_processes_download_the_same_file(server, tmp_path):
 def test_replace_a_file_that_is_open(server):
     file = get(server)
     with file.open("rb"):
-        with pytest.raises(PermissionError, match="another program is using it"):
+        with pytest.raises(PermissionError, match="another program is using the old one"):
             get(server, cache=False)
     assert file.read_bytes() == BODY
     assert [f.name for f in file.parent.iterdir()] == ["ok.parquet"]

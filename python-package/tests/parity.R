@@ -22,7 +22,9 @@ answers <- lapply(calls, function(call) {
     ),
     error = function(e) { answer$error <<- text(e); NULL }
   )
-  if (!is.null(value)) {
+  if (is.character(value)) {
+    answer$path <- value
+  } else if (!is.null(value)) {
     # not collect(), which turns small int64 values into int32
     if (!is.data.frame(value)) value <- dplyr::compute(value)
     arrow::write_parquet(value, file.path(args[3], paste0(call$id, ".parquet")))

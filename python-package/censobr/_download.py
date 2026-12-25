@@ -88,9 +88,10 @@ def _save(url: str, unfinished: Path, name: str, show_progress: bool) -> None:
         raise CensobrDownloadError(text_of("incomplete"))
 
 
-def _replace(unfinished: Path, file: Path, cache: bool) -> None:
+def replace(unfinished: Path, file: Path, keep_existing: bool = False) -> None:
+    """Give a complete file its final name."""
     try:
-        if cache:
+        if keep_existing:
             # The file was not there when the download began. If it is now,
             # another process has downloaded it and may be reading it already.
             # On Windows, `rename` never replaces a file. Elsewhere it does, and
@@ -107,7 +108,7 @@ def _replace(unfinished: Path, file: Path, cache: bool) -> None:
         ) from None
 
 
-def _delete_abandoned(folder: Path) -> None:
+def delete_abandoned(folder: Path) -> None:
     """Delete what is left of downloads that were killed over a day ago."""
     for file in folder.glob(f"*{UNFINISHED}"):
         try:
@@ -146,11 +147,11 @@ def download_file(url: str, showProgress: bool, cache: bool, verbose: bool) -> P
         return file
 
     folder.mkdir(parents=True, exist_ok=True)
-    _delete_abandoned(folder)
+    delete_abandoned(folder)
     unfinished = folder / f"{file.name}.{uuid.uuid4().hex[:12]}{UNFINISHED}"
     try:
         _save(url, unfinished, file.name, showProgress)
-        _replace(unfinished, file, cache)
+        replace(unfinished, file, keep_existing=cache)
     finally:
         # also after Ctrl+C
         unfinished.unlink(missing_ok=True)

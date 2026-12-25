@@ -169,8 +169,21 @@ PYTHON_ONLY: dict[str, tuple[str, ...]] = {
         "notebook, they are saved in the notebook file.",
     ),
     "file_in_use": (
-        "'{filename}' was downloaded, but the old copy could not be replaced because "
-        "another program is using it. Close that program and try again.",
+        "The new copy of '{filename}' could not be saved, because another program is "
+        "using the old one. Close that program and try again.",
+    ),
+    "no_zip": ("There is no file at '{zip_path}'.",),
+    "not_zip": (
+        "'{zip_path}' is not a zip file, or it is damaged. Please use the zip file "
+        "you received from IBGE.",
+    ),
+    "table_absent": (
+        "The zip file has no csv file for these tables: {tables}.",
+        "Please use the original zip file you received from IBGE.",
+    ),
+    "csv_error": (
+        "The csv files of the {dataset} data could not be read ({where}).",
+        "The values are not shown, because these data are confidential.",
     ),
     "connection_busy": (
         "DuckDB's default connection is busy, so censobr cannot read the data.",

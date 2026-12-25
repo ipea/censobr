@@ -11,6 +11,12 @@ from ._cache import (  # noqa: F401
     get_censobr_cache_dir,
     set_censobr_cache_dir,
 )
+from ._documentation import (  # noqa: F401
+    data_dictionary,
+    interview_manual,
+    questionnaire,
+)
+from ._import22 import import_microdata22  # noqa: F401
 from ._read import (  # noqa: F401
     read_emigration,
     read_families,

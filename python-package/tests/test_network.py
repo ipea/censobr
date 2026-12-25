@@ -44,6 +44,13 @@ def test_tracts(year, dataset):
     assert len(tracts) > 300_000
 
 
+def test_documentation():
+    path = censobr.data_dictionary(2010, "microdata")
+    assert Path(path).read_bytes()[:2] == b"PK"  # an xlsx file is a zip file
+    assert Path(censobr.interview_manual(1960)).read_bytes()[:4] == b"%PDF"
+    assert Path(censobr.questionnaire(2022, "short")).read_bytes()[:4] == b"%PDF"
+
+
 def test_real_columns_match_the_data_release():
     path = HERE.parent / "helpers" / "real_columns.py"
     spec = importlib.util.spec_from_file_location("real_columns", path)

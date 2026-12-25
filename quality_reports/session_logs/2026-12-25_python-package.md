@@ -82,3 +82,13 @@ In progress: phase 0.
 - `helpers/compare_real_files.py` counts the full real files in both languages. Run it before each release.
 - Real files (data release v1.0.0): 7,705 counts of rows and labels, with and without the merge, are the same in R and
   Python. The population totals of 1970 to 2010 match the published ones.
+
+## Phase 4 (2026-12-25)
+
+- Built: the documentation functions, `import_microdata22()`, README, `python-publish-pypi.yaml`. Version 0.1.0a1, not
+  published. All 13 functions have code.
+- `r_parity`: 156 calls are the same. R reads the 2022 files imported in Python, and the reverse.
+- Import: one table at a time, columns found by name, 4 threads (1.4 GB for 3 million made-up rows; 12 threads took 4 GB).
+  Errors give the column and line only, never the values. A test found that DuckDB's own error shows a whole record.
+- Not tested: the real IBGE zip.
+- R finding: the DOI link of the Paper badge in `README.md` ends in `006x`; the DOI ends in `006`.
