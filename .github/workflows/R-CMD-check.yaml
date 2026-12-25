@@ -4,10 +4,14 @@ on:
       - main
       - dev
       - ropensci-software-review
+    paths-ignore: &only-python
+      - python-package/**
+      - .github/workflows/python-*.yaml
   pull_request:
     branches:
       - main
       - dev
+    paths-ignore: *only-python
 
 name: R-CMD-check
 

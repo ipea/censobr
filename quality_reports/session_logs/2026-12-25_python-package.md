@@ -1,0 +1,61 @@
+# Session Log — 2026-12-25 — Python version of censobr
+
+**Goal:** carry out the approved plan, [`2026-12-24_python-package.md`](../plans/2026-12-24_python-package.md),
+one phase at a time, with a report after each phase.
+
+## Approach
+
+- R is the source. One R script exports functions, help text, labels, years and messages to Python, and CI
+  fails when they differ.
+- Python goes into `main`. rOpenSci reviews the frozen `ropensci-software-review` branch.
+- The maintainer asked for Opus 5.6 at extra effort for the implementation.
+
+## Files touched
+
+- `quality_reports/plans/2026-12-24_python-package.md` — the approved plan, under its dated name
+- `quality_reports/session_logs/2026-12-25_python-package.md` — this log
+- `quality_reports/ropensci/2026-12-25_python-wording-draft.md` — draft texts for the contributing guide and the
+  rOpenSci inquiry
+
+## Decisions / corrections
+
+- 2026-12-24: the maintainer chose the folders, the DuckDB relation, `showProgress`, compatible caches, and R
+  as the source of the labels.
+- 2026-12-24: five independent reviews in two rounds (Python engineer, R and rOpenSci maintainer, project
+  lead, builder, census researcher). Every serious finding was checked before it changed the plan.
+- 2026-12-25: plan approved, with its six proposed defaults.
+- 2026-12-25: the maintainer asked whether the work happens on a separate branch. Yes: one new branch per phase,
+  made from `main`, which he merges by pull request.
+- 2026-12-25: DuckDB tests repeated on 2.0.1 (pandas 3.1.2, polars 2.2.0, Python 3.11.9), on the public 2022
+  files. Results that matter for the code:
+  - Using a result by variable name works at module level and inside a function, but not inside a list
+    comprehension or a nested function that does not mention the variable outside the SQL text.
+  - Opening each result on its own `duckdb.cursor()` would avoid the thread and unread-result errors, but
+    `pop.join(households)` then fails with "Cannot combine LEFT and RIGHT relations of different connections!".
+    So results stay on the default connection.
+  - Relations no longer have `fetchone()`, `fetchmany()` or `execute()`; `fetchall()` works.
+  - `sum()` of whole numbers reaches pandas as `float64`, unless it is cast to `BIGINT`.
+  - A corrupted or cut file gives `InvalidInputException`, a missing one `IOException`, a closed connection
+    `ConnectionException`.
+- 2026-12-25: the draft inquiry says "The API has not changed", but NEWS on the same branch lists two breaking
+  changes. The draft wording corrects it.
+
+## Open questions / blockers
+
+- PR #93 is still open. Phase 1 starts after it is merged (default 1).
+- The maintainer has to decide on four problems found in the R package before the review branch is frozen.
+
+## Status
+
+In progress: phase 0.
+
+## Phase 1 (2026-12-25)
+
+- The maintainer said: "Implement the python plan. Remind me of the these r issues later". Phase 1 therefore started
+  before PR #93 is merged, on the branch `python-phase-1`, made from `ropensci-software-review` (8b2270d) and not from
+  `main`, so that the export reads the newest R code. Its pull request to `main` should wait for PR #93.
+- **Reminder owed:** the four R problems, the rOpenSci wording, and "The API has not changed" in the draft inquiry.
+- The export uses stubs for arrow and checkmate, so it needs only dplyr, jsonlite and yaml.
+- Export refuses conditions such as `x > 5`, because `labels.csv` cannot hold them.
+- The R help of `read_households()` and `read_families()` mentions `merge_households`, which they do not have.
+  Python drops the sentence. Worth correcting in R.

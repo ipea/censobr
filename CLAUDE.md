@@ -183,6 +183,19 @@ from. **Neither exists here; there is no `scripts/` dir. Skip Steps 0/0b.** The 
 
 ---
 
+## Python package (`python-package/`)
+
+The Python version of censobr, in development. Plan: `quality_reports/plans/2026-12-24_python-package.md`.
+Rules: [`.claude/rules/python-package-conventions.md`](.claude/rules/python-package-conventions.md).
+
+- **R is the source.** `Rscript python-package/helpers/export_from_r.R` writes `_api.py`, `registry.json`,
+  `labels.csv` and `r_messages.json`. Never edit those four by hand. Run it after any change in `R/`,
+  `man/` or `NAMESPACE`; add `--check` to compare only. CI (`python-parity.yaml`) fails if they differ.
+- **During the rOpenSci review**, changes to R go to `ropensci-software-review`. `main` is never merged into
+  that branch, because that would add Python to it.
+
+---
+
 ## Testing notes
 
 - **Every test and example hits the network** (GitHub Releases). Examples use
@@ -196,7 +209,7 @@ from. **Neither exists here; there is no `scripts/` dir. Skip Steps 0/0b.** The 
 
 ## Skills live in this repo
 
-`.claude/` was pruned to an R-package kit — **7 rules, 12 skills, 4 agents**. Nothing lecture-,
+`.claude/` was pruned to an R-package kit — **8 rules, 12 skills, 4 agents**. Nothing lecture-,
 manuscript-, or grant-related remains; the full fleet stays at `~/.claude/` and can be invoked from
 there if ever needed.
 
@@ -205,7 +218,7 @@ there if ever needed.
 - **Memory:** `/learn`, `/promote-memory`
 - **Meta:** `/permission-check`, `/new-skill`
 
-**Rules:** `r-package-conventions` (the standard) · `plan-first-workflow` · `session-logging` ·
+**Rules:** `r-package-conventions` (the standard) · `python-package-conventions` · `plan-first-workflow` · `session-logging` ·
 `orchestrator-protocol` · `model-routing` · `prompt-shaping` · `summary-parity`
 **Agents:** `r-package-reviewer` · `r-reviewer` · `verifier` · `promote-memory-council`
 

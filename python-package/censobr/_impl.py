@@ -1,0 +1,22 @@
+"""The code behind the public functions in `_api.py`.
+
+A function without code here must be listed in `PARITY.md`, with the reason. The
+tests check it.
+"""
+
+from __future__ import annotations
+
+
+def __getattr__(name: str):
+    # imported here, because `_api` imports this module
+    from . import _api
+
+    if name not in _api.__all__:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+    def not_available(**kwargs):
+        raise NotImplementedError(
+            f"`{name}()` is not available in the Python version of censobr yet."
+        )
+
+    return not_available

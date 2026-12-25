@@ -24,3 +24,11 @@ docs
 
 # Crash dumps from Git Bash / MSYS
 *.stackdump
+
+# Python
+.venv/
+dist/
+__pycache__/
+.pytest_cache/
+.coverage
+coverage.xml

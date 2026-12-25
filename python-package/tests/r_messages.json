@@ -1,0 +1,403 @@
+[
+  {
+    "file": "add_labels_emigration.R",
+    "function": "add_labels_emigration",
+    "call": "cli_abort",
+    "text": [
+      "Labels for this data are only available for the year 2010"
+    ]
+  },
+  {
+    "file": "add_labels_families.R",
+    "function": "add_labels_families",
+    "call": "cli_abort",
+    "text": [
+      "Labels for this data are only available for the years c(2000, 2010, 2022)"
+    ]
+  },
+  {
+    "file": "add_labels_households.R",
+    "function": "add_labels_households",
+    "call": "cli_abort",
+    "text": [
+      "Labels for this data are only available for the years c(1960, 1970, 1980, 1991, 2000, 2010, 2022)"
+    ]
+  },
+  {
+    "file": "add_labels_mortality.R",
+    "function": "add_labels_mortality",
+    "call": "cli_abort",
+    "text": [
+      "Labels for this data are only available for the year c(2010, 2022)"
+    ]
+  },
+  {
+    "file": "add_labels_population.R",
+    "function": "add_labels_population",
+    "call": "cli_abort",
+    "text": [
+      "Labels for this data are only available for the years c(1960, 1970, 1980, 1991, 2000, 2010, 2022)"
+    ]
+  },
+  {
+    "file": "availability.R",
+    "function": "censobr_years",
+    "call": "cli_abort",
+    "text": [
+      "Internal error: no year list registered for {.val {key}}."
+    ]
+  },
+  {
+    "file": "cache.R",
+    "function": "set_censobr_cache_dir",
+    "call": "cli_inform",
+    "text": [
+      "censobr files will be cached at {.file {cache_dir}}."
+    ]
+  },
+  {
+    "file": "cache.R",
+    "function": "censobr_cache",
+    "call": "cli_abort",
+    "text": [
+      "The parameter 'print_tree' can only be TRUE if list_files = TRUE"
+    ]
+  },
+  {
+    "file": "cache.R",
+    "function": "censobr_cache",
+    "call": "cli_alert_info",
+    "text": [
+      "Cache directory is currently empty."
+    ]
+  },
+  {
+    "file": "cache.R",
+    "function": "censobr_cache",
+    "call": "cli_alert_success",
+    "text": [
+      "Removed {.file {removed}}."
+    ]
+  },
+  {
+    "file": "cache.R",
+    "function": "censobr_cache",
+    "call": "cli_alert_warning",
+    "text": [
+      "Not cached: {.file {not_cached}}. Use the exact file name, as listed by {.run censobr::censobr_cache()}."
+    ]
+  },
+  {
+    "file": "cache.R",
+    "function": "censobr_cache",
+    "call": "cli_alert_success",
+    "text": [
+      "The following cache directory has been deleted: {cache_dir}"
+    ]
+  },
+  {
+    "file": "cache.R",
+    "function": "censobr_cache",
+    "call": "cli_alert_warning",
+    "text": [
+      "{n} file{?s} could not be removed because {?it is/they are} still open in this R session. Restart R and run the function again to delete {?it/them}."
+    ]
+  },
+  {
+    "file": "cache.R",
+    "function": "censobr_cache",
+    "call": "cli_alert_info",
+    "text": [
+      "Files currently cached:"
+    ]
+  },
+  {
+    "file": "cache.R",
+    "function": "censobr_cache",
+    "call": "message",
+    "code": "paste0(fs::path(files), collapse = \"\\n\")"
+  },
+  {
+    "file": "cache.R",
+    "function": "delete_old_cache_dirs",
+    "call": "cli_alert_success",
+    "text": [
+      "Deleted {n} file{?s} ({size}) cached from {cli::qty(length(releases))}{?a previous data release/previous data releases}: {.val {releases}}."
+    ]
+  },
+  {
+    "file": "cache.R",
+    "function": "delete_old_cache_dirs",
+    "call": "cli_alert_info",
+    "text": [
+      "Kept {k} file{?s} of controlled-access microdata, which cannot be downloaded again: {.file {keep}}."
+    ]
+  },
+  {
+    "file": "cache.R",
+    "function": "delete_old_cache_dirs",
+    "call": "cli_alert_warning",
+    "text": [
+      "{n} file{?s} from a previous data release could not be removed because {?it is/they are} still open in this R session. Restart R and run {.run censobr::censobr_cache(delete_file = 'old')} to delete {?it/them}."
+    ]
+  },
+  {
+    "file": "data_dictionary.R",
+    "function": "data_dictionary",
+    "call": "cli_abort",
+    "text": [
+      "There is no data dictionary published for {.val {dataset}} data.",
+      "The variables of {.val {dataset}} are described in the 'microdata' dictionary, which you can open with {.code data_dictionary(year, dataset = 'microdata')}."
+    ]
+  },
+  {
+    "file": "docs_interview_manual.R",
+    "function": "interview_manual",
+    "call": "cli_abort",
+    "text": [
+      "Interview manual currently only available for the years {years_available}."
+    ]
+  },
+  {
+    "file": "docs_questionnaire.R",
+    "function": "questionnaire",
+    "call": "cli_abort",
+    "text": [
+      "Questionnaire currently only available for the years {years_available}."
+    ]
+  },
+  {
+    "file": "docs_questionnaire.R",
+    "function": "questionnaire",
+    "call": "cli_abort",
+    "text": [
+      "Questionnaire currently only available for the types: {data_sets}."
+    ]
+  },
+  {
+    "file": "import_microdata22_controlado.R",
+    "function": "import_microdata22",
+    "call": "cli_alert_info",
+    "text": [
+      "Unzipping files to temporary directory"
+    ]
+  },
+  {
+    "file": "import_microdata22_controlado.R",
+    "function": "import_microdata22",
+    "call": "cli_abort",
+    "text": [
+      "Please make sure to download from IBGE the zip file with the data saved in {.code .csv} format."
+    ]
+  },
+  {
+    "file": "import_microdata22_controlado.R",
+    "function": "import_microdata22",
+    "call": "cli_alert_info",
+    "code": "paste(\"Saving\", i, \"microdata.\")"
+  },
+  {
+    "file": "import_microdata22_controlado.R",
+    "function": "import_microdata22",
+    "call": "cli_alert_info",
+    "code": "paste(\"Finished saving 2022 controlled-microdata to cache dir at:\", cache_dir)"
+  },
+  {
+    "file": "merge_household.R",
+    "function": "merge_household_var",
+    "call": "cli_inform",
+    "text": [
+      "The population data set of 1980 and 1991 already includes all variables from the household data set."
+    ]
+  },
+  {
+    "file": "merge_household.R",
+    "function": "merge_household_var",
+    "call": "cli_abort",
+    "text": [
+      "Internal error: no household identifier ({.val P0100}, {.val M0100} or {.val F0100}) found in the main table."
+    ]
+  },
+  {
+    "file": "merge_household.R",
+    "function": "merge_household_var",
+    "call": "cli_alert_danger",
+    "text": [
+      "Merging household variables failed, possibly due to insufficient memory. Try again with a narrower {.arg columns} selection."
+    ]
+  },
+  {
+    "file": "merge_household.R",
+    "function": "merge_household_var",
+    "call": "cli_alert_danger",
+    "text": [
+      "The merged data set could not be opened. Please try again."
+    ]
+  },
+  {
+    "file": "read_population.R",
+    "function": "read_population",
+    "call": "cli_abort",
+    "text": [
+      "Labels for this data are only available for the years c(1960, 1970, 1980, 1991, 2000, 2010, 2022)"
+    ]
+  },
+  {
+    "file": "read_population.R",
+    "function": "read_population",
+    "call": "cli_alert_info",
+    "text": [
+      "Merging household variables. This can take a moment."
+    ]
+  },
+  {
+    "file": "utils.R",
+    "function": "download_file",
+    "call": "cli_alert_danger",
+    "text": [
+      "The file is not available at the source. Please try again later."
+    ]
+  },
+  {
+    "file": "utils.R",
+    "function": "download_file",
+    "call": "cli_alert_danger",
+    "text": [
+      "Download failed. Please check your internet connection and try again."
+    ]
+  },
+  {
+    "file": "utils.R",
+    "function": "download_file",
+    "call": "cli_alert_danger",
+    "text": [
+      "The downloaded file is incomplete. Please try again."
+    ]
+  },
+  {
+    "file": "utils.R",
+    "function": "arrow_open_dataset",
+    "call": "cli_alert_danger",
+    "text": [
+      "The controlled-access file in the censobr cache seems to be corrupted: {.file {filename}}. It has not been removed. Please import it again from the zip file you obtained from IBGE with {.run censobr::import_microdata22()}."
+    ]
+  },
+  {
+    "file": "utils.R",
+    "function": "arrow_open_dataset",
+    "call": "cli_alert_danger",
+    "text": [
+      "The file cached locally seems to be corrupted, and has been removed. Please run the function again to download it."
+    ]
+  },
+  {
+    "file": "utils.R",
+    "function": "cache_message",
+    "call": "cli_alert_info",
+    "text": [
+      "Reading data cached locally."
+    ]
+  },
+  {
+    "file": "utils.R",
+    "function": "cache_message",
+    "call": "cli_alert_info",
+    "text": [
+      "Overwriting data cached locally."
+    ]
+  },
+  {
+    "file": "utils.R",
+    "function": "cache_message",
+    "call": "cli_alert_info",
+    "text": [
+      "Downloading data and storing it locally for future use."
+    ]
+  },
+  {
+    "file": "utils.R",
+    "function": "cache_message",
+    "call": "cli_alert_info",
+    "text": [
+      "Downloading data. Setting 'cache = TRUE' is strongly recommended to speed up future use. File will be stored locally at: {dir_name}"
+    ]
+  },
+  {
+    "file": "utils.R",
+    "function": "error_columns_absent",
+    "call": "cli_abort",
+    "text": [
+      "Column{?s} {.val {absent}} not found in this data set.",
+      "Use {.code data_dictionary()} to see the variables available."
+    ]
+  },
+  {
+    "file": "utils.R",
+    "function": "error_arg_not_declared",
+    "call": "cli_abort",
+    "text": [
+      "Please declare the {.arg {arg}}.",
+      "Options: {options}."
+    ]
+  },
+  {
+    "file": "utils.R",
+    "function": "error_year_not_declared",
+    "call": "cli_abort",
+    "text": [
+      "Please declare the {.arg year} of the census."
+    ]
+  },
+  {
+    "file": "utils.R",
+    "function": "error_missing_years",
+    "call": "cli_abort",
+    "text": [
+      "Data currently available only for the years {years_available}."
+    ]
+  },
+  {
+    "file": "utils.R",
+    "function": "error_merge_households_years",
+    "call": "cli_abort",
+    "text": [
+      "{.arg merge_households = TRUE} is currently only available for the years {years_available}."
+    ]
+  },
+  {
+    "file": "utils.R",
+    "function": "error_merge_households_needs_columns",
+    "call": "cli_abort",
+    "text": [
+      "{.arg columns} is required when {.arg merge_households = TRUE}.",
+      "Merging household variables into the population microdata produces about 300 columns and can require more than 20 GB of memory. Please use {.arg columns} to select the variables you need -- they may come from either the population or the household data set."
+    ]
+  },
+  {
+    "file": "utils.R",
+    "function": "error_missing_datasets",
+    "call": "cli_abort",
+    "text": [
+      "Only the following data sets are currently available: {datasets_available}."
+    ]
+  },
+  {
+    "file": "utils.R",
+    "function": "warning_1960_microdata",
+    "call": "cli_warn",
+    "text": [
+      "This version of the 1960 microdata was compiled by {.pkg censobr} from two different releases elaborated by IBGE.",
+      "The data was processed to ensure consistency and new variables were added. See the documentation."
+    ]
+  },
+  {
+    "file": "utils.R",
+    "function": "warning_microdata22_not_imported",
+    "call": "cli_warn",
+    "text": [
+      "You are currently using the public version of the 2022 census microdata, which includes fewer variables. The complete set of 2022 microdata cannot be distributed directly by {.pkg censobr}.",
+      "IBGE releases the complete data set under controlled access, so they cannot be downloaded automatically. Please request the data in {.file .csv} format at {.url https://microdados.ibge.gov.br/}, and then import the zip file once using the function {.run censobr::import_microdata22()}.",
+      "See {.url https://ipea.github.io/censobr/articles/microdata_2022.html} or run {.run vignette('microdata_2022', package = 'censobr')}."
+    ]
+  }
+]

@@ -1,0 +1,198 @@
+# What R cannot tell Python. Read by export_from_r.R, edited by hand.
+
+# Arguments that give the error of censobr when left out, and not the usual one
+# of Python. `path` and `zip_path` must never be here: for them, "left out" and
+# "None" mean different things
+declared_by_user: [year, dataset, type]
+
+# Types of the arguments
+types:
+  year: int
+  columns: str | list[str] | None
+  add_labels: str | None
+  as_data_frame: bool
+  showProgress: bool
+  cache: bool
+  verbose: bool
+  merge_households: bool
+  dataset: str
+  type: str
+  list_files: bool
+  print_tree: bool
+  delete_file: str | list[str] | None
+  path: str | Path | None
+  zip_path: str | Path
+
+# Types of the results
+returns:
+  read_population: duckdb.DuckDBPyRelation | pandas.DataFrame
+  read_households: duckdb.DuckDBPyRelation | pandas.DataFrame
+  read_families: duckdb.DuckDBPyRelation | pandas.DataFrame
+  read_mortality: duckdb.DuckDBPyRelation | pandas.DataFrame
+  read_emigration: duckdb.DuckDBPyRelation | pandas.DataFrame
+  read_tracts: duckdb.DuckDBPyRelation | pandas.DataFrame
+  data_dictionary: str
+  questionnaire: str
+  interview_manual: str
+  censobr_cache: list[str]
+  set_censobr_cache_dir: str
+  get_censobr_cache_dir: str
+  import_microdata22: None
+
+# Text of the R help pages that needs other words in Python. `r` is the text
+# after the script has turned TRUE into True, `a = 1` into `a=1` and
+# c("a", "b") into ["a", "b"]. `only` limits it to some functions. The script
+# stops if the text in `r` is no longer in the help pages.
+replacements:
+  # results
+  - r: >-
+      the function returns an Arrow Dataset, which allows users to work with
+      larger-than-memory data. If `True`, the function returns `data.frame`.
+    python: >-
+      the function returns a DuckDB relation, which allows users to work with
+      larger-than-memory data. If `True`, the function returns a pandas
+      `DataFrame`, with labels as categories.
+  - r: An arrow `Dataset` or a `"data.frame"` object.
+    python: >-
+      A DuckDB relation or a pandas `DataFrame`. A relation is a query that has
+      not run yet. Use its variable name in `duckdb.sql()`, or its own methods,
+      such as `.filter()`, `.aggregate()` and `.df()`. Printing a relation runs
+      the query and shows its first rows.
+  - r: >-
+      When `verbose=True` and the session is interactive, the file is also
+      opened and the path is returned invisibly.
+    python: When `verbose=True` and the session is interactive, the file is also opened.
+  - r: Invisibly, a character vector with the paths of the files still in the cache directory
+    python: The paths of the files still in the cache directory
+  - r: Returns `None` invisibly and prints message.
+    python: Returns `None` and prints messages.
+  - r: The path to the cache directory, invisibly.
+    python: The path to the cache directory.
+
+  # columns
+  - r: A vector of column names to keep.
+    python: Names of the columns to keep, as a list or as a single text.
+  - r: then the `columns` vector can also include
+    python: then `columns` can also include
+  - r: >-
+      If the user passes `merge_households=True`, then `columns` can also
+      include the names of the households data set that should be kept.
+    python: ""
+    only: [read_households, read_families]
+  - r: See the Details section.
+    python: See the Notes section.
+
+  # memory
+  - r: The merge writes a temporary parquet file that is removed when the R session ends.
+    python: The merge is part of the query, and runs when you ask for the result.
+
+  # cache
+  - r: >-
+      Files from previous releases are deleted automatically the first time data
+      is downloaded in a session, and can be deleted at any time with
+      `delete_file="old"`. Set `options(censobr.keep_old_cache=True)` to keep
+      them, for example to go on working with an older data release.
+    python: >-
+      Files from previous releases are deleted automatically the first time data
+      is downloaded in a session, but only from the default cache directory of
+      the Python package. In a directory that you chose, a message says how much
+      space they use. They can be deleted at any time with `delete_file="old"`.
+      Set `censobr.options.keep_old_cache = True` to keep them, for example to go
+      on working with an older data release.
+  - r: This set directory is persistent across R sessions.
+    python: >-
+      This set directory is persistent across Python sessions. The Python and the
+      R package can share one directory, if both use the same data release.
+
+  # import of the 2022 census
+  - r: >-
+      The data imported via `import_microdata22()` lives in the cache directory
+      even if censobr updates to a new data release. This means you only need to
+      import the data once. Nonetheless, we strongly recommend you store the
+      original `.zip` from IBGE somewhere safe in case you need to import that
+      data again.
+    python: >-
+      censobr never deletes the imported files automatically. When censobr
+      updates to a new data release, you need to import the data again, so we
+      strongly recommend you store the original `.zip` from IBGE somewhere safe.
+  - r: >-
+      pass the exact names of these files to `censobr_cache(delete_file=...)`;
+      the vignette `vignette("microdata_2022", package="censobr")` shows how.
+    python: pass the exact names of these files to `censobr_cache(delete_file=...)`.
+
+# Patterns that must not appear in the Python help text
+r_only_words:
+  - \b(TRUE|FALSE|NULL)\b
+  - \bc\(
+  - "::"
+  - <-
+  - data\.frame
+  - "[Aa]rrow"
+  - dplyr
+  - \boptions\(
+  - vignette\(
+  - invisibl
+  - character vector
+  - \bR sessions?\b
+  - Details section
+
+# Written by hand, because the R ones use R syntax
+examples:
+  read_population: |
+    >>> import censobr, duckdb
+    >>> pop = censobr.read_population(
+    ...     year=2010,
+    ...     columns=["abbrev_state", "V0601", "V0010"],
+    ...     add_labels="pt",
+    ... )
+    >>> duckdb.sql(
+    ...     "SELECT abbrev_state, V0601, sum(V0010) AS people FROM pop GROUP BY ALL"
+    ... ).df()
+  read_households: |
+    >>> import censobr
+    >>> households = censobr.read_households(year=2010, showProgress=False)
+  read_families: |
+    >>> import censobr
+    >>> families = censobr.read_families(year=2000, showProgress=False)
+  read_mortality: |
+    >>> import censobr
+    >>> mortality = censobr.read_mortality(year=2010, showProgress=False)
+  read_emigration: |
+    >>> import censobr
+    >>> emigration = censobr.read_emigration(year=2010, showProgress=False)
+  read_tracts: |
+    >>> import censobr
+    >>> # a DuckDB relation
+    >>> tracts = censobr.read_tracts(year=2022, dataset="Domicilio", showProgress=False)
+    >>> # a pandas DataFrame
+    >>> tracts = censobr.read_tracts(
+    ...     year=2010, dataset="Basico", as_data_frame=True, showProgress=False
+    ... )
+  data_dictionary: |
+    >>> import censobr
+    >>> censobr.data_dictionary(year=2010, dataset="microdata")
+    >>> censobr.data_dictionary(year=2022, dataset="tracts")
+  questionnaire: |
+    >>> import censobr
+    >>> censobr.questionnaire(year=2010, type="long")
+  interview_manual: |
+    >>> import censobr
+    >>> censobr.interview_manual(year=2010)
+  censobr_cache: |
+    >>> import censobr
+    >>> # list all files cached
+    >>> censobr.censobr_cache(list_files=True)
+    >>> # delete a particular file, by its exact name
+    >>> censobr.censobr_cache(delete_file="2010_mortality_v1.0.0.parquet")
+  set_censobr_cache_dir: |
+    >>> import censobr
+    >>> censobr.set_censobr_cache_dir("D:/census")
+    >>> # go back to the default directory
+    >>> censobr.set_censobr_cache_dir(None)
+  get_censobr_cache_dir: |
+    >>> import censobr
+    >>> censobr.get_censobr_cache_dir()
+  import_microdata22: |
+    >>> import censobr
+    >>> censobr.import_microdata22(zip_path="path/to/the/file_from_IBGE.zip")
+    >>> population = censobr.read_population(year=2022)

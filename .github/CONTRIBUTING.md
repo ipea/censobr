@@ -53,6 +53,16 @@ you spend time on it.
   time. Please do not change it in a pull request.
 - **Value labels must be traceable.** Changes to `add_labels_*()` must match the IBGE data
   dictionary for that census year; please cite it in your pull request.
+- **The Python package follows the R code.** The functions, help text and value labels in
+  `python-package/` are generated from the R package. If you change `R/` or the help pages, run this from
+  the root of the repository and commit the files it changes. You only need R, with the packages dplyr,
+  jsonlite and yaml:
+
+  ```
+  Rscript python-package/helpers/export_from_r.R
+  ```
+
+  If the change also needs new Python code, we can write it in your pull request.
 - **Style.** Follow the existing code style, use `<-` for assignment, and use
   [cli](https://cli.r-lib.org/) for messages, warnings and errors.
 

@@ -2,9 +2,13 @@ on:
   push:
     branches:
       - main
+    paths-ignore: &only-python
+      - python-package/**
+      - .github/workflows/python-*.yaml
   pull_request:
     branches:
       - main
+    paths-ignore: *only-python
 
 name: R-CMD-check-CRAN
 

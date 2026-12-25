@@ -12,3 +12,15 @@ coverage:
         target: auto
         threshold: 1%
         informational: true
+
+# Coverage of each package. `carryforward` keeps the last known value when a
+# pull request changes only the other package
+flags:
+  r:
+    paths:
+      - R/
+    carryforward: true
+  python:
+    paths:
+      - python-package/
+    carryforward: true

@@ -1,0 +1,81 @@
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - python-package/**
+      - .github/workflows/python-check.yaml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - python-package/**
+      - .github/workflows/python-check.yaml
+
+name: python-check
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-check:
+    runs-on: ${{ matrix.config.os }}
+    timeout-minutes: 30
+
+    name: ${{ matrix.config.os }} (${{ matrix.config.python }})${{ matrix.config.oldest && ' oldest dependencies' || '' }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+        - {os: ubuntu-24.04, python: '3.11'}
+        - {os: ubuntu-24.04, python: '3.12'}
+        - {os: ubuntu-24.04, python: '3.13'}
+        - {os: ubuntu-24.04, python: '3.14'}
+        - {os: ubuntu-24.04, python: '3.15', coverage: true}
+        - {os: windows-latest, python: '3.11'}
+        - {os: windows-latest, python: '3.15'}
+        - {os: macos-latest, python: '3.11'}
+        - {os: macos-latest, python: '3.15'}
+        # the oldest dependencies that pyproject.toml allows
+        - {os: ubuntu-24.04, python: '3.11', oldest: true}
+
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.config.python }}
+
+      - name: Test
+        if: ${{ !matrix.config.oldest && !matrix.config.coverage }}
+        run: uv run --project python-package --locked pytest python-package/tests
+
+      - name: Test with the oldest dependencies
+        if: ${{ matrix.config.oldest }}
+        run: >
+          uv run --isolated --no-project
+          --resolution lowest-direct
+          --with ./python-package --with 'pytest>=8.0'
+          pytest -c python-package/pyproject.toml python-package/tests
+
+      # from the root, so that the report has the paths codecov.yml expects
+      - name: Test with coverage
+        if: ${{ matrix.config.coverage }}
+        run: >
+          uv run --project python-package --locked pytest python-package/tests
+          --cov=censobr --cov-report=xml --cov-report=term-missing
+
+      - uses: codecov/codecov-action@b9fd7d16f6d7d1b5d2bec1a2887e65ceed900238 # v4.6.0
+        if: ${{ matrix.config.coverage }}
+        with:
+          fail_ci_if_error: ${{ github.event_name != 'pull_request' || secrets.CODECOV_TOKEN }}
+          file: ./coverage.xml
+          plugin: noop
+          disable_search: true
+          token: ${{ secrets.CODECOV_TOKEN }}
+          flags: python

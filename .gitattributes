@@ -7,3 +7,9 @@
 # YAML requires spaces for indentation.
 *.yml whitespace=-indent-with-non-tab
 *.yaml whitespace=-indent-with-non-tab
+
+# Generated from the R code. Same line endings in every system, so that a check
+# on Linux does not report changes in files written on Windows
+python-package/censobr/_api.py text eol=lf linguist-generated=true
+python-package/censobr/extdata/* text eol=lf linguist-generated=true
+python-package/tests/r_messages.json text eol=lf linguist-generated=true

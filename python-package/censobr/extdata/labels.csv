@@ -1,0 +1,3926 @@
+dataset,year,variable,code,label
+emigration,2010,V1006,1,Urbana
+emigration,2010,V1006,2,Rural
+emigration,2010,V0303,1,Masculino
+emigration,2010,V0303,2,Feminino
+emigration,2010,V0303,9,Ignorado
+emigration,2010,V1005,1,Área urbanizada
+emigration,2010,V1005,2,Área não urbanizada
+emigration,2010,V1005,3,Área urbanizada isolada
+emigration,2010,V1005,4,Área rural de extensão urbana
+emigration,2010,V1005,5,Aglomerado rural (povoado)
+emigration,2010,V1005,6,Aglomerado rural (núcleo)
+emigration,2010,V1005,7,Aglomerado rural (outros)
+emigration,2010,V1005,8,Área rural exclusive aglomerado rural
+emigration,2010,V3061,8000004,Afeganistão
+emigration,2010,V3061,8000008,Albânia
+emigration,2010,V3061,8000012,Argélia
+emigration,2010,V3061,8000020,Andorra
+emigration,2010,V3061,8000024,Angola
+emigration,2010,V3061,8000028,Antígua e Barbuda
+emigration,2010,V3061,8000031,Azerbaidjão
+emigration,2010,V3061,8000032,Argentina
+emigration,2010,V3061,8000036,Austrália
+emigration,2010,V3061,8000040,Áustria
+emigration,2010,V3061,8000044,Bahamas
+emigration,2010,V3061,8000048,Bahrein
+emigration,2010,V3061,8000050,Bangladesh
+emigration,2010,V3061,8000051,Armênia
+emigration,2010,V3061,8000052,Barbados
+emigration,2010,V3061,8000056,Bélgica
+emigration,2010,V3061,8000064,Butão
+emigration,2010,V3061,8000068,Bolívia
+emigration,2010,V3061,8000070,Bósnia e Herzegovina
+emigration,2010,V3061,8000072,Botswana
+emigration,2010,V3061,8000084,Belize
+emigration,2010,V3061,8000090,Ilhas Salomão
+emigration,2010,V3061,8000096,Brunei Darussalan
+emigration,2010,V3061,8000100,Bulgária
+emigration,2010,V3061,8000104,Mianmar
+emigration,2010,V3061,8000108,Burundi
+emigration,2010,V3061,8000112,Belarus
+emigration,2010,V3061,8000116,Camboja
+emigration,2010,V3061,8000120,Camarões
+emigration,2010,V3061,8000124,Canadá
+emigration,2010,V3061,8000132,Cabo Verde
+emigration,2010,V3061,8000140,República Centro Africana
+emigration,2010,V3061,8000144,Sri Lanka
+emigration,2010,V3061,8000148,Chade
+emigration,2010,V3061,8000152,Chile
+emigration,2010,V3061,8000156,China
+emigration,2010,V3061,8000170,Colômbia
+emigration,2010,V3061,8000174,Comores
+emigration,2010,V3061,8000178,Congo
+emigration,2010,V3061,8000180,República Democrática do Congo
+emigration,2010,V3061,8000188,Costa Rica
+emigration,2010,V3061,8000191,Croácia
+emigration,2010,V3061,8000192,Cuba
+emigration,2010,V3061,8000196,Chipre
+emigration,2010,V3061,8000203,República Tcheca
+emigration,2010,V3061,8000204,Benin
+emigration,2010,V3061,8000208,Dinamarca
+emigration,2010,V3061,8000212,Dominica
+emigration,2010,V3061,8000214,República Dominicana
+emigration,2010,V3061,8000218,Equador
+emigration,2010,V3061,8000222,El Salvador
+emigration,2010,V3061,8000226,Guiné Equatorial
+emigration,2010,V3061,8000231,Etiópia
+emigration,2010,V3061,8000232,Eritréia
+emigration,2010,V3061,8000233,Estônia
+emigration,2010,V3061,8000242,Fiji
+emigration,2010,V3061,8000246,Finlândia
+emigration,2010,V3061,8000250,França
+emigration,2010,V3061,8000254,Guiana Francesa
+emigration,2010,V3061,8000262,Djibuti
+emigration,2010,V3061,8000266,Gabão
+emigration,2010,V3061,8000268,Geórgia
+emigration,2010,V3061,8000270,Gâmbia
+emigration,2010,V3061,8000276,Alemanha
+emigration,2010,V3061,8000288,Gana
+emigration,2010,V3061,8000296,Kiribati
+emigration,2010,V3061,8000300,Grécia
+emigration,2010,V3061,8000308,Granada
+emigration,2010,V3061,8000320,Guatemala
+emigration,2010,V3061,8000324,Guiné
+emigration,2010,V3061,8000328,Guiana
+emigration,2010,V3061,8000332,Haiti
+emigration,2010,V3061,8000336,Vaticano
+emigration,2010,V3061,8000340,Honduras
+emigration,2010,V3061,8000348,Hungria
+emigration,2010,V3061,8000352,Islândia
+emigration,2010,V3061,8000356,Índia
+emigration,2010,V3061,8000360,Indonésia
+emigration,2010,V3061,8000364,Irã
+emigration,2010,V3061,8000368,Iraque
+emigration,2010,V3061,8000372,Irlanda
+emigration,2010,V3061,8000376,Israel
+emigration,2010,V3061,8000380,Itália
+emigration,2010,V3061,8000384,Costa do Marfim
+emigration,2010,V3061,8000388,Jamaica
+emigration,2010,V3061,8000392,Japão
+emigration,2010,V3061,8000398,Casaquistão
+emigration,2010,V3061,8000400,Jordânia
+emigration,2010,V3061,8000404,Quênia
+emigration,2010,V3061,8000408,República Popular Democrática da Coreia
+emigration,2010,V3061,8000410,República da Coreia
+emigration,2010,V3061,8000414,Kuwait
+emigration,2010,V3061,8000417,Quirguistão
+emigration,2010,V3061,8000418,República Democrática Popular do Laos
+emigration,2010,V3061,8000422,Líbano
+emigration,2010,V3061,8000426,Lesoto
+emigration,2010,V3061,8000428,Letônia
+emigration,2010,V3061,8000430,Libéria
+emigration,2010,V3061,8000434,Líbia
+emigration,2010,V3061,8000438,Liechtenstein
+emigration,2010,V3061,8000440,Lituânia
+emigration,2010,V3061,8000442,Luxemburgo
+emigration,2010,V3061,8000450,Madagascar
+emigration,2010,V3061,8000454,Malawi
+emigration,2010,V3061,8000458,Malásia
+emigration,2010,V3061,8000462,Maldivas
+emigration,2010,V3061,8000466,Mali
+emigration,2010,V3061,8000470,Malta
+emigration,2010,V3061,8000478,Mauritânia
+emigration,2010,V3061,8000480,Maurício
+emigration,2010,V3061,8000484,México
+emigration,2010,V3061,8000492,Mônaco
+emigration,2010,V3061,8000496,Mongólia
+emigration,2010,V3061,8000498,República da Moldavia
+emigration,2010,V3061,8000499,Montenegro
+emigration,2010,V3061,8000504,Marrocos
+emigration,2010,V3061,8000508,Moçambique
+emigration,2010,V3061,8000512,Oman
+emigration,2010,V3061,8000516,Namíbia
+emigration,2010,V3061,8000520,Nauru
+emigration,2010,V3061,8000524,Nepal
+emigration,2010,V3061,8000528,Holanda
+emigration,2010,V3061,8000548,Vanuatu
+emigration,2010,V3061,8000554,Nova Zelândia
+emigration,2010,V3061,8000558,Nicarágua
+emigration,2010,V3061,8000562,Niger
+emigration,2010,V3061,8000566,Nigéria
+emigration,2010,V3061,8000578,Noruega
+emigration,2010,V3061,8000583,Federação dos Estados da Micronésia
+emigration,2010,V3061,8000584,Ilhas Marshall
+emigration,2010,V3061,8000585,Palau
+emigration,2010,V3061,8000586,Paquistão
+emigration,2010,V3061,8000591,Panamá
+emigration,2010,V3061,8000598,Papua Nova Guiné
+emigration,2010,V3061,8000600,Paraguai
+emigration,2010,V3061,8000604,Peru
+emigration,2010,V3061,8000608,Filipinas
+emigration,2010,V3061,8000616,Polônia
+emigration,2010,V3061,8000620,Portugal
+emigration,2010,V3061,8000624,Guiné Bissau
+emigration,2010,V3061,8000626,Timor Leste
+emigration,2010,V3061,8000634,Catar
+emigration,2010,V3061,8000642,Romênia
+emigration,2010,V3061,8000643,Rússia
+emigration,2010,V3061,8000646,Ruanda
+emigration,2010,V3061,8000659,São Cristóvão e Nevis
+emigration,2010,V3061,8000662,Santa Lúcia
+emigration,2010,V3061,8000670,Sao Vicente e Granadinas
+emigration,2010,V3061,8000674,San Marino
+emigration,2010,V3061,8000678,São Tomé e Príncipe
+emigration,2010,V3061,8000682,Arábia Saudita
+emigration,2010,V3061,8000686,Senegal
+emigration,2010,V3061,8000688,Sérvia
+emigration,2010,V3061,8000690,Seychelles
+emigration,2010,V3061,8000694,Serra Leoa
+emigration,2010,V3061,8000702,Cingapura
+emigration,2010,V3061,8000703,Eslováquia
+emigration,2010,V3061,8000704,Vietnã
+emigration,2010,V3061,8000705,Eslovênia
+emigration,2010,V3061,8000706,Somália
+emigration,2010,V3061,8000710,África do SUL
+emigration,2010,V3061,8000716,Zimbabue
+emigration,2010,V3061,8000724,Espanha
+emigration,2010,V3061,8000736,Sudão
+emigration,2010,V3061,8000740,Suriname
+emigration,2010,V3061,8000748,Suazilândia
+emigration,2010,V3061,8000752,Suécia
+emigration,2010,V3061,8000756,Suíça
+emigration,2010,V3061,8000760,Síria
+emigration,2010,V3061,8000762,Tadjiquistão
+emigration,2010,V3061,8000764,Tailândia
+emigration,2010,V3061,8000768,Togo
+emigration,2010,V3061,8000776,Tonga
+emigration,2010,V3061,8000780,Trinidad e Tobago
+emigration,2010,V3061,8000784,Emirados Árabes Unidos
+emigration,2010,V3061,8000788,Tunísia
+emigration,2010,V3061,8000792,Turquia
+emigration,2010,V3061,8000795,Turcomenistão
+emigration,2010,V3061,8000798,Tuvalu
+emigration,2010,V3061,8000800,Uganda
+emigration,2010,V3061,8000804,Ucrânia
+emigration,2010,V3061,8000807,Macedônia
+emigration,2010,V3061,8000818,Egito
+emigration,2010,V3061,8000826,Reino Unido
+emigration,2010,V3061,8000834,Tanzânia
+emigration,2010,V3061,8000840,Estados Unidos
+emigration,2010,V3061,8000854,Burkina Fasso
+emigration,2010,V3061,8000858,Uruguai
+emigration,2010,V3061,8000860,Uzbequistão
+emigration,2010,V3061,8000862,Venezuela
+emigration,2010,V3061,8000882,Samoa
+emigration,2010,V3061,8000887,Iêmen
+emigration,2010,V3061,8000894,Zâmbia
+emigration,2010,V3061,8000998,Ignorado
+emigration,2010,V3061,8000999,Não sabia país estrangeiro
+families,2000,V1004,1,Belém
+families,2000,V1004,2,Grande São Luís
+families,2000,V1004,3,Fortaleza
+families,2000,V1004,4,Natal
+families,2000,V1004,5,Recife
+families,2000,V1004,6,Maceió
+families,2000,V1004,7,Salvador
+families,2000,V1004,8,Belo Horizonte
+families,2000,V1004,9,Colar Metropolitano da RM de Belo Horizonte
+families,2000,V1004,10,Vale do Aço
+families,2000,V1004,11,Colar Metropolitano da RM do Vale do Aço
+families,2000,V1004,12,Grande Vitória
+families,2000,V1004,13,Rio de Janeiro
+families,2000,V1004,14,São Paulo
+families,2000,V1004,15,Baixada Santista
+families,2000,V1004,16,Campinas
+families,2000,V1004,17,Curitiba
+families,2000,V1004,18,Londrina
+families,2000,V1004,19,Maringá
+families,2000,V1004,20,Florianópolis
+families,2000,V1004,21,Área de Expansão Metropolitana da RM de Florianópolis
+families,2000,V1004,22,Núcleo Metropolitano da RM Vale do Itajaí
+families,2000,V1004,23,Área de Expansão Metropolitana da RM Vale do Itajaí
+families,2000,V1004,24,Norte/Nordeste Catarinense
+families,2000,V1004,25,Área de Expansão Metropolitana da RM Norte/Nordeste Catarinense
+families,2000,V1004,26,Porto Alegre
+families,2000,V1004,27,Goiânia
+families,2000,V1004,28,RIDE (Região Integrada de Desenvolvimento do Distrito Federal e Entorno)
+families,2000,CODV0404,0,Única (uma só família vive no domicílio)
+families,2000,CODV0404,1,Famílias conviventes: 1ª família
+families,2000,CODV0404,2,Famílias conviventes: 2ª família
+families,2000,CODV0404,3,Famílias conviventes: 3ª família
+families,2000,CODV0404,4,Famílias conviventes: 4ª família
+families,2000,CODV0404,5,Famílias conviventes: 5ª família e mais
+families,2000,CODV0404,9,Morador individual
+families,2000,CODV0404_2,1,Casal sem filhos
+families,2000,CODV0404_2,2,Casal com filhos menores de 14 anos
+families,2000,CODV0404_2,3,Casal com filhos de 14 anos ou mais
+families,2000,CODV0404_2,4,Casal com filhos de idades variadas
+families,2000,CODV0404_2,5,Mãe com filhos menores de 14 anos
+families,2000,CODV0404_2,6,Mãe com filhos de 14 anos ou mais
+families,2000,CODV0404_2,7,Mãe com filhos de idades variadas
+families,2000,CODV0404_2,8,Pai com filhos menores de 14 anos
+families,2000,CODV0404_2,9,Pai com filhos de 14 anos ou mais
+families,2000,CODV0404_2,10,Pai com filhos de idades variadas
+families,2000,CODV0404_2,11,Outros tipos de famílias
+families,2000,CODV0404_2,12,Morador individual
+families,2000,CODV4615B,1,"Até 0,25 salário mínimo"
+families,2000,CODV4615B,2,"Mais de 0,25 a 0,5 salário mínimo"
+families,2000,CODV4615B,3,"Mais de 0,5 a 1 salário mínimo"
+families,2000,CODV4615B,4,Mais de 1 a 2 salários mínimos
+families,2000,CODV4615B,5,Mais de 2 a 3 salários mínimos
+families,2000,CODV4615B,6,Mais de 3 a 5 salários mínimos
+families,2000,CODV4615B,7,Mais de 5 a 10 salários mínimos
+families,2000,CODV4615B,8,Mais de 10 a 15 salários mínimos
+families,2000,CODV4615B,9,Mais de 15 a 20 salários mínimos
+families,2000,CODV4615B,10,Mais de 20 a 30 salários mínimos
+families,2000,CODV4615B,11,Mais de 30 salários mínimos
+families,2000,CODV4615B,12,Sem rendimento
+families,2000,CODV4615C,1,"Até 0,25 salário mínimo"
+families,2000,CODV4615C,2,"Mais de 0,25 a 0,5 salário mínimo"
+families,2000,CODV4615C,3,"Mais de 0,5 a 0,75 salário mínimo"
+families,2000,CODV4615C,4,"Mais de 0,75 a 1 salário mínimo"
+families,2000,CODV4615C,5,"Mais de 1 a 1,25 salários mínimos"
+families,2000,CODV4615C,6,"Mais de 1,25 a 1,5 salários mínimos"
+families,2000,CODV4615C,7,"Mais de 1,5 a 2 salários mínimos"
+families,2000,CODV4615C,8,Mais de 2 a 3 salários mínimos
+families,2000,CODV4615C,9,Mais de 3 a 5 salários mínimos
+families,2000,CODV4615C,10,Mais de 5 a 10 salários mínimos
+families,2000,CODV4615C,11,Mais de 10 a 15 salários mínimos
+families,2000,CODV4615C,12,Mais de 15 a 20 salários mínimos
+families,2000,CODV4615C,13,Mais de 20 a 30 salários mínimos
+families,2000,CODV4615C,14,Mais de 30 salários mínimos
+families,2000,CODV4615C,15,Sem rendimento
+families,2000,CODV4615_7400,1,"Até 0,25 salário mínimo"
+families,2000,CODV4615_7400,2,"Mais de 0,25 a 0,5 salário mínimo"
+families,2000,CODV4615_7400,3,"Mais de 0,5 a 1 salário mínimo"
+families,2000,CODV4615_7400,4,Mais de 1 a 2 salários mínimos
+families,2000,CODV4615_7400,5,Mais de 2 a 3 salários mínimos
+families,2000,CODV4615_7400,6,Mais de 3 a 5 salários mínimos
+families,2000,CODV4615_7400,7,Mais de 5 a 10 salários mínimos
+families,2000,CODV4615_7400,8,Mais de 10 a 15 salários mínimos
+families,2000,CODV4615_7400,9,Mais de 15 a 20 salários mínimos
+families,2000,CODV4615_7400,10,Mais de 20 a 30 salários mínimos
+families,2000,CODV4615_7400,11,Mais de 30 salários mínimos
+families,2000,CODV4615_7400,12,Sem rendimento
+families,2000,CODV7400,1,1 pessoa
+families,2000,CODV7400,2,2 pessoas
+families,2000,CODV7400,3,3 pessoas
+families,2000,CODV7400,4,4 pessoas
+families,2000,CODV7400,5,5 pessoas
+families,2000,CODV7400,6,6 pessoas
+families,2000,CODV7400,7,7 pessoas
+families,2000,CODV7400,8,8 pessoas
+families,2000,CODV7400,9,9 pessoas
+families,2000,CODV7400,10,10 pessoas
+families,2000,CODV7400,11,11 pessoas
+families,2000,CODV7400,12,12 pessoas
+families,2000,CODV7400,13,13 pessoas
+families,2000,CODV7400,14,14 pessoas
+families,2000,CODV7400,15,15 ou mais pessoas
+families,2000,CODV7400A,0,nenhum
+families,2000,CODV7400A,1,1 homem
+families,2000,CODV7400A,2,2 homens
+families,2000,CODV7400A,3,3 homens
+families,2000,CODV7400A,4,4 homens
+families,2000,CODV7400A,5,5 homens
+families,2000,CODV7400A,6,6 homens
+families,2000,CODV7400A,7,7 homens
+families,2000,CODV7400A,8,8 homens
+families,2000,CODV7400A,9,9 homens
+families,2000,CODV7400A,10,10 homens
+families,2000,CODV7400A,11,11 homens
+families,2000,CODV7400A,12,12 homens
+families,2000,CODV7400A,13,13 homens
+families,2000,CODV7400A,14,14 homens
+families,2000,CODV7400A,15,15 ou mais homens
+families,2000,CODV7400B,0,nenhuma
+families,2000,CODV7400B,1,1 mulher
+families,2000,CODV7400B,2,2 mulheres
+families,2000,CODV7400B,3,3 mulheres
+families,2000,CODV7400B,4,4 mulheres
+families,2000,CODV7400B,5,5 mulheres
+families,2000,CODV7400B,6,6 mulheres
+families,2000,CODV7400B,7,7 mulheres
+families,2000,CODV7400B,8,8 mulheres
+families,2000,CODV7400B,9,9 mulheres
+families,2000,CODV7400B,10,10 mulheres
+families,2000,CODV7400B,11,11 mulheres
+families,2000,CODV7400B,12,12 mulheres
+families,2000,CODV7400B,13,13 mulheres
+families,2000,CODV7400B,14,14 mulheres
+families,2000,CODV7400B,15,15 ou mais mulheres
+families,2022,F0120,1,Área urbana de alta densidade de edificações
+families,2022,F0120,2,Área urbana de baixa densidade de edificações
+families,2022,F0120,3,Núcleo urbano
+families,2022,F0120,5,Povoado
+families,2022,F0120,6,Núcleo rural
+families,2022,F0120,7,Lugarejo
+families,2022,F0120,8,Área rural (exclusive aglomerados)
+families,2022,F0130,1,Domicílio particular permanente ocupado
+families,2022,F0130,5,Domicílio particular improvisado ocupado
+families,2022,F0130,6,Domicílio coletivo com morador
+families,2022,F0140,1,Urbana
+families,2022,F0140,2,Rural
+families,2022,F0150,1,Única
+families,2022,F0150,2,Convivente - principal
+families,2022,F0150,3,Convivente - segunda
+families,2022,F0150,4,Convivente - terceira
+families,2022,F0150,5,Convivente - quarta
+families,2022,F0150,6,Convivente - quinta
+families,2022,F0150,7,Convivente - sexta
+families,2022,F0150,8,Convivente - sétima
+families,2022,F0150,9,Convivente - oitava
+families,2022,F0150,10,Convivente - nona
+families,2022,F0170,1,Masculino
+families,2022,F0170,2,Feminino
+families,2022,F0180,1,0 a 4 anos
+families,2022,F0180,2,5 a 9 anos
+families,2022,F0180,3,10 a 14 anos
+families,2022,F0180,4,15 a 19 anos
+families,2022,F0180,5,20 a 24 anos
+families,2022,F0180,6,25 a 29 anos
+families,2022,F0180,7,30 a 34 anos
+families,2022,F0180,8,35 a 39 anos
+families,2022,F0180,9,40 a 44 anos
+families,2022,F0180,10,45 a 49 anos
+families,2022,F0180,11,50 a 54 anos
+families,2022,F0180,12,55 a 59 anos
+families,2022,F0180,13,60 a 64 anos
+families,2022,F0180,14,65 a 69 anos
+families,2022,F0180,15,70 a 74 anos
+families,2022,F0180,16,75 a 79 anos
+families,2022,F0180,17,80 anos ou mais
+families,2022,F0180,99,Ignorado
+families,2022,F0190,1,Sem instrução e fundamental incompleto
+families,2022,F0190,2,Fundamental completo e médio incompleto
+families,2022,F0190,3,Médio completo e superior incompleto
+families,2022,F0190,4,Superior completo
+families,2022,F0200,1,Branca
+families,2022,F0200,2,Preta
+families,2022,F0200,3,Amarela
+families,2022,F0200,4,Parda
+families,2022,F0200,5,Indígena
+families,2022,F0200,9,Ignorado
+families,2022,F0210,1,Casal sem filhos
+families,2022,F0210,2,Casal sem filhos e com parentes
+families,2022,F0210,3,Casal com filhos
+families,2022,F0210,4,Casal com filhos e com parentes
+families,2022,F0210,5,Mulher sem cônjuge com filhos
+families,2022,F0210,6,Mulher sem cônjuge com filhos e com parentes
+families,2022,F0210,7,Homem sem cônjuge com filhos
+families,2022,F0210,8,Homem sem cônjuge com filhos e com parentes
+families,2022,F0210,9,Mulher ou homem com dois ou mais cônjuges
+families,2022,F0210,10,Outro
+families,2022,F0220,1,Casal sem filhos
+families,2022,F0220,2,Casal com filhos
+families,2022,F0220,3,Mulher sem cônjuge com filhos
+families,2022,F0220,4,Homem sem cônjuge com filhos
+families,2022,F0270,1,Ambos com rendimento
+families,2022,F0270,2,Responsável com rendimento e cônjuge ou companheiro(a) sem rendimento
+families,2022,F0270,3,Responsável sem rendimento e cônjuge ou companheiro(a) com rendimento
+families,2022,F0270,4,Ambos sem rendimento
+households,1960,V1006,1,Urbana
+households,1960,V1006,2,Rural
+households,1960,censobr_source,1,"Registro advindo da amostra de 1,27%"
+households,1960,censobr_source,2,Registro advindo da amostra de 25%
+households,1960,V101,1,Domicílio particular único
+households,1960,V101,2,Domicílio particular 1ª família
+households,1960,V101,3,Domicílio coletivo
+households,1960,V101,4,Domicílio particular 2ª família
+households,1960,V101,5,Domicílio particular 3ª família
+households,1960,V101,9,Boletim individual
+households,1960,V102,4,Durável
+households,1960,V102,5,Rústico
+households,1960,V102,6,Improvisado
+households,1960,V102,7,Ignorado
+households,1960,V103,0,Ignorado
+households,1960,V103,7,Próprio
+households,1960,V103,8,Alugado
+households,1960,V103,9,Outra
+households,1960,V104,0,Até 500
+households,1960,V104,1,De 501 a 1000
+households,1960,V104,2,De 1001 a 2000
+households,1960,V104,3,De 2001 a 4000
+households,1960,V104,4,De 4001 a 6000
+households,1960,V104,5,De 6001 a 10000
+households,1960,V104,6,De 10001 a 20000
+households,1960,V104,7,De 20001 e mais
+households,1960,V104,8,Não paga aluguel
+households,1960,V104,9,Ignorado
+households,1960,V105,0,Rede geral com canalização externa
+households,1960,V105,1,Poço/nascente com canalização
+households,1960,V105,2,Poço/nascente sem canalização
+households,1960,V105,3,Outra forma de abastecimento
+households,1960,V105,4,Ignorada
+households,1960,V105,9,Rede geral com canalização interna
+households,1960,V106,4,Rede de esgoto
+households,1960,V106,5,Fossa asséptica
+households,1960,V106,6,Fossa rudimentar
+households,1960,V106,7,Outro escoadouro
+households,1960,V106,8,Não tem
+households,1960,V106,9,Ignorado
+households,1960,V107,0,Carvão
+households,1960,V107,1,Elétrico
+households,1960,V107,2,Gás
+households,1960,V107,3,Óleo/querosene
+households,1960,V107,4,Não tem
+households,1960,V107,5,Ignorado
+households,1960,V107,9,Lenha
+households,1960,V108,5,Tem
+households,1960,V108,6,Não tem
+households,1960,V108,7,Ignorado
+households,1960,V109,7,Tem
+households,1960,V109,8,Não tem
+households,1960,V109,9,Ignorado
+households,1960,V110,0,Não tem
+households,1960,V110,1,Ignorado
+households,1960,V110,9,Tem
+households,1960,V111,1,Tem
+households,1960,V111,2,Não tem
+households,1960,V111,3,Ignorado
+households,1960,V118,1,Urbana
+households,1960,V118,3,Suburbana
+households,1960,V118,5,Rural
+households,1960,censobr_urban,0,Rural
+households,1960,censobr_urban,1,Urbana e suburbana
+households,1960,censobr_diag_households,2,"Problema não corrigido, mas ignorável (valores inválidos, não listados no dicionário, marcados como missing)"
+households,1960,censobr_diag_households,3,Registro não problemático
+households,1970,V1006,1,Urbana
+households,1970,V1006,2,Rural
+households,1970,V004,0,Urbana
+households,1970,V004,1,Suburbana
+households,1970,V004,2,Rural
+households,1970,V007,0,Particular
+households,1970,V007,1,Coletivo
+households,1970,V008,0,Durável
+households,1970,V008,1,Rústico
+households,1970,V008,2,Improvisado
+households,1970,V009,0,Sem declaração
+households,1970,V009,1,Próprio já pago
+households,1970,V009,2,Próprio em aquisição
+households,1970,V009,3,Alugado
+households,1970,V009,4,Cedido
+households,1970,V009,5,Outra condição
+households,1970,V010,0,Sem declaração
+households,1970,V010,1,Até 15 NCr$
+households,1970,V010,2,De 16 a 30 NCr$
+households,1970,V010,3,De 31 a 60 NCr$
+households,1970,V010,4,De 61 a 120 NCr$
+households,1970,V010,5,De 121 a 240 NCr$
+households,1970,V010,6,De 241 a 480 NCr$
+households,1970,V010,7,De 481 a 960 NCr$
+households,1970,V010,8,De 961 NCr$ e mais
+households,1970,V010,9,Não paga aluguel
+households,1970,V011,0,Sem declaração
+households,1970,V011,1,Menos de 1 ano
+households,1970,V011,2,1 ano
+households,1970,V011,3,2 anos
+households,1970,V011,4,De 3 a 6 anos
+households,1970,V011,5,De 7 a 10 anos
+households,1970,V011,6,De 11 anos e mais
+households,1970,V012,0,Sem declaração
+households,1970,V012,1,Rede geral com canalização interna
+households,1970,V012,2,Rede geral sem canalização interna
+households,1970,V012,3,Poço ou nascente com canalização interna
+households,1970,V012,4,Poço ou nascente sem canalização interna
+households,1970,V012,5,Outra forma
+households,1970,V013,0,Sem declaração
+households,1970,V013,1,Rede geral de esgoto
+households,1970,V013,2,Fossa séptica
+households,1970,V013,3,Fossa rudimentar
+households,1970,V013,4,Outro escoadouro
+households,1970,V013,5,Não tem
+households,1970,V015,0,Sem declaração
+households,1970,V015,1,Lenha
+households,1970,V015,2,Gás
+households,1970,V015,3,Carvão
+households,1970,V015,4,Óleo ou querosene
+households,1970,V015,5,Elétrico
+households,1970,V015,6,Não tem
+households,1970,V014,0,Sem declaração
+households,1970,V014,1,Tem
+households,1970,V014,2,Não tem
+households,1970,V016,0,Sem declaração
+households,1970,V016,1,Tem
+households,1970,V016,2,Não tem
+households,1970,V017,0,Sem declaração
+households,1970,V017,1,Tem
+households,1970,V017,2,Não tem
+households,1970,V018,0,Sem declaração
+households,1970,V018,1,Tem
+households,1970,V018,2,Não tem
+households,1970,V019,0,Sem declaração
+households,1970,V019,1,Tem
+households,1970,V019,2,Não tem
+households,1980,V1006,1,Urbana
+households,1980,V1006,2,Rural
+households,1980,V198,1,Cidade ou vila
+households,1980,V198,3,Área urbana isolada
+households,1980,V198,5,Aglomerado rural
+households,1980,V198,7,Zona rural
+households,1980,V201,1,Particular permanente
+households,1980,V201,3,Particular improvisado
+households,1980,V201,5,Coletivo permanente
+households,1980,V201,7,Coletivo improvisado
+households,1980,V202,1,Casa
+households,1980,V202,3,Apartamento
+households,1980,V203,0,Outro
+households,1980,V203,2,Alvenaria
+households,1980,V203,4,Madeira
+households,1980,V203,6,Taipa não revestida
+households,1980,V203,7,Material aproveitado
+households,1980,V203,8,Palha
+households,1980,V203,9,Ignorado
+households,1980,V204,0,Outro
+households,1980,V204,1,Madeira
+households,1980,V204,3,Cerâmica
+households,1980,V204,4,Cimento
+households,1980,V204,6,Material aproveitado
+households,1980,V204,7,Tijolo
+households,1980,V204,8,Terra
+households,1980,V204,9,Ignorado
+households,1980,V205,0,Outro
+households,1980,V205,1,Laje de concreto
+households,1980,V205,2,Telha de barro
+households,1980,V205,3,Telha de cimento-amianto
+households,1980,V205,4,Zinco
+households,1980,V205,5,Madeira
+households,1980,V205,6,Palha
+households,1980,V205,7,Material aproveitado
+households,1980,V205,9,Ignorado
+households,1980,V206,0,Sem canalização interna - outra forma
+households,1980,V206,1,Com canalização interna - rede geral
+households,1980,V206,3,Com canalização interna - poço ou nascente
+households,1980,V206,5,Com canalização interna - outra forma
+households,1980,V206,6,Sem canalização interna - rede geral
+households,1980,V206,7,Sem canalização interna - poço ou nascente
+households,1980,V206,9,Ignorado
+households,1980,V207,0,Outro
+households,1980,V207,2,Rede geral
+households,1980,V207,4,Fossa séptica
+households,1980,V207,6,Fossa rudimentar
+households,1980,V207,8,Não tem
+households,1980,V207,9,Ignorado
+households,1980,V208,1,Só do domicílio
+households,1980,V208,3,Comum a mais de um domicílio
+households,1980,V208,8,Não tem
+households,1980,V208,9,Ignorado
+households,1980,V209,0,Outra
+households,1980,V209,1,Próprio - já acabou de pagar
+households,1980,V209,3,Próprio - não acabou de pagar
+households,1980,V209,5,Alugado
+households,1980,V209,6,Cedido por empregador
+households,1980,V209,7,Cedido por particular
+households,1980,V209,9,Ignorado
+households,1980,V214,1,Fogão
+households,1980,V214,3,Fogão improvisado
+households,1980,V214,5,Fogareiro
+households,1980,V214,8,Não tem
+households,1980,V214,9,Ignorado
+households,1980,V215,1,Gás de botijão
+households,1980,V215,2,Gás canalizado
+households,1980,V215,3,Lenha
+households,1980,V215,4,Carvão
+households,1980,V215,5,Óleo ou querosene
+households,1980,V215,6,Álcool
+households,1980,V215,7,Eletricidade
+households,1980,V215,8,Não tem
+households,1980,V215,9,Ignorado
+households,1980,V217,2,Tem - com medidor
+households,1980,V217,4,Tem - sem medidor
+households,1980,V217,8,Não tem
+households,1980,V217,9,Ignorado
+households,1980,V220,1,A cores
+households,1980,V220,3,A cores e preto e branco
+households,1980,V220,5,Preto e branco
+households,1980,V220,8,Não tem
+households,1980,V220,9,Ignorado
+households,1980,V221,1,Tem - para uso particular
+households,1980,V221,3,Tem - para trabalho
+households,1980,V221,8,Não tem
+households,1980,V221,9,Ignorado
+households,1980,V216,1,Tem
+households,1980,V216,8,Não tem
+households,1980,V216,9,Ignorado
+households,1980,V218,1,Tem
+households,1980,V218,8,Não tem
+households,1980,V218,9,Ignorado
+households,1980,V219,1,Tem
+households,1980,V219,8,Não tem
+households,1980,V219,9,Ignorado
+households,1991,V1006,1,Urbana
+households,1991,V1006,2,Rural
+households,1991,V0201,1,Particular permanente
+households,1991,V0201,2,Particular improvisado
+households,1991,V0201,3,Coletivo
+households,1991,V0202,1,Casa isolada ou de condomínio
+households,1991,V0202,2,Casa em conjunto residencial popular
+households,1991,V0202,3,Casa em aglomerado subnormal
+households,1991,V0202,4,Apartamento isolado ou de condomínio
+households,1991,V0202,5,Apartamento em conjunto residencial popular
+households,1991,V0202,6,Apartamento em aglomerado subnormal
+households,1991,V0202,7,Cômodos
+households,1991,V0207,0,Não tem
+households,1991,V0207,1,Só do domicílio
+households,1991,V0207,2,Comum a mais de um domicílio
+households,1991,V0208,1,Próprio - a construção e o terreno
+households,1991,V0208,2,Próprio - só a construção
+households,1991,V0208,3,Alugado
+households,1991,V0208,4,Cedido por empregador
+households,1991,V0208,5,Cedido por particular
+households,1991,V0208,6,Outra
+households,1991,V0210,0,Não tem fogão ou fogareiro
+households,1991,V0210,1,Gás canalizado
+households,1991,V0210,2,Só gás de botijão
+households,1991,V0210,3,Só lenha
+households,1991,V0210,4,Gás de botijão e lenha
+households,1991,V0210,5,Carvão
+households,1991,V0210,6,Outro
+households,1991,V0206,0,Não tem
+households,1991,V0206,1,Rede geral
+households,1991,V0206,2,Fossa séptica ligada à rede pluvial
+households,1991,V0206,3,Fossa séptica sem escoadouro
+households,1991,V0206,4,Fossa rudimentar
+households,1991,V0206,5,Vala negra
+households,1991,V0206,6,Outro
+households,1991,V0206,7,Não sabe
+households,1991,V0214,1,Coletado diretamente
+households,1991,V0214,2,Coletado indiretamente
+households,1991,V0214,3,Queimado
+households,1991,V0214,4,Enterrado
+households,1991,V0214,5,Jogado em terreno baldio
+households,1991,V0214,6,"Jogado em rio, lago ou mar"
+households,1991,V0214,7,Outro
+households,1991,V0216,0,Não tem
+households,1991,V0216,1,Tem
+households,1991,V0217,0,Não tem
+households,1991,V0217,1,Uma linha
+households,1991,V0217,2,Duas ou mais linhas
+households,1991,V0218,0,Não tem
+households,1991,V0218,1,Um carro
+households,1991,V0218,2,Dois carros
+households,1991,V0218,3,Três ou mais carros
+households,1991,V0219,0,Não tem
+households,1991,V0219,1,Próprio
+households,1991,V0219,2,Cedido
+households,1991,V0220,0,Não tem
+households,1991,V0220,1,Tem
+households,1991,V0221,1,Elétrica com medidor
+households,1991,V0221,2,Elétrica sem medidor
+households,1991,V0221,3,Óleo ou querosene
+households,1991,V0221,4,Outra
+households,1991,V0222,0,Não tem
+households,1991,V0222,1,Uma porta
+households,1991,V0222,2,Mais de uma porta
+households,1991,V0205,1,Rede geral com canalização interna
+households,1991,V0205,2,Poço ou nascente com canalização interna
+households,1991,V0205,3,Outra forma com canalização interna
+households,1991,V0205,4,Rede geral sem canalização interna
+households,1991,V0205,5,Poço ou nascente sem canalização interna
+households,1991,V0205,6,Outra forma sem canalização interna
+households,1991,V0223,0,Não tem
+households,1991,V0223,1,Tem
+households,1991,V1061,1,Área urbanizada
+households,1991,V1061,2,Área não urbanizada
+households,1991,V1061,3,Área urbana isolada
+households,1991,V1061,4,Aglomerado rural de extensão urbana
+households,1991,V1061,5,Aglomerado rural isolado ou povoado
+households,1991,V1061,6,Aglomerado rural isolado ou núcleo
+households,1991,V1061,7,Outros aglomerados
+households,1991,V1061,8,Área rural (exclusive aglomerado rural)
+households,1991,V7003,0,Não metropolitana
+households,1991,V7003,1,Belém
+households,1991,V7003,2,Fortaleza
+households,1991,V7003,3,Recife
+households,1991,V7003,4,Salvador
+households,1991,V7003,5,Belo Horizonte
+households,1991,V7003,6,Rio de Janeiro
+households,1991,V7003,7,São Paulo
+households,1991,V7003,8,Curitiba
+households,1991,V7003,9,Porto Alegre
+households,1991,V0203,1,Alvenaria
+households,1991,V0203,2,Madeira aparelhada
+households,1991,V0203,3,Taipa não revestida
+households,1991,V0203,4,Material aproveitado
+households,1991,V0203,5,Palha
+households,1991,V0203,6,Outro
+households,1991,V0204,1,Laje de concreto
+households,1991,V0204,2,Telha de barro
+households,1991,V0204,3,Telha de cimento-amianto
+households,1991,V0204,4,Zinco
+households,1991,V0204,5,Madeira aparelhada
+households,1991,V0204,6,Palha
+households,1991,V0204,7,Material aproveitado
+households,1991,V0204,8,Outro
+households,1991,V2094,0,Não paga
+households,1991,V2094,1,Até 1/4 de salário mínimo
+households,1991,V2094,2,Mais de 1/4 a 1/2 salário mínimo
+households,1991,V2094,3,Mais de 1/2 a 1 salário mínimo
+households,1991,V2094,4,Mais de 1 a 2 salários mínimos
+households,1991,V2094,5,Mais de 2 a 3 salários mínimos
+households,1991,V2094,6,Mais de 3 a 4 salários mínimos
+households,1991,V2094,7,Mais de 4 a 5 salários mínimos
+households,1991,V2094,8,Mais de 5 salários mínimos
+households,1991,V2094,9,Sem declaração
+households,1991,V2112,1,"Até 0,5"
+households,1991,V2112,2,"Mais de 0,5 a 1"
+households,1991,V2112,3,"Mais de 1 a 1,5"
+households,1991,V2112,4,"Mais de 1,5 a 2"
+households,1991,V2112,5,Mais de 2
+households,1991,V2122,1,Até 1 morador
+households,1991,V2122,2,"Mais de 1 a 1,5 morador"
+households,1991,V2122,3,"Mais de 1,5 a 2 moradores"
+households,1991,V2122,4,"Mais de 2 a 2,5 moradores"
+households,1991,V2122,5,"Mais de 2,5 a 3 moradores"
+households,1991,V2122,6,Mais de 3 a 4 moradores
+households,1991,V2122,7,Mais de 4 moradores
+households,1991,V0224,0,Não tem
+households,1991,V0224,1,Um aparelho
+households,1991,V0224,2,Dois aparelhos
+households,1991,V0224,3,Três ou mais aparelhos
+households,1991,V2013,1,Até 1/4 de salário mínimo
+households,1991,V2013,2,Mais de 1/4 a 1/2 salário mínimo
+households,1991,V2013,3,Mais de 1/2 a 1 salário mínimo
+households,1991,V2013,4,Mais de 1 a 2 salários mínimos
+households,1991,V2013,5,Mais de 2 a 3 salários mínimos
+households,1991,V2013,6,Mais de 3 a 5 salários mínimos
+households,1991,V2013,7,Mais de 5 a 10 salários mínimos
+households,1991,V2013,8,Mais de 10 a 15 salários mínimos
+households,1991,V2013,9,Mais de 15 a 20 salários mínimos
+households,1991,V2013,10,Mais de 20 a 30 salários mínimos
+households,1991,V2013,11,Mais de 30 salários mínimos
+households,1991,V2013,12,Sem rendimentos
+households,1991,V2013,13,Sem declaração
+households,1991,V2014,1,Até 1/4 de salário mínimo
+households,1991,V2014,2,Mais de 1/4 a 1/2 salário mínimo
+households,1991,V2014,3,Mais de 1/2 a 1 salário mínimo
+households,1991,V2014,4,Mais de 1 a 2 salários mínimos
+households,1991,V2014,5,Mais de 2 a 3 salários mínimos
+households,1991,V2014,6,Mais de 3 a 5 salários mínimos
+households,1991,V2014,7,Mais de 5 a 10 salários mínimos
+households,1991,V2014,8,Mais de 10 a 15 salários mínimos
+households,1991,V2014,9,Mais de 15 a 20 salários mínimos
+households,1991,V2014,10,Mais de 20 a 30 salários mínimos
+households,1991,V2014,11,Mais de 30 salários mínimos
+households,1991,V2014,12,Sem rendimentos
+households,1991,V2014,13,Sem declaração
+households,1991,V0225,0,Não tem
+households,1991,V0225,1,Tem
+households,1991,V0226,0,Não tem
+households,1991,V0226,1,Tem
+households,1991,V0227,0,Não tem
+households,1991,V0227,1,Tem
+households,2000,V1006,1,Urbana
+households,2000,V1006,2,Rural
+households,2000,V0201,1,Particular permanente
+households,2000,V0201,2,Particular improvisado
+households,2000,V0201,3,Coletivo
+households,2000,V0202,1,Casa
+households,2000,V0202,2,Apartamento
+households,2000,V0202,3,Cômodo
+households,2000,V0207,1,Rede geral
+households,2000,V0207,2,Poço ou nascente (na propriedade)
+households,2000,V0207,3,Outra
+households,2000,V0208,1,Canalizada em pelo menos um cômodo
+households,2000,V0208,2,Canalizada só na propriedade ou terreno
+households,2000,V0208,3,Não canalizada
+households,2000,V0210,1,Sim
+households,2000,V0210,*,Não
+households,2000,V0211,1,Rede geral de esgoto ou pluvial
+households,2000,V0211,2,Fossa séptica
+households,2000,V0211,3,Fossa rudimentar
+households,2000,V0211,4,Vala
+households,2000,V0211,5,"Rio, lago ou mar"
+households,2000,V0211,6,Outro escoadouro
+households,2000,V0212,1,Coletado por serviço de limpeza
+households,2000,V0212,2,Colocado em caçamba de serviço de limpeza
+households,2000,V0212,3,Queimado (na propriedade)
+households,2000,V0212,4,Enterrado (na propriedade)
+households,2000,V0212,5,Jogado em terreno baldio ou logradouro
+households,2000,V0212,6,"Jogado em rio, lago ou mar"
+households,2000,V0212,7,Tem outro destino
+households,2000,V1005,1,Área urbanizada de vila ou cidade
+households,2000,V1005,2,Área não urbanizada de vila ou cidade
+households,2000,V1005,3,Área urbanizada isolada
+households,2000,V1005,4,Rural - extensão urbana
+households,2000,V1005,5,Rural - povoado
+households,2000,V1005,6,Rural - núcleo
+households,2000,V1005,7,Rural - outros aglomerados
+households,2000,V1005,8,Rural - exclusive os aglomerados rurais
+households,2000,V0206,1,Próprio
+households,2000,V0206,2,Cedido
+households,2000,V0206,3,Outra condição
+households,2000,V0213,1,Sim
+households,2000,V0213,*,Não
+households,2000,V0214,1,Sim
+households,2000,V0214,*,Não
+households,2000,V0215,1,Sim
+households,2000,V0215,*,Não
+households,2000,V0216,1,Sim
+households,2000,V0216,*,Não
+households,2000,V0217,1,Sim
+households,2000,V0217,*,Não
+households,2000,V0218,1,Sim
+households,2000,V0218,*,Não
+households,2000,V0219,1,Sim
+households,2000,V0219,*,Não
+households,2000,V0220,1,Sim
+households,2000,V0220,*,Não
+households,2000,V0222,0,Não tem
+households,2000,V0222,1,1 automóvel
+households,2000,V0222,2,2 automóveis
+households,2000,V0222,3,3 automóveis
+households,2000,V0222,4,4 automóveis
+households,2000,V0222,5,5 automóveis
+households,2000,V0222,6,6 automóveis
+households,2000,V0222,7,7 automóveis
+households,2000,V0222,8,8 automóveis
+households,2000,V0222,9,9 ou mais automóveis
+households,2000,V1004,1,Belém
+households,2000,V1004,2,Grande São Luís
+households,2000,V1004,3,Fortaleza
+households,2000,V1004,4,Natal
+households,2000,V1004,5,Recife
+households,2000,V1004,6,Maceió
+households,2000,V1004,7,Salvador
+households,2000,V1004,8,Belo Horizonte
+households,2000,V1004,9,Colar Metropolitano da RM de Belo Horizonte
+households,2000,V1004,10,Vale do Aço
+households,2000,V1004,11,Colar Metropolitano da RM do Vale do Aço
+households,2000,V1004,12,Grande Vitória
+households,2000,V1004,13,Rio de Janeiro
+households,2000,V1004,14,São Paulo
+households,2000,V1004,15,Baixada Santista
+households,2000,V1004,16,Campinas
+households,2000,V1004,17,Curitiba
+households,2000,V1004,18,Londrina
+households,2000,V1004,19,Maringá
+households,2000,V1004,20,Florianópolis
+households,2000,V1004,21,Área de Expansão Metropolitana da RM de Florianópolis
+households,2000,V1004,22,Núcleo Metropolitano da RM Vale do Itajaí
+households,2000,V1004,23,Área de Expansão Metropolitana da RM Vale do Itajaí
+households,2000,V1004,24,Norte/Nordeste Catarinense
+households,2000,V1004,25,Área de Expansão Metropolitana da RM Norte/Nordeste Catarinense
+households,2000,V1004,26,Porto Alegre
+households,2000,V1004,27,Goiânia
+households,2000,V1004,28,RIDE (Região Integrada de Desenvolvimento do Distrito Federal e Entorno)
+households,2000,V1007,0,Setor comum ou não especial
+households,2000,V1007,1,Setor especial de aglomerado subnormal
+households,2000,V1007,2,"Setor especial de quartéis, bases militares, etc."
+households,2000,V1007,3,"Setor especial de alojamento, acampamentos, etc."
+households,2000,V1007,4,"Setor especial de embarcações, barcos, navios, etc."
+households,2000,V1007,5,Setor especial de aldeia indígena
+households,2000,V1007,6,"Setor especial de penitenciárias, colônias penais, presídios, cadeias, etc."
+households,2000,V1007,7,"Setor especial de asilos, orfanatos, conventos, hospitais, etc."
+households,2000,V0205,1,"Próprio, já pago"
+households,2000,V0205,2,"Próprio, ainda pagando"
+households,2000,V0205,3,Alugado
+households,2000,V0205,4,Cedido por empregador
+households,2000,V0205,5,Cedido de outra forma
+households,2000,V0205,6,Outra Condição
+households,2000,V0223,0,Não tem
+households,2000,V0223,1,1 aparelho
+households,2000,V0223,2,2 aparelhos
+households,2000,V0223,3,3 aparelhos
+households,2000,V0223,4,4 aparelhos
+households,2000,V0223,5,5 aparelhos
+households,2000,V0223,6,6 aparelhos
+households,2000,V0223,7,7 aparelhos
+households,2000,V0223,8,8 aparelhos
+households,2000,V0223,9,9 ou mais aparelhos
+households,2000,v1111,1,Sim
+households,2000,v1111,2,Não
+households,2000,v1111,9,Ignorado
+households,2000,v1112,1,Sim
+households,2000,v1112,2,Não
+households,2000,v1112,9,Ignorado
+households,2000,v1113,1,Total
+households,2000,v1113,2,Parcial
+households,2000,v1113,3,Não Existe
+households,2000,v1113,9,Ignorado
+households,2010,V1006,1,Urbana
+households,2010,V1006,2,Rural
+households,2010,V4001,1,Domicílio particular permanente ocupado
+households,2010,V4001,2,Domicílio particular permanente ocupado sem entrevista realizada
+households,2010,V4001,5,Domicílio particular improvisado ocupado
+households,2010,V4001,6,Domicílio coletivo com morador
+households,2010,V4002,11,Casa
+households,2010,V4002,12,Casa de vila ou em condomínio
+households,2010,V4002,13,Apartamento
+households,2010,V4002,14,"Habitação em: casa de cômodos, cortiço ou cabeça de porco"
+households,2010,V4002,15,Oca ou maloca 
+households,2010,V4002,51,Tenda ou barraca
+households,2010,V4002,52,Dentro de estabelecimento
+households,2010,V4002,53,"Outro (vagão, trailer, gruta, etc)"
+households,2010,V4002,61,"Asilo, orfanato e similares  com morador"
+households,2010,V4002,62,"Hotel, pensão e similares com morador"
+households,2010,V4002,63,Alojamento de trabalhadores com morador
+households,2010,V4002,64,"Penitenciária, presídio ou casa de detenção com morador"
+households,2010,V4002,65,Outro com morador
+households,2010,V0201,1,Próprio de algum morador - já pago
+households,2010,V0201,2,Próprio de algum morador - ainda pagando
+households,2010,V0201,3,Alugado
+households,2010,V0201,4,Cedido por empregador
+households,2010,V0201,5,Cedido de outra forma
+households,2010,V0201,6,Outra condição
+households,2010,V0202,1,Alvenaria com revestimento
+households,2010,V0202,2,Alvenaria sem revestimento
+households,2010,V0202,3,Madeira apropriada para construção (aparelhada)
+households,2010,V0202,4,Taipa revestida
+households,2010,V0202,5,Taipa não revestida
+households,2010,V0202,6,Madeira aproveitada
+households,2010,V0202,7,Palha
+households,2010,V0202,8,Outro material
+households,2010,V0202,9,Sem parede
+households,2010,V0207,1,Rede geral de esgoto ou pluvial
+households,2010,V0207,2,Fossa séptica
+households,2010,V0207,3,Fossa rudimentar
+households,2010,V0207,4,Vala
+households,2010,V0207,5,"Rio, lago ou mar"
+households,2010,V0207,6,Outro
+households,2010,V0208,1,Rede geral de distribuição
+households,2010,V0208,2,Poço ou nascente na propriedade
+households,2010,V0208,3,Poço ou nascente fora da propriedade
+households,2010,V0208,4,Carro-pipa
+households,2010,V0208,5,Água da chuva armazenada em cisterna
+households,2010,V0208,6,Água da chuva armazenada de outra forma
+households,2010,V0208,7,"Rios, açudes, lagos e igarapés"
+households,2010,V0208,8,Outra
+households,2010,V0208,9,Poço ou nascente na aldeia
+households,2010,V0208,10,Poço ou nascente fora da aldeia
+households,2010,V0209,1,"Sim, em pelo menos um cômodo"
+households,2010,V0209,2,"Sim, só na propriedade ou terreno"
+households,2010,V0209,3,Não
+households,2010,V0210,1,Coletado diretamente por serviço de limpeza
+households,2010,V0210,2,Colocado em caçamba de serviço de limpeza
+households,2010,V0210,3,Queimado (na propriedade)
+households,2010,V0210,4,Enterrado (na propriedade)
+households,2010,V0210,5,Jogado em terreno baldio ou logradouro
+households,2010,V0210,6,"Jogado em rio, lago ou mar"
+households,2010,V0210,7,Tem outro destino
+households,2010,V0211,1,"Sim, de companhia distribuidora"
+households,2010,V0211,2,"Sim, de outras fontes"
+households,2010,V0211,3,Não existe energia elétrica
+households,2010,V0212,1,"Sim, de uso exclusivo"
+households,2010,V0212,2,"Sim, de uso comum "
+households,2010,V0212,3,Não tem medidor ou relógio
+households,2010,V0402,1,Apenas um morador
+households,2010,V0402,2,Mais de um morador
+households,2010,V0402,9,Ignorado
+households,2010,V6600,1,Unipessoal
+households,2010,V6600,2,Nuclear
+households,2010,V6600,3,Estendida
+households,2010,V6600,4,Composta
+households,2010,V6210,1,Adequada
+households,2010,V6210,2,Semi-adequada
+households,2010,V6210,3,Inadequada
+households,2010,V1005,1,Área urbanizada
+households,2010,V1005,2,Área não urbanizada
+households,2010,V1005,3,Área urbanizada isolada
+households,2010,V1005,4,Área rural de extensão urbana
+households,2010,V1005,5,Aglomerado rural (povoado)
+households,2010,V1005,6,Aglomerado rural (núcleo)
+households,2010,V1005,7,Aglomerado rural (outros)
+households,2010,V1005,8,Área rural exclusive aglomerado rural
+households,2010,V0206,1,Sim
+households,2010,V0206,*,Não
+households,2010,V0213,1,Sim
+households,2010,V0213,*,Não
+households,2010,V0214,1,Sim
+households,2010,V0214,*,Não
+households,2010,V0215,1,Sim
+households,2010,V0215,*,Não
+households,2010,V0216,1,Sim
+households,2010,V0216,*,Não
+households,2010,V0217,1,Sim
+households,2010,V0217,*,Não
+households,2010,V0218,1,Sim
+households,2010,V0218,*,Não
+households,2010,V0219,1,Sim
+households,2010,V0219,*,Não
+households,2010,V0220,1,Sim
+households,2010,V0220,*,Não
+households,2010,V0221,1,Sim
+households,2010,V0221,*,Não
+households,2010,V0222,1,Sim
+households,2010,V0222,*,Não
+households,2010,V0301,1,Sim
+households,2010,V0301,*,Não
+households,2010,V0701,1,Sim
+households,2010,V0701,*,Não
+households,2022,V1006,1,Urbana
+households,2022,V1006,2,Rural
+households,2022,D0120,1,Área urbana de alta densidade de edificações
+households,2022,D0120,2,Área urbana de baixa densidade de edificações
+households,2022,D0120,3,Núcleo urbano
+households,2022,D0120,5,Povoado
+households,2022,D0120,6,Núcleo rural
+households,2022,D0120,7,Lugarejo
+households,2022,D0120,8,Área rural (exclusive aglomerados)
+households,2022,D0130,1,Domicílio particular permanente ocupado
+households,2022,D0130,5,Domicílio particular improvisado ocupado
+households,2022,D0130,6,Domicílio coletivo com morador
+households,2022,D0140,1,Urbana
+households,2022,D0140,2,Rural
+households,2022,D0170,1,Masculino
+households,2022,D0170,2,Feminino
+households,2022,D0170,9,Ignorado
+households,2022,D0171,1,Masculino
+households,2022,D0171,2,Feminino
+households,2022,D0180,1,0 a 4 anos
+households,2022,D0180,2,5 a 9 anos
+households,2022,D0180,3,10 a 14 anos
+households,2022,D0180,4,15 a 19 anos
+households,2022,D0180,5,20 a 24 anos
+households,2022,D0180,6,25 a 29 anos
+households,2022,D0180,7,30 a 34 anos
+households,2022,D0180,8,35 a 39 anos
+households,2022,D0180,9,40 a 44 anos
+households,2022,D0180,10,45 a 49 anos
+households,2022,D0180,11,50 a 54 anos
+households,2022,D0180,12,55 a 59 anos
+households,2022,D0180,13,60 a 64 anos
+households,2022,D0180,14,65 a 69 anos
+households,2022,D0180,15,70 a 74 anos
+households,2022,D0180,16,75 a 79 anos
+households,2022,D0180,17,80 anos ou mais
+households,2022,D0180,99,Ignorado
+households,2022,D0190,1,"Próprio de algum morador - já pago, herdado ou ganho"
+households,2022,D0190,2,Próprio de algum morador - ainda pagando
+households,2022,D0190,3,Alugado
+households,2022,D0190,4,Cedido ou emprestado - por empregador
+households,2022,D0190,5,Cedido ou emprestado - por familiar
+households,2022,D0190,6,Cedido ou emprestado - outra forma
+households,2022,D0190,7,Outra condição
+households,2022,D0200,11,(Permanente ocupada) Casa
+households,2022,D0200,12,(Permanente ocupada) Casa de vila ou em condomínio
+households,2022,D0200,13,(Permanente ocupada) Apartamento
+households,2022,D0200,14,(Permanente ocupada) Habitação em casa de cômodos ou cortiço
+households,2022,D0200,15,(Permanente ocupada) Habitação indígena sem paredes ou maloca
+households,2022,D0200,16,(Permanente ocupada) Estrutura residencial permanente degradada ou inacabada
+households,2022,D0200,51,"(Improvisado ocupada) Tenda ou barraca de lona, plástico ou tecido ou estrutura improvisada em logradouro público"
+households,2022,D0200,52,(Improvisado ocupada) Dentro de estabelecimento em funcionamento
+households,2022,D0200,53,(Improvisado ocupada) Estrutura não residencial permanente degradada ou inacabada
+households,2022,D0200,54,"(Improvisado ocupada) Outros (veículos, abrigos naturais e outras estruturas improvisadas)"
+households,2022,D0200,61,(Coletivo com morador) Asilo ou outra instituição de longa permanência para idosos
+households,2022,D0200,62,(Coletivo com morador) Hotel ou pensão
+households,2022,D0200,63,(Coletivo com morador) Alojamento
+households,2022,D0200,64,"(Coletivo com morador) Penitenciária, centro de detenção e similar"
+households,2022,D0200,65,"(Coletivo com morador) Abrigo, albergue, casa de passagem, clínica psiquiátrica, comunidade terapêutica, orfanato e similares"
+households,2022,D0200,66,(Coletivo com morador) Outro
+households,2022,D0210,1,Alvenaria ou taipa COM revestimento
+households,2022,D0210,2,Alvenaria SEM revestimento
+households,2022,D0210,3,Taipa sem revestimento
+households,2022,D0210,4,Madeira para construção
+households,2022,D0210,5,"Madeira aproveitada de tapume, embalagens, andaimes"
+households,2022,D0210,6,Outro material
+households,2022,D0210,7,Sem parede
+households,2022,D0250,1,Rede geral ou pluvial
+households,2022,D0250,2,Fossa séptica ou fossa filtro - ligada à rede
+households,2022,D0250,3,Fossa séptica ou fossa filtro - não ligada à rede
+households,2022,D0250,4,Fossa rudimentar ou buraco
+households,2022,D0250,5,Vala
+households,2022,D0250,6,"Rio, lago, córrego ou mar"
+households,2022,D0250,7,Outra forma
+households,2022,D0250,9,Não tem banheiro nem sanitário
+households,2022,D0260,1,Rede geral de distribuição
+households,2022,D0260,2,Poço - profundo ou artesiano
+households,2022,D0260,3,"Poço - raso, freático ou cacimba"
+households,2022,D0260,4,"Fonte, nascente ou mina"
+households,2022,D0260,5,Carro-pipa
+households,2022,D0260,6,Água da chuva armazenada
+households,2022,D0260,7,"Rios, açudes, córregos, lagos e igarapés"
+households,2022,D0260,8,Outra
+households,2022,D0270,1,Tem banheiro de uso exclusivo do domicílio - 1 banheiro
+households,2022,D0270,2,Tem banheiro de uso exclusivo do domicílio - 2 banheiros
+households,2022,D0270,3,Tem banheiro de uso exclusivo do domicílio - 3 banheiros
+households,2022,D0270,4,Tem banheiro de uso exclusivo do domicílio - 4 banheiros ou mais
+households,2022,D0270,5,Apenas banheiro de uso comum a mais de um domicílio
+households,2022,D0270,6,"Apenas sanitário ou buraco para dejeções, inclusive os localizados no terreno"
+households,2022,D0270,7,Não tem banheiro nem sanitário
+households,2022,D0290,1,Sim
+households,2022,D0290,2,Não
+households,2022,D0300,1,"Encanada até dentro da casa, apartamento ou habitação"
+households,2022,D0300,2,"Encanada, mas apenas no terreno"
+households,2022,D0300,3,Não chega encanada
+households,2022,D0310,1,Coletado no domicílio por serviço de limpeza
+households,2022,D0310,2,Depositado em caçamba de serviço de limpeza
+households,2022,D0310,3,Queimado na propriedade
+households,2022,D0310,4,Enterrado na propriedade
+households,2022,D0310,5,"Jogado em terreno baldio, encosta ou área pública"
+households,2022,D0310,6,Outro destino
+households,2022,D0320,1,Sim
+households,2022,D0320,2,Não
+households,2022,D0330,1,Sim
+households,2022,D0330,2,Não
+households,2022,D0340,1,Sim
+households,2022,D0340,2,Não
+households,2022,D0340,9,Ignorado
+mortality,2010,V1006,1,Urbana
+mortality,2010,V1006,2,Rural
+mortality,2010,V0704,1,Masculino
+mortality,2010,V0704,2,Feminino
+mortality,2010,V0704,9,Ignorado
+mortality,2010,V0703,1,Agosto de 2009
+mortality,2010,V0703,2,Setembro de 2009
+mortality,2010,V0703,3,Outubro de 2009
+mortality,2010,V0703,4,Novembro de 2009
+mortality,2010,V0703,5,Dezembro de 2009
+mortality,2010,V0703,6,Janeiro de 2010
+mortality,2010,V0703,7,Fevereiro de 2010
+mortality,2010,V0703,8,Março de 2010
+mortality,2010,V0703,9,Abril de 2010
+mortality,2010,V0703,10,Maio de 2010
+mortality,2010,V0703,11,Junho de 2010
+mortality,2010,V0703,12,Julho de 2010
+mortality,2010,V0703,99,Ignorado
+mortality,2010,V1005,1,Área urbanizada
+mortality,2010,V1005,2,Área não urbanizada
+mortality,2010,V1005,3,Área urbanizada isolada
+mortality,2010,V1005,4,Área rural de extensão urbana
+mortality,2010,V1005,5,Aglomerado rural (povoado)
+mortality,2010,V1005,6,Aglomerado rural (núcleo)
+mortality,2010,V1005,7,Aglomerado rural (outros)
+mortality,2010,V1005,8,Área rural exclusive aglomerado rural
+mortality,2022,M0120,1,Área urbana de alta densidade de edificações
+mortality,2022,M0120,2,Área urbana de baixa densidade de edificações
+mortality,2022,M0120,3,Núcleo urbano
+mortality,2022,M0120,5,Povoado
+mortality,2022,M0120,6,Núcleo rural
+mortality,2022,M0120,7,Lugarejo
+mortality,2022,M0120,8,Área rural (exclusive aglomerados)
+mortality,2022,M0130,1,Domicílio particular permanente ocupado
+mortality,2022,M0130,5,Domicílio particular improvisado ocupado
+mortality,2022,M0130,6,Domicílio coletivo com morador
+mortality,2022,M0140,1,Urbana
+mortality,2022,M0140,2,Rural
+mortality,2022,M0150,1,2019
+mortality,2022,M0150,2,2020
+mortality,2022,M0150,3,2021
+mortality,2022,M0150,4,2022
+mortality,2022,M0150,9,Ignorado
+mortality,2022,M0151,1,Janeiro de 2019
+mortality,2022,M0151,2,Fevereiro de 2019
+mortality,2022,M0151,3,Março de 2019
+mortality,2022,M0151,4,Abril de 2019
+mortality,2022,M0151,5,Maio de 2019
+mortality,2022,M0151,6,Junho de 2019
+mortality,2022,M0151,7,Julho de 2019
+mortality,2022,M0151,8,Agosto de 2019
+mortality,2022,M0151,9,Setembro de 2019
+mortality,2022,M0151,10,Outubro de 2019
+mortality,2022,M0151,11,Novembro de 2019
+mortality,2022,M0151,12,Dezembro de 2019
+mortality,2022,M0151,13,Janeiro de 2020
+mortality,2022,M0151,14,Fevereiro de 2020
+mortality,2022,M0151,15,Março de 2020
+mortality,2022,M0151,16,Abril de 2020
+mortality,2022,M0151,17,Maio de 2020
+mortality,2022,M0151,18,Junho de 2020
+mortality,2022,M0151,19,Julho de 2020
+mortality,2022,M0151,20,Agosto de 2020
+mortality,2022,M0151,21,Setembro de 2020
+mortality,2022,M0151,22,Outubro de 2020
+mortality,2022,M0151,23,Novembro de 2020
+mortality,2022,M0151,24,Dezembro de 2020
+mortality,2022,M0151,25,Janeiro de 2021
+mortality,2022,M0151,26,Fevereiro de 2021
+mortality,2022,M0151,27,Março de 2021
+mortality,2022,M0151,28,Abril de 2021
+mortality,2022,M0151,29,Maio de 2021
+mortality,2022,M0151,30,Junho de 2021
+mortality,2022,M0151,31,Julho de 2021
+mortality,2022,M0151,32,Agosto de 2021
+mortality,2022,M0151,33,Setembro de 2021
+mortality,2022,M0151,34,Outubro de 2021
+mortality,2022,M0151,35,Novembro de 2021
+mortality,2022,M0151,36,Dezembro de 2021
+mortality,2022,M0151,37,Janeiro de 2022
+mortality,2022,M0151,38,Fevereiro de 2022
+mortality,2022,M0151,39,Março de 2022
+mortality,2022,M0151,40,Abril de 2022
+mortality,2022,M0151,41,Maio de 2022
+mortality,2022,M0151,42,Junho de 2022
+mortality,2022,M0151,43,Julho de 2022
+mortality,2022,M0151,99,Ignorado
+mortality,2022,M0160,1,Masculino
+mortality,2022,M0160,2,Feminino
+mortality,2022,M0160,9,Ignorado
+mortality,2022,M0170,1,0 a 4 anos
+mortality,2022,M0170,2,5 a 9 anos
+mortality,2022,M0170,3,10 a 14 anos
+mortality,2022,M0170,4,15 a 19 anos
+mortality,2022,M0170,5,20 a 24 anos
+mortality,2022,M0170,6,25 a 29 anos
+mortality,2022,M0170,7,30 a 34 anos
+mortality,2022,M0170,8,35 a 39 anos
+mortality,2022,M0170,9,40 a 44 anos
+mortality,2022,M0170,10,45 a 49 anos
+mortality,2022,M0170,11,50 a 54 anos
+mortality,2022,M0170,12,55 a 59 anos
+mortality,2022,M0170,13,60 a 64 anos
+mortality,2022,M0170,14,65 a 69 anos
+mortality,2022,M0170,15,70 a 74 anos
+mortality,2022,M0170,16,75 a 79 anos
+mortality,2022,M0170,17,80 anos ou mais
+mortality,2022,M0170,99,Idade ao falecer ignorada
+population,1960,V1006,1,Urbana
+population,1960,V1006,2,Rural
+population,1960,censobr_source,1,"Registro advindo da amostra de 1,27%"
+population,1960,censobr_source,2,Registro advindo da amostra de 25%
+population,1960,V101,1,Domicílio particular único
+population,1960,V101,2,Domicílio particular 1ª família
+population,1960,V101,3,Domicílio coletivo
+population,1960,V101,4,Domicílio particular 2ª família
+population,1960,V101,5,Domicílio particular 3ª família
+population,1960,V101,9,Boletim individual
+population,1960,V102,4,Durável
+population,1960,V102,5,Rústico
+population,1960,V102,6,Improvisado
+population,1960,V102,7,Ignorado
+population,1960,V103,0,Ignorado
+population,1960,V103,7,Próprio
+population,1960,V103,8,Alugado
+population,1960,V103,9,Outra
+population,1960,V104,0,Até 500
+population,1960,V104,1,De 501 a 1000
+population,1960,V104,2,De 1001 a 2000
+population,1960,V104,3,De 2001 a 4000
+population,1960,V104,4,De 4001 a 6000
+population,1960,V104,5,De 6001 a 10000
+population,1960,V104,6,De 10001 a 20000
+population,1960,V104,7,De 20001 e mais
+population,1960,V104,8,Não paga aluguel
+population,1960,V104,9,Ignorado
+population,1960,V105,0,Rede geral com canalização externa
+population,1960,V105,1,Poço/nascente com canalização
+population,1960,V105,2,Poço/nascente sem canalização
+population,1960,V105,3,Outra forma de abastecimento
+population,1960,V105,4,Ignorada
+population,1960,V105,9,Rede geral com canalização interna
+population,1960,V106,4,Rede de esgoto
+population,1960,V106,5,Fossa asséptica
+population,1960,V106,6,Fossa rudimentar
+population,1960,V106,7,Outro escoadouro
+population,1960,V106,8,Não tem
+population,1960,V106,9,Ignorado
+population,1960,V107,0,Carvão
+population,1960,V107,1,Elétrico
+population,1960,V107,2,Gás
+population,1960,V107,3,Óleo/querosene
+population,1960,V107,4,Não tem
+population,1960,V107,5,Ignorado
+population,1960,V107,9,Lenha
+population,1960,V108,5,Tem
+population,1960,V108,6,Não tem
+population,1960,V108,7,Ignorado
+population,1960,V109,7,Tem
+population,1960,V109,8,Não tem
+population,1960,V109,9,Ignorado
+population,1960,V110,0,Não tem
+population,1960,V110,1,Ignorado
+population,1960,V110,9,Tem
+population,1960,V111,1,Tem
+population,1960,V111,2,Não tem
+population,1960,V111,3,Ignorado
+population,1960,V118,1,Urbana
+population,1960,V118,3,Suburbana
+population,1960,V118,5,Rural
+population,1960,censobr_urban,0,Rural
+population,1960,censobr_urban,1,Urbana e suburbana
+population,1960,V202,1,Homem presente
+population,1960,V202,2,Mulher presente
+population,1960,V202,3,Homem ausente
+population,1960,V202,4,Mulher ausente
+population,1960,V202,5,Homem não morador presente
+population,1960,V202,6,Mulher não morador presente
+population,1960,V203,0,Neto
+population,1960,V203,1,Pais e sogros
+population,1960,V203,2,Outros parentes
+population,1960,V203,3,Agregado
+population,1960,V203,4,"Hóspede, pensionista ou empregado doméstico"
+population,1960,V203,5,Ignorado
+population,1960,V203,6,Boletim individual
+population,1960,V203,7,Chefe
+population,1960,V203,8,Cônjuge
+population,1960,V203,9,Filho ou enteado
+population,1960,V204,0,Meses
+population,1960,V204,1,Anos
+population,1960,V204,5,Idade acima de 99 anos
+population,1960,V204,9,Ignorado
+population,1960,V205,0,Ortodoxa
+population,1960,V205,1,Maometana
+population,1960,V205,2,Outra religião
+population,1960,V205,3,Sem religião
+population,1960,V205,4,Ignorado
+population,1960,V205,5,Católica romana
+population,1960,V205,6,Protestante
+population,1960,V205,7,Espírita
+population,1960,V205,8,Budista
+population,1960,V205,9,Israelita
+population,1960,V206,4,Branca
+population,1960,V206,5,Preta
+population,1960,V206,6,Amarela
+population,1960,V206,7,Parda
+population,1960,V206,8,Índia
+population,1960,V206,9,Ignorado
+population,1960,V208,0,Naturalizado brasileiro
+population,1960,V208,1,Estrangeiro
+population,1960,V208,9,Brasileiro nato
+population,1960,V209,0,Zona rural de outro município
+population,1960,V209,1,Zona urbana de outro município
+population,1960,V209,2,Procedência desconhecida (nascidos na UF de residência ou não moradores presentes)
+population,1960,V209,3,Procedência desconhecida (não naturais da UF de residência)
+population,1960,V299,0,Não se aplica (pessoas naturais do município)
+population,1960,V299,1,Ausência de informação
+population,1960,V299,2,Menos de 1 ano
+population,1960,V299,3,1 ano
+population,1960,V299,4,2 anos
+population,1960,V299,5,3 anos
+population,1960,V299,6,4 anos
+population,1960,V299,7,5 anos
+population,1960,V299,8,6 a 10 anos
+population,1960,V299,9,11 anos e mais
+population,1960,V211,0,Lê e frequenta escola
+population,1960,V211,1,Lê e não frequenta escola
+population,1960,V211,2,Não lê e frequenta escola
+population,1960,V211,3,Não lê e não frequenta escola
+population,1960,V211,4,Ignorada
+population,1960,V212,0,Está cursando o primeiro ano do elementar (não possui série concluída)
+population,1960,V212,1,Nunca frequentou escola
+population,1960,V212,2,Ignorado
+population,1960,V212,4,Primeira série
+population,1960,V212,5,Segunda série
+population,1960,V212,6,Terceira série
+population,1960,V212,7,Quarta série
+population,1960,V212,8,Quinta série
+population,1960,V212,9,Sexta série
+population,1960,V213,0,Está cursando o primeiro ano do elementar (não possui série concluída)
+population,1960,V213,1,Nunca frequentou escola
+population,1960,V213,2,Elementar (primário)
+population,1960,V213,3,Médio primeiro ciclo (ginasial)
+population,1960,V213,4,"Médio segundo ciclo (secundário, científico etc.)"
+population,1960,V213,5,Superior
+population,1960,V213,6,Ignorado
+population,1960,V215,0,Solteiro
+population,1960,V215,1,Separado
+population,1960,V215,2,Desquitado
+population,1960,V215,3,Divorciado
+population,1960,V215,4,Viúvo
+population,1960,V215,5,Ignorado
+population,1960,V215,6,Casamento civil e religioso
+population,1960,V215,7,Somente casamento civil
+population,1960,V215,8,Somente casamento religioso
+population,1960,V215,9,Vivendo maritalmente
+population,1960,V219,0,De 10001 a 20000
+population,1960,V219,1,De 20001 a 50000
+population,1960,V219,2,De 50001 e mais
+population,1960,V219,3,Não tem
+population,1960,V219,4,Ignorado
+population,1960,V219,5,Até 2100
+population,1960,V219,6,De 2101 a 3300
+population,1960,V219,7,De 3301 a 4500
+population,1960,V219,8,De 4501 a 6000
+population,1960,V219,9,De 6001 a 10000
+population,1960,V220,0,Detento
+population,1960,V220,1,Sem ocupação
+population,1960,V220,2,Ignorado
+population,1960,V220,3,Prejudicado (economicamente ativos)
+population,1960,V220,4,Afazeres domésticos
+population,1960,V220,5,Estudante
+population,1960,V220,6,Aposentado
+population,1960,V220,7,Vive de rendas
+population,1960,V220,8,Doença temporária
+population,1960,V220,9,Invalidez permanente
+population,1960,V223,2,Mesma ocupação declarada na V221
+population,1960,V223,3,Outra ocupação
+population,1960,V223,4,Desempregado
+population,1960,V223,5,Ignorado
+population,1960,V224,0,Membro de família ou instituição
+population,1960,V224,1,Ignorado
+population,1960,V224,5,Empregado público
+population,1960,V224,6,Empregado particular
+population,1960,V224,7,Trabalha por conta própria
+population,1960,V224,8,Parceiro ou meeiro
+population,1960,V224,9,Empregador
+population,1960,censobr_diag_households,2,"Problema não corrigido, mas ignorável (valores inválidos, não listados no dicionário, marcados como missing)"
+population,1960,censobr_diag_households,3,Registro não problemático
+population,1960,censobr_diag_persons,2,"Problema não corrigido, mas ignorável (valores inválidos, não listados no dicionário, marcados como missing)"
+population,1960,censobr_diag_persons,3,Registro não problemático
+population,1970,V1006,1,Urbana
+population,1970,V1006,2,Rural
+population,1970,V004,0,Urbana
+population,1970,V004,1,Suburbana
+population,1970,V004,2,Rural
+population,1970,V006,0,Pessoa só
+population,1970,V006,1,Única
+population,1970,V006,2,Principal
+population,1970,V006,3,Secundário parente
+population,1970,V006,4,Secundário não parente
+population,1970,V007,0,Particular
+population,1970,V007,1,Coletivo
+population,1970,V008,0,Durável
+population,1970,V008,1,Rústico
+population,1970,V008,2,Improvisado
+population,1970,V009,0,Sem declaração
+population,1970,V009,1,Próprio já pago
+population,1970,V009,2,Próprio em aquisição
+population,1970,V009,3,Alugado
+population,1970,V009,4,Cedido
+population,1970,V009,5,Outra condição
+population,1970,V010,0,Sem declaração
+population,1970,V010,1,Até 15 NCr$
+population,1970,V010,2,De 16 a 30 NCr$
+population,1970,V010,3,De 31 a 60 NCr$
+population,1970,V010,4,De 61 a 120 NCr$
+population,1970,V010,5,De 121 a 240 NCr$
+population,1970,V010,6,De 241 a 480 NCr$
+population,1970,V010,7,De 481 a 960 NCr$
+population,1970,V010,8,De 961 NCr$ e mais
+population,1970,V010,9,Não paga aluguel
+population,1970,V011,0,Sem declaração
+population,1970,V011,1,Menos de 1 ano
+population,1970,V011,2,1 ano
+population,1970,V011,3,2 anos
+population,1970,V011,4,De 3 a 6 anos
+population,1970,V011,5,De 7 a 10 anos
+population,1970,V011,6,De 11 anos e mais
+population,1970,V012,0,Sem declaração
+population,1970,V012,1,Rede geral com canalização interna
+population,1970,V012,2,Rede geral sem canalização interna
+population,1970,V012,3,Poço ou nascente com canalização interna
+population,1970,V012,4,Poço ou nascente sem canalização interna
+population,1970,V012,5,Outra forma
+population,1970,V013,0,Sem declaração
+population,1970,V013,1,Rede geral de esgoto
+population,1970,V013,2,Fossa séptica
+population,1970,V013,3,Fossa rudimentar
+population,1970,V013,4,Outro escoadouro
+population,1970,V013,5,Não tem
+population,1970,V015,0,Sem declaração
+population,1970,V015,1,Lenha
+population,1970,V015,2,Gás
+population,1970,V015,3,Carvão
+population,1970,V015,4,Óleo ou querosene
+population,1970,V015,5,Elétrico
+population,1970,V015,6,Não tem
+population,1970,V022,0,Não informante
+population,1970,V022,1,Informante
+population,1970,V023,0,Homem
+population,1970,V023,1,Mulher
+population,1970,V024,0,Morador presente
+population,1970,V024,1,Morador ausente
+population,1970,V024,2,Não morador presente
+population,1970,V025,0,Ignorado
+population,1970,V025,1,Chefe da família
+population,1970,V025,2,Cônjuge
+population,1970,V025,3,Filho
+population,1970,V025,4,Pais ou sogros
+population,1970,V025,5,Outro parente
+population,1970,V025,6,Agregado
+population,1970,V025,7,Pensionista ou hóspede
+population,1970,V025,8,Empregado doméstico
+population,1970,V025,9,Individual (em domicílio coletivo)
+population,1970,V026,0,Ignorada
+population,1970,V026,1,Declarada em meses
+population,1970,V026,2,Presumida em meses
+population,1970,V026,3,Declarada em anos
+population,1970,V026,4,Presumida em anos
+population,1970,V028,0,Sem declaração
+population,1970,V028,1,Católica romana
+population,1970,V028,2,Evangélica
+population,1970,V028,3,Espírita
+population,1970,V028,4,Outra religião
+population,1970,V028,5,Sem religião
+population,1970,V029,0,Brasileiro nato
+population,1970,V029,1,Naturalizado brasileiro
+population,1970,V029,2,Estrangeiro
+population,1970,V031,0,Não aplicável
+population,1970,V031,1,Menos de 1 ano
+population,1970,V031,2,1 ano
+population,1970,V031,3,2 anos
+population,1970,V031,4,3 anos
+population,1970,V031,5,4 anos
+population,1970,V031,6,5 anos
+population,1970,V031,7,De 6 a 10 anos
+population,1970,V031,8,De 11 anos e mais
+population,1970,V031,9,Frente de seca
+population,1970,V032,0,Não aplicável
+population,1970,V032,1,Menos de 1 ano
+population,1970,V032,2,1 ano
+population,1970,V032,3,2 anos
+population,1970,V032,4,3 anos
+population,1970,V032,5,4 anos
+population,1970,V032,6,5 anos
+population,1970,V032,7,De 6 a 10 anos
+population,1970,V032,8,De 11 anos e mais
+population,1970,V034,0,Não aplicável
+population,1970,V034,1,Cidade ou vila
+population,1970,V034,2,Povoado ou zona rural
+population,1970,V034,8,Povoado ou zona rural
+population,1970,V034,9,Povoado ou zona rural
+population,1970,V035,0,Sem declaração
+population,1970,V035,1,Sim
+population,1970,V035,2,Não
+population,1970,V036,0,Sem declaração
+population,1970,V036,1,Sim
+population,1970,V036,2,Não
+population,1970,V037,0,Nenhuma ou sem declaração
+population,1970,V037,1,Cursa a 1ª série do elementar (nenhuma série concluída)
+population,1970,V037,2,1ª série
+population,1970,V037,3,2ª série
+population,1970,V037,4,3ª série
+population,1970,V037,5,4ª série
+population,1970,V037,6,5ª ou 6ª série
+population,1970,V037,7,Admissão ou vestibular
+population,1970,V037,8,Artigo 99
+population,1970,V037,9,Alfabetização de adultos
+population,1970,V038,0,Sem declaração
+population,1970,V038,1,Primário/elementar
+population,1970,V038,2,Ginasial/médio 1º ciclo
+population,1970,V038,3,Médio 2º ciclo
+population,1970,V038,4,Superior
+population,1970,V038,5,Nunca frequentou escola
+population,1970,V040,0,Sem declaração
+population,1970,V040,1,Casamento civil e religioso
+population,1970,V040,2,Casamento só no civil
+population,1970,V040,3,Casamento só no religioso
+population,1970,V040,4,Consensual ou outro
+population,1970,V040,5,Solteiro
+population,1970,V040,6,Separado
+population,1970,V040,7,Desquitado
+population,1970,V040,8,Divorciado
+population,1970,V040,9,Viúvo
+population,1970,V042,0,"Sem declaração, mas trabalha e estuda"
+population,1970,V042,1,Não trabalha nem estuda
+population,1970,V042,2,Mora no município
+population,1970,V042,3,Outro município
+population,1970,V042,4,Frente de seca
+population,1970,V043,0,Afazeres domésticos
+population,1970,V043,1,Estudante
+population,1970,V043,2,Aposentado
+population,1970,V043,3,Vive de renda
+population,1970,V043,4,Doente ou inválido
+population,1970,V043,5,Detento
+population,1970,V043,6,Sem ocupação
+population,1970,V043,7,Trabalha ou procura emprego e sem declaração
+population,1970,V046,0,Sem declaração
+population,1970,V046,1,Empregado público
+population,1970,V046,2,Empregado particular
+population,1970,V046,3,Conta própria ou autônomo
+population,1970,V046,4,Parceiro ou meeiro
+population,1970,V046,5,Empregador
+population,1970,V046,6,Não remunerado ou procura trabalho
+population,1970,V047,0,Sem declaração
+population,1970,V047,1,Só a ocupação habitual
+population,1970,V047,2,Só outra ocupação
+population,1970,V047,3,Ocupação habitual e outra ocupação
+population,1970,V047,4,Desempregado
+population,1970,V047,5,Procurando o primeiro trabalho
+population,1970,V048,0,Sem declaração
+population,1970,V048,1,Menos de 3 meses
+population,1970,V048,2,De 3 a 5 meses
+population,1970,V048,3,De 6 a 8 meses
+population,1970,V048,4,De 9 a 12 meses
+population,1970,V048,5,Menos de 15 horas
+population,1970,V048,6,De 15 a 39 horas
+population,1970,V048,7,De 40 a 49 horas
+population,1970,V048,8,De 50 horas e mais
+population,1970,V048,9,Procurando trabalho
+population,1970,V049,0,Sem declaração
+population,1970,V049,1,Menos de 3 meses
+population,1970,V049,2,De 3 meses e mais
+population,1970,V049,3,Trabalha
+population,1970,V051,0,Não teve
+population,1970,V051,1,1 filho
+population,1970,V051,2,2 filhos
+population,1970,V051,3,3 filhos
+population,1970,V051,4,4 filhos
+population,1970,V051,5,5 filhos
+population,1970,V051,6,6 filhos
+population,1970,V051,7,7 filhos
+population,1970,V051,8,8 filhos
+population,1970,V051,9,Ignorado
+population,1970,V052,0,Não teve
+population,1970,V052,1,1 filho
+population,1970,V052,2,2 filhos
+population,1970,V052,3,3 filhos
+population,1970,V052,9,Ignorado
+population,1970,V014,0,Sem declaração
+population,1970,V014,1,Tem
+population,1970,V014,2,Não tem
+population,1970,V016,0,Sem declaração
+population,1970,V016,1,Tem
+population,1970,V016,2,Não tem
+population,1970,V017,0,Sem declaração
+population,1970,V017,1,Tem
+population,1970,V017,2,Não tem
+population,1970,V018,0,Sem declaração
+population,1970,V018,1,Tem
+population,1970,V018,2,Não tem
+population,1970,V019,0,Sem declaração
+population,1970,V019,1,Tem
+population,1970,V019,2,Não tem
+population,1980,V1006,1,Urbana
+population,1980,V1006,2,Rural
+population,1980,V202,1,Casa
+population,1980,V202,3,Apartamento
+population,1980,V203,0,Outro
+population,1980,V203,2,Alvenaria
+population,1980,V203,4,Madeira
+population,1980,V203,6,Taipa não revestida
+population,1980,V203,7,Material aproveitado
+population,1980,V203,8,Palha
+population,1980,V203,9,Ignorado
+population,1980,V204,0,Outro
+population,1980,V204,1,Madeira
+population,1980,V204,3,Cerâmica
+population,1980,V204,4,Cimento
+population,1980,V204,6,Material aproveitado
+population,1980,V204,7,Tijolo
+population,1980,V204,8,Terra
+population,1980,V204,9,Ignorado
+population,1980,V205,0,Outro
+population,1980,V205,1,Laje de concreto
+population,1980,V205,2,Telha de barro
+population,1980,V205,3,Telha de cimento-amianto
+population,1980,V205,4,Zinco
+population,1980,V205,5,Madeira
+population,1980,V205,6,Palha
+population,1980,V205,7,Material aproveitado
+population,1980,V205,9,Ignorado
+population,1980,V206,0,Sem canalização interna - outra forma
+population,1980,V206,1,Com canalização interna - rede geral
+population,1980,V206,3,Com canalização interna - poço ou nascente
+population,1980,V206,5,Com canalização interna - outra forma
+population,1980,V206,6,Sem canalização interna - rede geral
+population,1980,V206,7,Sem canalização interna - poço ou nascente
+population,1980,V206,9,Ignorado
+population,1980,V208,1,Só do domicílio
+population,1980,V208,3,Comum a mais de um domicílio
+population,1980,V208,8,Não tem
+population,1980,V208,9,Ignorado
+population,1980,V209,0,Outra
+population,1980,V209,1,Próprio - já acabou de pagar
+population,1980,V209,3,Próprio - não acabou de pagar
+population,1980,V209,5,Alugado
+population,1980,V209,6,Cedido por empregador
+population,1980,V209,7,Cedido por particular
+population,1980,V209,9,Ignorado
+population,1980,V215,1,Gás de botijão
+population,1980,V215,2,Gás canalizado
+population,1980,V215,3,Lenha
+population,1980,V215,4,Carvão
+population,1980,V215,5,Óleo ou querosene
+population,1980,V215,6,Álcool
+population,1980,V215,7,Eletricidade
+population,1980,V215,8,Não tem
+population,1980,V215,9,Ignorado
+population,1980,V219,1,Tem
+population,1980,V219,8,Não tem
+population,1980,V219,9,Ignorado
+population,1980,V220,1,A cores
+population,1980,V220,3,A cores e preto e branco
+population,1980,V220,5,Preto e branco
+population,1980,V220,8,Não tem
+population,1980,V220,9,Ignorado
+population,1980,V198,1,Cidade ou vila
+population,1980,V198,3,Área urbana isolada
+population,1980,V198,5,Aglomerado rural
+population,1980,V198,7,Zona rural
+population,1980,V201,1,Particular permanente
+population,1980,V201,3,Particular improvisado
+population,1980,V201,5,Coletivo permanente
+population,1980,V201,7,Coletivo improvisado
+population,1980,V207,0,Outro
+population,1980,V207,2,Rede geral
+population,1980,V207,4,Fossa séptica
+population,1980,V207,6,Fossa rudimentar
+population,1980,V207,8,Não tem
+population,1980,V207,9,Ignorado
+population,1980,V214,1,Fogão
+population,1980,V214,3,Fogão improvisado
+population,1980,V214,5,Fogareiro
+population,1980,V214,8,Não tem
+population,1980,V214,9,Ignorado
+population,1980,V217,2,Tem - com medidor
+population,1980,V217,4,Tem - sem medidor
+population,1980,V217,8,Não tem
+population,1980,V217,9,Ignorado
+population,1980,V221,1,Tem - para uso particular
+population,1980,V221,3,Tem - para trabalho
+population,1980,V221,8,Não tem
+population,1980,V221,9,Ignorado
+population,1980,V598,0,Urbana
+population,1980,V598,1,Rural
+population,1980,V501,1,Homem
+population,1980,V501,3,Mulher
+population,1980,V503,0,Individual
+population,1980,V503,1,Chefe
+population,1980,V503,2,Cônjuge
+population,1980,V503,3,Filho ou enteado
+population,1980,V503,4,Pais ou sogros
+population,1980,V503,5,"Genro, nora ou outro parente"
+population,1980,V503,6,Agregado
+population,1980,V503,7,Hóspede ou pensionista
+population,1980,V503,8,Empregado doméstico
+population,1980,V503,9,Parente do empregado doméstico
+population,1980,V504,0,Individual
+population,1980,V504,1,Chefe
+population,1980,V504,2,Cônjuge
+population,1980,V504,3,Filho ou enteado
+population,1980,V504,4,Pais ou sogros
+population,1980,V504,5,"Genro, nora ou outro parente"
+population,1980,V504,6,Agregado
+population,1980,V504,7,Hóspede ou pensionista
+population,1980,V504,8,Empregado doméstico
+population,1980,V504,9,Parente do empregado doméstico
+population,1980,V505,0,Única
+population,1980,V505,1,1ª convivente
+population,1980,V505,2,2ª convivente
+population,1980,V505,3,3ª convivente
+population,1980,V505,4,Domicílio coletivo
+population,1980,V505,5,Individual
+population,1980,V508,0,Sem religião
+population,1980,V508,1,Católica romana
+population,1980,V508,2,Protestante tradicional
+population,1980,V508,3,Protestante pentecostal
+population,1980,V508,4,Espírita kardecista
+population,1980,V508,5,Espírita afro-brasileira
+population,1980,V508,6,Orientais
+population,1980,V508,7,Judaica ou israelita
+population,1980,V508,8,Outras religiões
+population,1980,V508,9,Sem declaração
+population,1980,V509,2,Branca
+population,1980,V509,4,Preta
+population,1980,V509,6,Amarela
+population,1980,V509,8,Parda
+population,1980,V509,9,Sem declaração
+population,1980,V510,1,Sim
+population,1980,V510,3,Não
+population,1980,V510,5,Não sabe
+population,1980,V510,9,Sem declaração
+population,1980,V511,2,Brasileiro nato
+population,1980,V511,4,Naturalizado brasileiro
+population,1980,V511,6,Estrangeiro
+population,1980,V513,1,Sim
+population,1980,V513,8,Não
+population,1980,V514,2,Só na zona urbana
+population,1980,V514,4,Só na zona rural
+population,1980,V514,6,Nas zonas urbana e rural
+population,1980,V514,9,Sem declaração
+population,1980,V515,1,Na zona urbana
+population,1980,V515,3,Na zona rural
+population,1980,V515,8,Nasceu
+population,1980,V515,9,Sem declaração
+population,1980,V516,0,Menos de 1 ano
+population,1980,V516,1,1 ano
+population,1980,V516,2,2 anos
+population,1980,V516,3,3 anos
+population,1980,V516,4,4 anos
+population,1980,V516,5,5 anos
+population,1980,V516,6,6 a 9 anos
+population,1980,V516,7,10 anos ou mais
+population,1980,V516,8,Nasceu
+population,1980,V516,9,Sem declaração
+population,1980,V517,0,Menos de 1 ano
+population,1980,V517,1,1 ano
+population,1980,V517,2,2 anos
+population,1980,V517,3,3 anos
+population,1980,V517,4,4 anos
+population,1980,V517,5,5 anos
+population,1980,V517,6,6 a 9 anos
+population,1980,V517,7,10 anos ou mais
+population,1980,V517,8,Nasceu
+population,1980,V517,9,Sem declaração
+population,1980,V519,2,Sim
+population,1980,V519,4,Não - já soube
+population,1980,V519,6,Não - nunca soube
+population,1980,V519,9,Sem declaração
+population,1980,V520,0,Nenhuma
+population,1980,V520,1,1ª série
+population,1980,V520,2,2ª série
+population,1980,V520,3,3ª série
+population,1980,V520,4,4ª série
+population,1980,V520,5,5ª série
+population,1980,V520,6,6ª série
+population,1980,V520,7,7ª série
+population,1980,V520,8,8ª série
+population,1980,V520,9,Sem declaração
+population,1980,V521,0,Nenhum
+population,1980,V521,1,Primário ou elementar
+population,1980,V521,2,Ginasial ou médio 1º ciclo
+population,1980,V521,3,1º grau
+population,1980,V521,4,2º grau
+population,1980,V521,5,Colegial ou médio 2º ciclo
+population,1980,V521,6,Supletivo - 1º grau
+population,1980,V521,7,Supletivo - 2º grau
+population,1980,V521,8,Superior
+population,1980,V521,9,Sem declaração
+population,1980,V522,0,Nenhum
+population,1980,V522,1,Pré-escolar
+population,1980,V522,2,Curso de alfabetização de adultos
+population,1980,V522,3,Supletivo frequentando escola - 1º grau
+population,1980,V522,4,Supletivo frequentando escola - 2º grau
+population,1980,V522,5,Supletivo através de rádio ou TV - 1º grau
+population,1980,V522,6,Supletivo através de rádio ou TV - 2º grau
+population,1980,V522,7,Vestibular
+population,1980,V522,8,Mestrado ou doutorado
+population,1980,V522,9,Sem declaração
+population,1980,V523,0,Nenhuma
+population,1980,V523,1,1ª série
+population,1980,V523,2,2ª série
+population,1980,V523,3,3ª série
+population,1980,V523,4,4ª série
+population,1980,V523,5,5ª série
+population,1980,V523,6,6ª série
+population,1980,V523,7,7ª série
+population,1980,V523,8,8ª série
+population,1980,V523,9,Sem declaração
+population,1980,V524,0,Nenhum
+population,1980,V524,1,Curso de alfabetização de adultos
+population,1980,V524,2,Primário ou elementar
+population,1980,V524,3,Ginasial ou médio 1º ciclo
+population,1980,V524,4,1º grau
+population,1980,V524,5,2º grau
+population,1980,V524,6,Colegial ou médio 2º ciclo
+population,1980,V524,7,Superior
+population,1980,V524,8,Mestrado ou doutorado
+population,1980,V526,0,Viúvo
+population,1980,V526,1,Casamento civil e religioso
+population,1980,V526,2,Só casamento civil
+population,1980,V526,3,Só casamento religioso
+population,1980,V526,4,Outra
+population,1980,V526,5,Solteiro
+population,1980,V526,6,Separado
+population,1980,V526,7,Desquitado
+population,1980,V526,8,Divorciado
+population,1980,V526,9,Sem declaração
+population,1980,V528,1,Sim
+population,1980,V528,3,Não
+population,1980,V528,5,Frente da seca
+population,1980,V529,0,Trabalhou
+population,1980,V529,1,Procurando trabalho - já trabalhou
+population,1980,V529,2,Procurando trabalho - nunca trabalhou
+population,1980,V529,3,Aposentado ou pensionista
+population,1980,V529,4,Vive de renda
+population,1980,V529,5,Detento
+population,1980,V529,6,Estudante
+population,1980,V529,7,Doente ou inválido
+population,1980,V529,8,Afazeres domésticos
+population,1980,V529,9,Sem ocupação
+population,1980,V533,0,Sem remuneração
+population,1980,V533,1,Trabalhador agrícola volante - com intermediário
+population,1980,V533,2,Trabalhador agrícola volante - sem intermediário
+population,1980,V533,3,Parceiro ou meeiro - empregado
+population,1980,V533,4,Parceiro ou meeiro - empregador
+population,1980,V533,5,Parceiro ou meeiro - conta própria
+population,1980,V533,6,Empregado
+population,1980,V533,7,Empregador
+population,1980,V533,8,Conta própria
+population,1980,V533,9,Sem declaração
+population,1980,V534,2,Federal
+population,1980,V534,4,Estadual
+population,1980,V534,6,Municipal
+population,1980,V534,8,Não é
+population,1980,V534,9,Sem declaração
+population,1980,V535,1,Menos de 15 horas
+population,1980,V535,2,De 15 a 29 horas
+population,1980,V535,3,De 30 a 39 horas
+population,1980,V535,4,De 40 a 48 horas
+population,1980,V535,5,De 49 horas e mais
+population,1980,V535,9,Sem declaração
+population,1980,V536,0,De 49 horas e mais
+population,1980,V536,4,Menos de 15 horas
+population,1980,V536,5,De 15 a 29 horas
+population,1980,V536,6,De 30 a 39 horas
+population,1980,V536,7,De 40 a 48 horas
+population,1980,V536,9,Sem declaração
+population,1980,V540,0,Não é empregado
+population,1980,V540,2,12 salários
+population,1980,V540,3,13 salários
+population,1980,V540,4,14 salários
+population,1980,V540,5,15 salários
+population,1980,V540,6,16 e mais salários
+population,1980,V540,9,Sem declaração
+population,1980,V541,1,Só exercendo a ocupação habitual
+population,1980,V541,2,Exercendo a ocupação habitual e outra(s)
+population,1980,V541,3,Só exercendo ocupação diferente da habitual
+population,1980,V541,4,Desempregado procurando trabalho
+population,1980,V541,5,Tinha-se aposentado e não trabalhou
+population,1980,V541,6,Não tinha trabalho nem estava procurando
+population,1980,V545,0,Sem remuneração
+population,1980,V545,1,Trabalhador agrícola volante - com intermediário
+population,1980,V545,2,Trabalhador agrícola volante - sem intermediário
+population,1980,V545,3,Parceiro ou meeiro - empregado
+population,1980,V545,4,Parceiro ou meeiro - empregador
+population,1980,V545,5,Parceiro ou meeiro - conta própria
+population,1980,V545,6,Empregado
+population,1980,V545,7,Empregador
+population,1980,V545,8,Conta própria
+population,1980,V545,9,Sem declaração
+population,1980,V550,0,Sem filho nascido vivo
+population,1980,V550,1,1 filho nascido vivo
+population,1980,V550,2,2 filhos nascidos vivos
+population,1980,V550,3,3 filhos nascidos vivos
+population,1980,V550,4,4 filhos nascidos vivos
+population,1980,V550,5,5 filhos nascidos vivos
+population,1980,V550,6,6 filhos nascidos vivos
+population,1980,V550,7,7 filhos nascidos vivos
+population,1980,V550,8,8 filhos nascidos vivos
+population,1980,V550,9,9 filhos nascidos vivos
+population,1980,V550,10,10 filhos nascidos vivos
+population,1980,V550,11,11 filhos nascidos vivos
+population,1980,V550,12,12 filhos nascidos vivos
+population,1980,V550,13,13 filhos nascidos vivos
+population,1980,V550,14,14 filhos nascidos vivos
+population,1980,V550,15,15 filhos nascidos vivos
+population,1980,V550,98,A ser imputado
+population,1980,V550,99,Ignorado
+population,1980,V551,0,Sem filha nascida viva
+population,1980,V551,1,1 filha nascida viva
+population,1980,V551,2,2 filhas nascidas vivas
+population,1980,V551,3,3 filhas nascidas vivas
+population,1980,V551,4,4 filhas nascidas vivas
+population,1980,V551,5,5 filhas nascidas vivas
+population,1980,V551,6,6 filhas nascidas vivas
+population,1980,V551,7,7 filhas nascidas vivas
+population,1980,V551,8,8 filhas nascidas vivas
+population,1980,V551,9,9 filhas nascidas vivas
+population,1980,V551,10,10 filhas nascidas vivas
+population,1980,V551,11,11 filhas nascidas vivas
+population,1980,V551,12,12 filhas nascidas vivas
+population,1980,V551,13,13 filhas nascidas vivas
+population,1980,V551,14,14 filhas nascidas vivas
+population,1980,V551,15,15 filhas nascidas vivas
+population,1980,V551,98,A ser imputado
+population,1980,V551,99,Ignorado
+population,1980,V552,0,Sem filho nascido morto
+population,1980,V552,1,1 filho nascido morto
+population,1980,V552,2,2 filhos nascidos mortos
+population,1980,V552,3,3 filhos nascidos mortos
+population,1980,V552,4,4 filhos nascidos mortos
+population,1980,V552,5,5 filhos nascidos mortos
+population,1980,V552,6,6 filhos nascidos mortos
+population,1980,V552,7,7 filhos nascidos mortos
+population,1980,V552,8,8 filhos nascidos mortos
+population,1980,V552,9,9 filhos nascidos mortos
+population,1980,V552,98,A ser imputado
+population,1980,V552,99,Ignorado
+population,1980,V553,0,Sem filha nascida morta
+population,1980,V553,1,1 filha nascida morta
+population,1980,V553,2,2 filhas nascidas mortas
+population,1980,V553,3,3 filhas nascidas mortas
+population,1980,V553,4,4 filhas nascidas mortas
+population,1980,V553,5,5 filhas nascidas mortas
+population,1980,V553,6,6 filhas nascidas mortas
+population,1980,V553,7,7 filhas nascidas mortas
+population,1980,V553,8,8 filhas nascidas mortas
+population,1980,V553,9,9 filhas nascidas mortas
+population,1980,V553,98,A ser imputado
+population,1980,V553,99,Ignorado
+population,1980,V554,0,Sem filho vivo
+population,1980,V554,1,1 filho vivo
+population,1980,V554,2,2 filhos vivos
+population,1980,V554,3,3 filhos vivos
+population,1980,V554,4,4 filhos vivos
+population,1980,V554,5,5 filhos vivos
+population,1980,V554,6,6 filhos vivos
+population,1980,V554,7,7 filhos vivos
+population,1980,V554,8,8 filhos vivos
+population,1980,V554,9,9 filhos vivos
+population,1980,V554,10,10 filhos vivos
+population,1980,V554,11,11 filhos vivos
+population,1980,V554,12,12 filhos vivos
+population,1980,V554,13,13 filhos vivos
+population,1980,V554,14,14 filhos vivos
+population,1980,V554,15,15 filhos vivos
+population,1980,V554,98,A ser imputado
+population,1980,V554,99,Ignorado
+population,1980,V555,0,Sem filha viva
+population,1980,V555,1,1 filha viva
+population,1980,V555,2,2 filhas vivas
+population,1980,V555,3,3 filhas vivas
+population,1980,V555,4,4 filhas vivas
+population,1980,V555,5,5 filhas vivas
+population,1980,V555,6,6 filhas vivas
+population,1980,V555,7,7 filhas vivas
+population,1980,V555,8,8 filhas vivas
+population,1980,V555,9,9 filhas vivas
+population,1980,V555,10,10 filhas vivas
+population,1980,V555,11,11 filhas vivas
+population,1980,V555,12,12 filhas vivas
+population,1980,V555,13,13 filhas vivas
+population,1980,V555,14,14 filhas vivas
+population,1980,V555,15,15 filhas vivas
+population,1980,V555,98,A ser imputado
+population,1980,V555,99,Ignorado
+population,1980,V556,0,Sem filho nascido vivo
+population,1980,V556,1,Janeiro
+population,1980,V556,2,Fevereiro
+population,1980,V556,3,Março
+population,1980,V556,4,Abril
+population,1980,V556,5,Maio
+population,1980,V556,6,Junho
+population,1980,V556,7,Julho
+population,1980,V556,8,Agosto
+population,1980,V556,9,Setembro
+population,1980,V556,10,Outubro
+population,1980,V556,11,Novembro
+population,1980,V556,12,Dezembro
+population,1980,V556,20,Presumida
+population,1980,V556,98,A ser imputado
+population,1980,V556,99,Ignorada
+population,1980,V680,0,Sem renda
+population,1980,V680,1,Até 1/8 do salário mínimo
+population,1980,V680,2,Mais de 1/8 a 1/4 do salário mínimo
+population,1980,V680,3,Mais de 1/4 a 1/2 salário mínimo
+population,1980,V680,4,Mais de 1/2 a 3/4 salário mínimo
+population,1980,V680,5,Mais de 3/4 a 1 salário mínimo
+population,1980,V680,6,Mais de 1 a 2 salários mínimos
+population,1980,V680,7,Mais de 2 a 3 salários mínimos
+population,1980,V680,8,Mais de 3 a 5 salários mínimos
+population,1980,V680,9,Mais de 5 a 10 salários mínimos
+population,1980,V680,10,Mais de 10 a 15 salários mínimos
+population,1980,V680,11,Mais de 15 a 20 salários mínimos
+population,1980,V680,12,Mais de 20 salários mínimos
+population,1980,V680,99,Ignorado
+population,1980,V681,0,Sem renda
+population,1980,V681,1,Até 1/8 do salário mínimo
+population,1980,V681,2,Mais de 1/8 a 1/4 do salário mínimo
+population,1980,V681,3,Mais de 1/4 a 1/2 salário mínimo
+population,1980,V681,4,Mais de 1/2 a 3/4 salário mínimo
+population,1980,V681,5,Mais de 3/4 a 1 salário mínimo
+population,1980,V681,6,Mais de 1 a 2 salários mínimos
+population,1980,V681,7,Mais de 2 a 3 salários mínimos
+population,1980,V681,8,Mais de 3 a 5 salários mínimos
+population,1980,V681,9,Mais de 5 a 10 salários mínimos
+population,1980,V681,10,Mais de 10 a 15 salários mínimos
+population,1980,V681,11,Mais de 15 a 20 salários mínimos
+population,1980,V681,12,Mais de 20 salários mínimos
+population,1980,V681,99,Ignorado
+population,1980,V682,0,Sem renda
+population,1980,V682,1,Até 1/8 do salário mínimo
+population,1980,V682,2,Mais de 1/8 a 1/4 do salário mínimo
+population,1980,V682,3,Mais de 1/4 a 1/2 salário mínimo
+population,1980,V682,4,Mais de 1/2 a 3/4 salário mínimo
+population,1980,V682,5,Mais de 3/4 a 1 salário mínimo
+population,1980,V682,6,Mais de 1 a 2 salários mínimos
+population,1980,V682,7,Mais de 2 a 3 salários mínimos
+population,1980,V682,8,Mais de 3 a 5 salários mínimos
+population,1980,V682,9,Mais de 5 a 10 salários mínimos
+population,1980,V682,10,Mais de 10 a 15 salários mínimos
+population,1980,V682,11,Mais de 15 a 20 salários mínimos
+population,1980,V682,12,Mais de 20 salários mínimos
+population,1980,V682,99,Ignorado
+population,1980,V216,1,Tem
+population,1980,V216,8,Não tem
+population,1980,V216,9,Ignorado
+population,1980,V218,1,Tem
+population,1980,V218,8,Não tem
+population,1980,V218,9,Ignorado
+population,1991,V1006,1,Urbana
+population,1991,V1006,2,Rural
+population,1991,V1061,1,Área urbanizada
+population,1991,V1061,2,Área não urbanizada
+population,1991,V1061,3,Área urbana isolada
+population,1991,V1061,4,Aglomerado rural de extensão urbana
+population,1991,V1061,5,Aglomerado rural isolado ou povoado
+population,1991,V1061,6,Aglomerado rural isolado ou núcleo
+population,1991,V1061,7,Outros aglomerados
+population,1991,V1061,8,Área rural (exclusive aglomerado rural)
+population,1991,V7003,0,Não metropolitana
+population,1991,V7003,1,Belém
+population,1991,V7003,2,Fortaleza
+population,1991,V7003,3,Recife
+population,1991,V7003,4,Salvador
+population,1991,V7003,5,Belo Horizonte
+population,1991,V7003,6,Rio de Janeiro
+population,1991,V7003,7,São Paulo
+population,1991,V7003,8,Curitiba
+population,1991,V7003,9,Porto Alegre
+population,1991,V0201,1,Particular permanente
+population,1991,V0201,2,Particular improvisado
+population,1991,V0201,3,Coletivo
+population,1991,V0202,1,Casa isolada ou de condomínio
+population,1991,V0202,2,Casa em conjunto residencial popular
+population,1991,V0202,3,Casa em aglomerado subnormal
+population,1991,V0202,4,Apartamento isolado ou de condomínio
+population,1991,V0202,5,Apartamento em conjunto residencial popular
+population,1991,V0202,6,Apartamento em aglomerado subnormal
+population,1991,V0202,7,Cômodos
+population,1991,V0203,1,Alvenaria
+population,1991,V0203,2,Madeira aparelhada
+population,1991,V0203,3,Taipa não revestida
+population,1991,V0203,4,Material aproveitado
+population,1991,V0203,5,Palha
+population,1991,V0203,6,Outro
+population,1991,V0204,1,Laje de concreto
+population,1991,V0204,2,Telha de barro
+population,1991,V0204,3,Telha de cimento-amianto
+population,1991,V0204,4,Zinco
+population,1991,V0204,5,Madeira aparelhada
+population,1991,V0204,6,Palha
+population,1991,V0204,7,Material aproveitado
+population,1991,V0204,8,Outro
+population,1991,V0205,1,Rede geral com canalização interna
+population,1991,V0205,2,Poço ou nascente com canalização interna
+population,1991,V0205,3,Outra forma com canalização interna
+population,1991,V0205,4,Rede geral sem canalização interna
+population,1991,V0205,5,Poço ou nascente sem canalização interna
+population,1991,V0205,6,Outra forma sem canalização interna
+population,1991,V0206,0,Não tem
+population,1991,V0206,1,Rede geral
+population,1991,V0206,2,Fossa séptica ligada à rede pluvial
+population,1991,V0206,3,Fossa séptica sem escoadouro
+population,1991,V0206,4,Fossa rudimentar
+population,1991,V0206,5,Vala negra
+population,1991,V0206,6,Outro
+population,1991,V0206,7,Não sabe
+population,1991,V0207,0,Não tem
+population,1991,V0207,1,Só do domicílio
+population,1991,V0207,2,Comum a mais de um domicílio
+population,1991,V0208,1,Próprio - a construção e o terreno
+population,1991,V0208,2,Próprio - só a construção
+population,1991,V0208,3,Alugado
+population,1991,V0208,4,Cedido por empregador
+population,1991,V0208,5,Cedido por particular
+population,1991,V0208,6,Outra
+population,1991,V2094,0,Não paga
+population,1991,V2094,1,Até 1/4 de salário mínimo
+population,1991,V2094,2,Mais de 1/4 a 1/2 salário mínimo
+population,1991,V2094,3,Mais de 1/2 a 1 salário mínimo
+population,1991,V2094,4,Mais de 1 a 2 salários mínimos
+population,1991,V2094,5,Mais de 2 a 3 salários mínimos
+population,1991,V2094,6,Mais de 3 a 4 salários mínimos
+population,1991,V2094,7,Mais de 4 a 5 salários mínimos
+population,1991,V2094,8,Mais de 5 salários mínimos
+population,1991,V2094,9,Sem declaração
+population,1991,V0210,0,Não tem fogão ou fogareiro
+population,1991,V0210,1,Gás canalizado
+population,1991,V0210,2,Só gás de botijão
+population,1991,V0210,3,Só lenha
+population,1991,V0210,4,Gás de botijão e lenha
+population,1991,V0210,5,Carvão
+population,1991,V0210,6,Outro
+population,1991,V2112,1,"Até 0,5"
+population,1991,V2112,2,"Mais de 0,5 a 1"
+population,1991,V2112,3,"Mais de 1 a 1,5"
+population,1991,V2112,4,"Mais de 1,5 a 2"
+population,1991,V2112,5,Mais de 2
+population,1991,V2122,1,Até 1 morador
+population,1991,V2122,2,"Mais de 1 a 1,5 morador"
+population,1991,V2122,3,"Mais de 1,5 a 2 moradores"
+population,1991,V2122,4,"Mais de 2 a 2,5 moradores"
+population,1991,V2122,5,"Mais de 2,5 a 3 moradores"
+population,1991,V2122,6,Mais de 3 a 4 moradores
+population,1991,V2122,7,Mais de 4 moradores
+population,1991,V0214,1,Coletado diretamente
+population,1991,V0214,2,Coletado indiretamente
+population,1991,V0214,3,Queimado
+population,1991,V0214,4,Enterrado
+population,1991,V0214,5,Jogado em terreno baldio
+population,1991,V0214,6,"Jogado em rio, lago ou mar"
+population,1991,V0214,7,Outro
+population,1991,V0217,0,Não tem
+population,1991,V0217,1,Uma linha
+population,1991,V0217,2,Duas ou mais linhas
+population,1991,V0218,0,Não tem
+population,1991,V0218,1,Um carro
+population,1991,V0218,2,Dois carros
+population,1991,V0218,3,Três ou mais carros
+population,1991,V0219,0,Não tem
+population,1991,V0219,1,Próprio
+population,1991,V0219,2,Cedido
+population,1991,V0221,1,Elétrica com medidor
+population,1991,V0221,2,Elétrica sem medidor
+population,1991,V0221,3,Óleo ou querosene
+population,1991,V0221,4,Outra
+population,1991,V0222,0,Não tem
+population,1991,V0222,1,Uma porta
+population,1991,V0222,2,Mais de uma porta
+population,1991,V0224,0,Não tem
+population,1991,V0224,1,Um aparelho
+population,1991,V0224,2,Dois aparelhos
+population,1991,V0224,3,Três ou mais aparelhos
+population,1991,V2013,1,Até 1/4 de salário mínimo
+population,1991,V2013,2,Mais de 1/4 a 1/2 salário mínimo
+population,1991,V2013,3,Mais de 1/2 a 1 salário mínimo
+population,1991,V2013,4,Mais de 1 a 2 salários mínimos
+population,1991,V2013,5,Mais de 2 a 3 salários mínimos
+population,1991,V2013,6,Mais de 3 a 5 salários mínimos
+population,1991,V2013,7,Mais de 5 a 10 salários mínimos
+population,1991,V2013,8,Mais de 10 a 15 salários mínimos
+population,1991,V2013,9,Mais de 15 a 20 salários mínimos
+population,1991,V2013,10,Mais de 20 a 30 salários mínimos
+population,1991,V2013,11,Mais de 30 salários mínimos
+population,1991,V2013,12,Sem rendimentos
+population,1991,V2013,13,Sem declaração
+population,1991,V2014,1,Até 1/4 de salário mínimo
+population,1991,V2014,2,Mais de 1/4 a 1/2 salário mínimo
+population,1991,V2014,3,Mais de 1/2 a 1 salário mínimo
+population,1991,V2014,4,Mais de 1 a 2 salários mínimos
+population,1991,V2014,5,Mais de 2 a 3 salários mínimos
+population,1991,V2014,6,Mais de 3 a 5 salários mínimos
+population,1991,V2014,7,Mais de 5 a 10 salários mínimos
+population,1991,V2014,8,Mais de 10 a 15 salários mínimos
+population,1991,V2014,9,Mais de 15 a 20 salários mínimos
+population,1991,V2014,10,Mais de 20 a 30 salários mínimos
+population,1991,V2014,11,Mais de 30 salários mínimos
+population,1991,V2014,12,Sem rendimentos
+population,1991,V2014,13,Sem declaração
+population,1991,V0301,1,Masculino
+population,1991,V0301,2,Feminino
+population,1991,V0302,1,Chefe
+population,1991,V0302,2,Cônjuge
+population,1991,V0302,3,Filho(a)
+population,1991,V0302,4,Enteado(a)
+population,1991,V0302,5,Pai ou mãe
+population,1991,V0302,6,Sogro(a)
+population,1991,V0302,7,Avô(ó) ou bisavô(ó)
+population,1991,V0302,8,Neto(a) ou bisneto(a)
+population,1991,V0302,9,Genro ou nora
+population,1991,V0302,10,Irmão ou irmã
+population,1991,V0302,11,Cunhado(a)
+population,1991,V0302,12,Outros parentes
+population,1991,V0302,13,Agregado(a)
+population,1991,V0302,14,Pensionista
+population,1991,V0302,15,Empregado(a) doméstico(a)
+population,1991,V0302,16,Parente do(a) empregado(a) doméstico(a)
+population,1991,V0302,20,Individual
+population,1991,V0303,1,Chefe
+population,1991,V0303,2,Cônjuge
+population,1991,V0303,3,Filho(a)
+population,1991,V0303,4,Enteado(a)
+population,1991,V0303,5,Pai ou mãe
+population,1991,V0303,6,Sogro(a)
+population,1991,V0303,7,Avô(ó) ou bisavô(ó)
+population,1991,V0303,8,Neto(a) ou bisneto(a)
+population,1991,V0303,9,Genro ou nora
+population,1991,V0303,10,Irmão ou irmã
+population,1991,V0303,11,Cunhado(a)
+population,1991,V0303,12,Outros parentes
+population,1991,V0303,13,Agregado(a)
+population,1991,V0303,14,Pensionista
+population,1991,V0303,15,Empregado(a) doméstico(a)
+population,1991,V0303,20,Individual
+population,1991,V0304,1,Única
+population,1991,V0304,2,Domicílio coletivo
+population,1991,V0304,3,1ª família convivente
+population,1991,V0304,4,2ª família convivente
+population,1991,V0304,5,3ª família convivente
+population,1991,V0304,6,4ª família convivente
+population,1991,V0304,7,5ª família convivente
+population,1991,V2011,1,Nuclear
+population,1991,V2011,2,Estendida
+population,1991,V2011,3,Composta
+population,1991,V2011,4,Unipessoal
+population,1991,V3044,1,Até 1/4 de salário mínimo
+population,1991,V3044,2,Mais de 1/4 a 1/2 salário mínimo
+population,1991,V3044,3,Mais de 1/2 a 3/4 salário mínimo
+population,1991,V3044,4,Mais de 3/4 a 1 salário mínimo
+population,1991,V3044,5,Mais de 1 a 1 1/4 salários mínimos
+population,1991,V3044,6,Mais de 1 1/4 a 1 1/2 salários mínimos
+population,1991,V3044,7,Mais de 1 1/2 a 2 salários mínimos
+population,1991,V3044,8,Mais de 2 a 3 salários mínimos
+population,1991,V3044,9,Mais de 3 a 5 salários mínimos
+population,1991,V3044,10,Mais de 5 a 10 salários mínimos
+population,1991,V3044,11,Mais de 10 a 15 salários mínimos
+population,1991,V3044,12,Mais de 15 a 20 salários mínimos
+population,1991,V3044,13,Mais de 20 salários mínimos
+population,1991,V3044,14,Sem rendimentos
+population,1991,V3044,15,Sem declaração
+population,1991,V3046,1,Até 1/4 de salário mínimo
+population,1991,V3046,2,Mais de 1/4 a 1/2 salário mínimo
+population,1991,V3046,3,Mais de 1/2 a 1 salário mínimo
+population,1991,V3046,4,Mais de 1 a 2 salários mínimos
+population,1991,V3046,5,Mais de 2 a 3 salários mínimos
+population,1991,V3046,6,Mais de 3 a 5 salários mínimos
+population,1991,V3046,7,Mais de 5 a 10 salários mínimos
+population,1991,V3046,8,Mais de 10 a 15 salários mínimos
+population,1991,V3046,9,Mais de 15 a 20 salários mínimos
+population,1991,V3046,10,Mais de 20 a 30 salários mínimos
+population,1991,V3046,11,Mais de 30 salários mínimos
+population,1991,V3046,12,Sem rendimentos
+population,1991,V3046,13,Sem declaração
+population,1991,V3047,1,Até 1/4 de salário mínimo
+population,1991,V3047,2,Mais de 1/4 a 1/2 salário mínimo
+population,1991,V3047,3,Mais de 1/2 a 1 salário mínimo
+population,1991,V3047,4,Mais de 1 a 2 salários mínimos
+population,1991,V3047,5,Mais de 2 a 3 salários mínimos
+population,1991,V3047,6,Mais de 3 a 5 salários mínimos
+population,1991,V3047,7,Mais de 5 a 10 salários mínimos
+population,1991,V3047,8,Mais de 10 a 15 salários mínimos
+population,1991,V3047,9,Mais de 15 a 20 salários mínimos
+population,1991,V3047,10,Mais de 20 a 30 salários mínimos
+population,1991,V3047,11,Mais de 30 salários mínimos
+population,1991,V3047,12,Sem rendimentos
+population,1991,V3047,13,Sem declaração
+population,1991,V3049,1,Até 1/8 de salário mínimo
+population,1991,V3049,2,Mais de 1/8 a 1/4 salário mínimo
+population,1991,V3049,3,Mais de 1/4 a 1/2 salário mínimo
+population,1991,V3049,4,Mais de 1/2 a 3/4 salário mínimo
+population,1991,V3049,5,Mais de 3/4 a 1 salário mínimo
+population,1991,V3049,6,Mais de 1 a 1 1/4 salários mínimos
+population,1991,V3049,7,Mais de 1 1/4 a 1 1/2 salários mínimos
+population,1991,V3049,8,Mais de 1 1/2 a 2 salários mínimos
+population,1991,V3049,9,Mais de 2 a 3 salários mínimos
+population,1991,V3049,10,Mais de 3 a 5 salários mínimos
+population,1991,V3049,11,Mais de 5 a 10 salários mínimos
+population,1991,V3049,12,Mais de 10 salários mínimos
+population,1991,V3049,13,Sem rendimento
+population,1991,V3049,14,Sem declaração
+population,1991,V3071,1,Idade presumida
+population,1991,V3071,2,Idade declarada
+population,1991,V0309,1,Branca
+population,1991,V0309,2,Preta
+population,1991,V0309,3,Amarela
+population,1991,V0309,4,Parda
+population,1991,V0309,5,Indígena
+population,1991,V0309,9,Ignorado
+population,1991,V0310,0,Sem religião
+population,1991,V0310,11,Católica apostólica romana
+population,1991,V0310,12,Católica apostólica brasileira
+population,1991,V0310,13,Católica ortodoxa
+population,1991,V0310,21,Evangélica tradicional luterana
+population,1991,V0310,22,Evangélica tradicional presbiteriana
+population,1991,V0310,23,Evangélica tradicional metodista
+population,1991,V0310,24,Evangélica tradicional batista
+population,1991,V0310,25,Evangélica tradicional congregacional
+population,1991,V0310,26,Evangélica tradicional adventista
+population,1991,V0310,27,Evangélica tradicional episcopal anglicana
+population,1991,V0310,28,Evangélica tradicional menonita
+population,1991,V0310,29,Evangélica tradicional não determinada
+population,1991,V0310,30,Evangélica tradicional outras
+population,1991,V0310,31,Evangélica pentecostal Assembléia de Deus
+population,1991,V0310,32,Evangélica pentecostal Congregação Cristã do Brasil
+population,1991,V0310,33,Evangélica pentecostal O Brasil para Cristo
+population,1991,V0310,34,Evangélica pentecostal Evangelho Quadrangular
+population,1991,V0310,35,Evangélica pentecostal Universal do Reino de Deus
+population,1991,V0310,36,Evangélica pentecostal Casa da Benção
+population,1991,V0310,37,Evangélica pentecostal Casa da Oração
+population,1991,V0310,38,Evangélica pentecostal Deus é Amor
+population,1991,V0310,39,Evangélica pentecostal Maranata
+population,1991,V0310,40,Evangélica pentecostal tradicional renovada
+population,1991,V0310,41,Evangélica pentecostal não determinada
+population,1991,V0310,45,Evangélica pentecostal outras
+population,1991,V0310,49,Evangélica não determinada
+population,1991,V0310,51,Neo-cristã mórmon
+population,1991,V0310,52,Neo-cristã testemunha de Jeová
+population,1991,V0310,53,Neo-cristã LBV
+population,1991,V0310,59,Neo-cristã outra
+population,1991,V0310,61,Mediúnica espírita
+population,1991,V0310,62,Mediúnica umbandista
+population,1991,V0310,63,Mediúnica candomblecista
+population,1991,V0310,71,Judaica ou israelita
+population,1991,V0310,75,Oriental budista
+population,1991,V0310,76,Oriental messiânica
+population,1991,V0310,77,Oriental Seicho-No-Ie
+population,1991,V0310,79,Oriental outras
+population,1991,V0310,81,Outras - islamismo
+population,1991,V0310,82,Outras - esotérica
+population,1991,V0310,83,Outras - indígena
+population,1991,V0310,84,Outras - grupos minoritários
+population,1991,V0310,85,Não determinada ou mal definida - cristã
+population,1991,V0310,86,Não determinada ou mal definida - crente
+population,1991,V0310,89,Não determinada ou mal definida - outras
+population,1991,V0310,99,Sem declaração
+population,1991,V0311,0,Nenhuma das enumeradas
+population,1991,V0311,1,Cegueira
+population,1991,V0311,2,Surdez
+population,1991,V0311,3,Paralisia de um dos lados
+population,1991,V0311,4,Paralisia das pernas
+population,1991,V0311,5,Paralisia total
+population,1991,V0311,6,Falta de membro(s) ou parte dele(s)
+population,1991,V0311,7,Deficiência mental
+population,1991,V0311,8,Mais de uma
+population,1991,V0311,9,Ignorado
+population,1991,V0312,1,Só na zona urbana
+population,1991,V0312,2,Só na zona rural
+population,1991,V0312,3,Nas zonas urbana e rural
+population,1991,V0314,1,Sim e sempre morou neste
+population,1991,V0314,2,"Sim, mas já morou em outro"
+population,1991,V0314,3,Não nasceu
+population,1991,V3151,1,Brasileiro nato
+population,1991,V3151,2,Naturalizado brasileiro
+population,1991,V3151,3,Estrangeiro
+population,1991,V0316,1,Rondônia
+population,1991,V0316,2,Acre
+population,1991,V0316,3,Amazonas
+population,1991,V0316,4,Roraima
+population,1991,V0316,5,Pará
+population,1991,V0316,6,Amapá
+population,1991,V0316,7,Tocantins
+population,1991,V0316,8,Maranhão
+population,1991,V0316,9,Piauí
+population,1991,V0316,10,Ceará
+population,1991,V0316,11,Rio Grande do Norte
+population,1991,V0316,12,Paraíba
+population,1991,V0316,13,Pernambuco
+population,1991,V0316,14,Alagoas
+population,1991,V0316,15,Sergipe
+population,1991,V0316,16,Bahia
+population,1991,V0316,17,Minas Gerais
+population,1991,V0316,18,Espírito Santo
+population,1991,V0316,19,Rio de Janeiro
+population,1991,V0316,20,São Paulo
+population,1991,V0316,21,Paraná
+population,1991,V0316,22,Santa Catarina
+population,1991,V0316,23,Rio Grande do Sul
+population,1991,V0316,24,Mato Grosso do Sul
+population,1991,V0316,25,Mato Grosso
+population,1991,V0316,26,Goiás
+population,1991,V0316,27,Distrito Federal
+population,1991,V0316,29,Brasil sem especificação
+population,1991,V0316,30,Argentina
+population,1991,V0316,31,Bolívia
+population,1991,V0316,32,Canadá
+population,1991,V0316,33,Chile
+population,1991,V0316,34,Colômbia
+population,1991,V0316,35,Costa Rica
+population,1991,V0316,36,Cuba
+population,1991,V0316,37,Equador
+population,1991,V0316,38,Estados Unidos
+population,1991,V0316,39,Guatemala
+population,1991,V0316,40,Guiana Inglesa
+population,1991,V0316,41,Guiana Francesa
+population,1991,V0316,42,Haiti
+population,1991,V0316,43,Honduras
+population,1991,V0316,44,Belize
+population,1991,V0316,45,Jamaica
+population,1991,V0316,46,México
+population,1991,V0316,47,Nicarágua
+population,1991,V0316,48,Panamá
+population,1991,V0316,49,Paraguai
+population,1991,V0316,50,Peru
+population,1991,V0316,51,República Dominicana
+population,1991,V0316,52,El Salvador
+population,1991,V0316,53,Suriname
+population,1991,V0316,54,Uruguai
+population,1991,V0316,55,Venezuela
+population,1991,V0316,56,Outros países da América
+population,1991,V0316,58,Alemanha
+population,1991,V0316,59,Áustria
+population,1991,V0316,60,Bélgica
+population,1991,V0316,61,Bulgária
+population,1991,V0316,62,Dinamarca
+population,1991,V0316,63,Espanha
+population,1991,V0316,64,Finlândia
+population,1991,V0316,65,França
+population,1991,V0316,66,Grã-Bretanha
+population,1991,V0316,67,Grécia
+population,1991,V0316,68,Holanda
+population,1991,V0316,69,Hungria
+population,1991,V0316,70,Irlanda
+population,1991,V0316,71,Itália
+population,1991,V0316,72,Iugoslávia
+population,1991,V0316,73,Noruega
+population,1991,V0316,74,Polônia
+population,1991,V0316,75,Portugal
+population,1991,V0316,76,Romênia
+population,1991,V0316,77,Suécia
+population,1991,V0316,78,Suíça
+population,1991,V0316,79,Checoslováquia
+population,1991,V0316,80,U.R.S.S.
+population,1991,V0316,81,Outros países da Europa
+population,1991,V0316,82,Angola
+population,1991,V0316,83,Egito
+population,1991,V0316,84,Moçambique
+population,1991,V0316,85,Outros países da África
+population,1991,V0316,86,China Continental
+population,1991,V0316,87,China Formosa
+population,1991,V0316,88,Coréia
+population,1991,V0316,89,Índia
+population,1991,V0316,90,Israel
+population,1991,V0316,91,Japão
+population,1991,V0316,92,Líbano
+population,1991,V0316,93,Paquistão
+population,1991,V0316,94,Síria
+population,1991,V0316,95,Turquia
+population,1991,V0316,96,Outros países da Ásia
+population,1991,V0316,97,Austrália
+population,1991,V0316,98,Outros países da Oceania
+population,1991,V0316,99,Estrangeiro não especificado
+population,1991,V0319,11,Rondônia
+population,1991,V0319,12,Acre
+population,1991,V0319,13,Amazonas
+population,1991,V0319,14,Roraima
+population,1991,V0319,15,Pará
+population,1991,V0319,16,Amapá
+population,1991,V0319,17,Tocantins
+population,1991,V0319,21,Maranhão
+population,1991,V0319,22,Piauí
+population,1991,V0319,23,Ceará
+population,1991,V0319,24,Rio Grande do Norte
+population,1991,V0319,25,Paraíba
+population,1991,V0319,26,Pernambuco
+population,1991,V0319,27,Alagoas
+population,1991,V0319,28,Sergipe
+population,1991,V0319,29,Bahia
+population,1991,V0319,31,Minas Gerais
+population,1991,V0319,32,Espírito Santo
+population,1991,V0319,33,Rio de Janeiro
+population,1991,V0319,35,São Paulo
+population,1991,V0319,41,Paraná
+population,1991,V0319,42,Santa Catarina
+population,1991,V0319,43,Rio Grande do Sul
+population,1991,V0319,50,Mato Grosso do Sul
+population,1991,V0319,51,Mato Grosso
+population,1991,V0319,52,Goiás
+population,1991,V0319,53,Distrito Federal
+population,1991,V0319,54,Brasil não especificado
+population,1991,V0319,80,País estrangeiro ou mal definido
+population,1991,V0319,99,Ignorado
+population,1991,V0320,1,Na zona urbana
+population,1991,V0320,2,Na zona rural
+population,1991,V0320,9,Ignorado
+population,1991,V0321,11,Rondônia
+population,1991,V0321,12,Acre
+population,1991,V0321,13,Amazonas
+population,1991,V0321,14,Roraima
+population,1991,V0321,15,Pará
+population,1991,V0321,16,Amapá
+population,1991,V0321,17,Tocantins
+population,1991,V0321,21,Maranhão
+population,1991,V0321,22,Piauí
+population,1991,V0321,23,Ceará
+population,1991,V0321,24,Rio Grande do Norte
+population,1991,V0321,25,Paraíba
+population,1991,V0321,26,Pernambuco
+population,1991,V0321,27,Alagoas
+population,1991,V0321,28,Sergipe
+population,1991,V0321,29,Bahia
+population,1991,V0321,31,Minas Gerais
+population,1991,V0321,32,Espírito Santo
+population,1991,V0321,33,Rio de Janeiro
+population,1991,V0321,35,São Paulo
+population,1991,V0321,41,Paraná
+population,1991,V0321,42,Santa Catarina
+population,1991,V0321,43,Rio Grande do Sul
+population,1991,V0321,50,Mato Grosso do Sul
+population,1991,V0321,51,Mato Grosso
+population,1991,V0321,52,Goiás
+population,1991,V0321,53,Distrito Federal
+population,1991,V0321,54,Brasil não especificado
+population,1991,V0321,70,Neste município
+population,1991,V0321,80,País estrangeiro ou mal definido
+population,1991,V0321,99,Ignorado
+population,1991,V0322,1,Na zona urbana
+population,1991,V0322,2,Na zona rural
+population,1991,V0322,9,Ignorado
+population,1991,V0323,1,Sabe ler e escrever
+population,1991,V0323,2,Não sabe
+population,1991,V0324,0,Nenhuma
+population,1991,V0324,1,1ª série
+population,1991,V0324,2,2ª série
+population,1991,V0324,3,3ª série
+population,1991,V0324,4,4ª série
+population,1991,V0324,5,5ª série
+population,1991,V0324,6,6ª série
+population,1991,V0324,7,7ª série
+population,1991,V0324,8,8ª série
+population,1991,V0325,0,Nenhum
+population,1991,V0325,1,1º grau
+population,1991,V0325,2,2º grau
+population,1991,V0325,3,Superior
+population,1991,V0325,4,Supletivo - 1º grau
+population,1991,V0325,5,Supletivo - 2º grau
+population,1991,V0326,0,Nenhum
+population,1991,V0326,1,Pré-escolar
+population,1991,V0326,2,Curso de alfabetização de adultos
+population,1991,V0326,3,Supletivo não seriado - 1º grau
+population,1991,V0326,4,Supletivo não seriado - 2º grau
+population,1991,V0326,5,Pré-vestibular
+population,1991,V0326,6,Mestrado ou doutorado
+population,1991,V0327,0,Nenhuma
+population,1991,V0327,1,1ª série
+population,1991,V0327,2,2ª série
+population,1991,V0327,3,3ª série
+population,1991,V0327,4,4ª série
+population,1991,V0327,5,5ª série
+population,1991,V0327,6,6ª série
+population,1991,V0327,7,7ª série
+population,1991,V0327,8,8ª série
+population,1991,V0327,9,Nunca frequentou
+population,1991,V0328,0,Nenhum
+population,1991,V0328,1,Curso de alfabetização de adultos
+population,1991,V0328,2,Primário ou elementar
+population,1991,V0328,3,Ginasial ou médio 1º ciclo
+population,1991,V0328,4,1º grau
+population,1991,V0328,5,2º grau
+population,1991,V0328,6,Colegial ou médio 2º ciclo
+population,1991,V0328,7,Superior
+population,1991,V0328,8,Mestrado ou doutorado
+population,1991,V3241,0,Sem instrução
+population,1991,V3241,1,1 ano de estudo
+population,1991,V3241,2,2 anos de estudo
+population,1991,V3241,3,3 anos de estudo
+population,1991,V3241,4,4 anos de estudo
+population,1991,V3241,5,5 anos de estudo
+population,1991,V3241,6,6 anos de estudo
+population,1991,V3241,7,7 anos de estudo
+population,1991,V3241,8,8 anos de estudo
+population,1991,V3241,9,9 anos de estudo
+population,1991,V3241,10,10 anos de estudo
+population,1991,V3241,11,11 anos de estudo
+population,1991,V3241,12,12 anos de estudo
+population,1991,V3241,13,13 anos de estudo
+population,1991,V3241,14,14 anos de estudo
+population,1991,V3241,15,15 anos de estudo
+population,1991,V3241,16,16 anos de estudo
+population,1991,V3241,17,17 anos ou mais de estudo
+population,1991,V3241,20,Não determinado
+population,1991,V3241,30,Alfabetização de adultos
+population,1991,V0329,0,Nenhum curso
+population,1991,V0329,1,Primário ou elementar (ensino geral)
+population,1991,V0329,2,Primário ou elementar (educação especial)
+population,1991,V0329,3,Primário ou elementar (agrícola)
+population,1991,V0329,4,Primário ou elementar (administração)
+population,1991,V0329,5,Primário ou elementar (industrial)
+population,1991,V0329,6,Primário ou elementar (saúde)
+population,1991,V0329,7,Primário ou elementar (militar)
+population,1991,V0329,8,Primário ou elementar (outros)
+population,1991,V0329,10,Ensino geral - 1º grau
+population,1991,V0329,11,Educação especial - 1º grau
+population,1991,V0329,12,Agrícola - 1º grau
+population,1991,V0329,13,Administração - 1º grau
+population,1991,V0329,14,Contabilidade - 1º grau
+population,1991,V0329,15,Outro - 1º grau - comercial
+population,1991,V0329,16,Eletrotécnica ou eletrônica - 1º grau
+population,1991,V0329,17,Mecânica - 1º grau
+population,1991,V0329,18,Outro - 1º grau - industrial
+population,1991,V0329,19,Enfermagem - 1º grau
+population,1991,V0329,20,Outros - 1º grau - saúde
+population,1991,V0329,21,Militar - 1º grau
+population,1991,V0329,22,Normal - 1º grau
+population,1991,V0329,23,Outros - 1º grau
+population,1991,V0329,24,Ensino geral - 2º grau
+population,1991,V0329,25,Educação especial - 2º grau
+population,1991,V0329,26,Agrícola - 2º grau
+population,1991,V0329,27,Administração - 2º grau
+population,1991,V0329,28,Contabilidade - 2º grau
+population,1991,V0329,29,Estatística - 2º grau
+population,1991,V0329,30,Secretariado - 2º grau
+population,1991,V0329,31,Outros - 2º grau - comercial
+population,1991,V0329,32,Desenho - 2º grau
+population,1991,V0329,33,Eletrotécnica ou eletrônica - 2º grau
+population,1991,V0329,34,Mecânica - 2º grau
+population,1991,V0329,35,Química - 2º grau
+population,1991,V0329,36,Outros - 2º grau - industrial
+population,1991,V0329,37,Enfermagem - 2º grau
+population,1991,V0329,38,Laboratorista de análise clínica - 2º grau
+population,1991,V0329,39,Outros - 2º grau - saúde
+population,1991,V0329,40,Militar - 2º grau
+population,1991,V0329,41,Normal - 2º grau
+population,1991,V0329,42,Outros - 2º grau
+population,1991,V0329,43,Biologia
+population,1991,V0329,44,Educação física
+population,1991,V0329,45,Enfermagem
+population,1991,V0329,46,Farmácia
+population,1991,V0329,47,Medicina
+population,1991,V0329,48,Odontologia
+population,1991,V0329,49,Outros da biologia
+population,1991,V0329,50,Arquitetura e urbanismo
+population,1991,V0329,51,Ciências exatas
+population,1991,V0329,52,Ciências da computação
+population,1991,V0329,53,Engenharia civil
+population,1991,V0329,54,Engenharia elétrica e eletrônica
+population,1991,V0329,55,Engenharia mecânica
+population,1991,V0329,56,Engenharia química e química industrial
+population,1991,V0329,57,Engenharia não classificada ou mal definida
+population,1991,V0329,58,Estatística
+population,1991,V0329,59,Física
+population,1991,V0329,60,Geologia
+population,1991,V0329,61,Matemática
+population,1991,V0329,62,Química
+population,1991,V0329,63,Outros da tecnologia (exclusive engenharia)
+population,1991,V0329,64,Agronomia
+population,1991,V0329,65,Medicina veterinária
+population,1991,V0329,66,Outros - agrárias
+population,1991,V0329,67,Administração
+population,1991,V0329,68,Biblioteconomia
+population,1991,V0329,69,Ciências contábeis e atuariais
+population,1991,V0329,70,Ciências econômicas
+population,1991,V0329,71,Ciências e estudos sociais
+population,1991,V0329,72,Comunicação social
+population,1991,V0329,73,Direito
+population,1991,V0329,74,Filosofia
+population,1991,V0329,75,Geografia
+population,1991,V0329,76,História
+population,1991,V0329,77,Pedagogia
+population,1991,V0329,78,Psicologia
+population,1991,V0329,79,Serviço social
+population,1991,V0329,80,Teologia
+population,1991,V0329,81,Outros de humanas
+population,1991,V0329,82,Letras
+population,1991,V0329,83,Artes
+population,1991,V0329,84,Defesa nacional (militar)
+population,1991,V0329,85,Outros cursos de grau superior
+population,1991,V0329,86,Mestrado ou doutorado - medicina
+population,1991,V0329,87,Mestrado ou doutorado - outros (biologia)
+population,1991,V0329,88,Mestrado ou doutorado - engenharia
+population,1991,V0329,89,Mestrado ou doutorado - outros (ciências tecnológicas)
+population,1991,V0329,90,Mestrado ou doutorado - ciências agrárias
+population,1991,V0329,91,Mestrado ou doutorado - administração
+population,1991,V0329,92,"Mestrado ou doutorado - ciências econômicas, contábeis, etc."
+population,1991,V0329,93,Mestrado ou doutorado - direito
+population,1991,V0329,94,Mestrado ou doutorado - pedagogia
+population,1991,V0329,95,Mestrado ou doutorado - outros (ciências humanas e sociais)
+population,1991,V0329,96,Mestrado ou doutorado - letras e artes
+population,1991,V0329,97,Mestrado ou doutorado - (área não especificada)
+population,1991,V0330,1,Sim
+population,1991,V0330,2,Não
+population,1991,V0332,1,Casamento civil e religioso
+population,1991,V0332,2,Só casamento civil
+population,1991,V0332,3,Só casamento religioso
+population,1991,V0332,4,União consensual
+population,1991,V0332,9,Ignorado
+population,1991,V0333,5,Separado(a) não judicialmente
+population,1991,V0333,6,Desquitado(a) ou separado(a) judicialmente
+population,1991,V0333,7,Divorciado(a)
+population,1991,V0333,8,Viúvo(a)
+population,1991,V0333,9,Ignorado
+population,1991,V3342,1,Casada em 1ª união
+population,1991,V3342,2,Casada em outra união
+population,1991,V3342,3,Casada com número de uniões ignorado
+population,1991,V3342,4,"Separada, desquitada, divorciada ou viúva"
+population,1991,V3342,5,Solteira
+population,1991,V0343,1,Homem
+population,1991,V0343,2,Mulher
+population,1991,V0343,7,Não tem
+population,1991,V0343,9,Ignorado
+population,1991,V3444,1,Idade presumida
+population,1991,V3444,2,Idade declarada
+population,1991,V3444,9,Idade ignorada
+population,1991,V0345,1,Habitualmente
+population,1991,V0345,2,Eventualmente
+population,1991,V0345,3,Não trabalhou
+population,1991,V3461,1,Administrativas
+population,1991,V3461,2,"Técnicas, científicas, artísticas e assemelhadas"
+population,1991,V3461,3,Agropecuária e da produção extrativa vegetal e animal
+population,1991,V3461,4,Produção extrativa mineral
+population,1991,V3461,5,Indústrias de transformação e construção civil
+population,1991,V3461,6,Comércio e atividades auxiliares
+population,1991,V3461,7,Transportes e comunicações
+population,1991,V3461,8,Prestação de serviços
+population,1991,V3461,9,Defesa nacional e segurança pública
+population,1991,V3461,10,"Outras ocupações, ocupações mal definidas ou não declaradas"
+population,1991,V3471,1,"Atividades agropecuárias, de extração vegetal e pesca"
+population,1991,V3471,2,Indústria de transformação
+population,1991,V3471,3,Indústria da construção civil
+population,1991,V3471,4,Outras atividades industriais (extração mineral e serviços industriais de utilidade pública)
+population,1991,V3471,5,Comércio de mercadorias
+population,1991,V3471,6,Transporte e comunicação
+population,1991,V3471,7,Serviços auxiliares da atividade econômica (técnico-profissionais e auxiliares das atividades econômicas)
+population,1991,V3471,8,"Prestação de serviços (alojamento e alimentação, reparação e conservação, pessoais, domiciliares e diversões)"
+population,1991,V3471,9,"Social (comunitárias, médicas, odontológicas e ensino)"
+population,1991,V3471,10,"Administração pública (administração pública, defesa nacional e segurança pública)"
+population,1991,V3471,11,Outras atividades
+population,1991,V0349,1,Trabalhador agrícola volante
+population,1991,V0349,2,Parceiro ou meeiro - empregado
+population,1991,V0349,3,Parceiro ou meeiro - autônomo ou conta própria
+population,1991,V0349,4,Trabalhador doméstico - empregado
+population,1991,V0349,5,Trabalhador doméstico - autônomo ou conta própria
+population,1991,V0349,6,Empregado do setor privado
+population,1991,V0349,7,Empregado do setor público - servidor público
+population,1991,V0349,8,Empregado do setor público - de empresa estatal
+population,1991,V0349,9,Autônomo ou conta própria
+population,1991,V0349,10,Empregador
+population,1991,V0349,11,Sem remuneração
+population,1991,V0350,1,Sim
+population,1991,V0350,2,Não sabe
+population,1991,V0350,3,Não tem
+population,1991,V0350,4,Não é empregado
+population,1991,V0351,1,Um ou dois
+population,1991,V0351,2,Três ou quatro
+population,1991,V0351,3,Cinco a nove
+population,1991,V0351,4,Dez ou mais
+population,1991,V0351,5,Trabalha sozinho
+population,1991,V0351,6,Com sócio ou não remunerado
+population,1991,V0351,7,Trabalhador doméstico
+population,1991,V0351,8,Não sabe
+population,1991,V0352,1,No domicílio - sem local exclusivo
+population,1991,V0352,2,No domicílio - com local exclusivo
+population,1991,V0352,3,Via pública - com equipamento pesado
+population,1991,V0352,4,Via pública - com equipamento leve ou sem equipamento
+population,1991,V0352,5,Propriedade agropecuária
+population,1991,V0352,6,Empresa ou firma
+population,1991,V0352,7,Em casa do cliente ou patrão
+population,1991,V0352,8,Outro
+population,1991,V0353,1,Sim
+population,1991,V0353,2,Não sabe
+population,1991,V0353,3,Não é
+population,1991,V3562,1,Até 1/4 de salário mínimo
+population,1991,V3562,2,Mais de 1/4 a 1/2 salário mínimo
+population,1991,V3562,3,Mais de 1/2 a 3/4 salário mínimo
+population,1991,V3562,4,Mais de 3/4 a 1 salário mínimo
+population,1991,V3562,5,Mais de 1 a 1 1/4 salários mínimos
+population,1991,V3562,6,Mais de 1 1/4 a 1 1/2 salários mínimos
+population,1991,V3562,7,Mais de 1 1/2 a 2 salários mínimos
+population,1991,V3562,8,Mais de 2 a 3 salários mínimos
+population,1991,V3562,9,Mais de 3 a 5 salários mínimos
+population,1991,V3562,10,Mais de 5 a 10 salários mínimos
+population,1991,V3562,11,Mais de 10 a 15 salários mínimos
+population,1991,V3562,12,Mais de 15 a 20 salários mínimos
+population,1991,V3562,13,Mais de 20 salários mínimos
+population,1991,V3562,14,Sem rendimentos
+population,1991,V3562,15,Sem declaração
+population,1991,V3563,1,Até 1/4 de salário mínimo
+population,1991,V3563,2,Mais de 1/4 a 1/2 salário mínimo
+population,1991,V3563,3,Mais de 1/2 a 3/4 salário mínimo
+population,1991,V3563,4,Mais de 3/4 a 1 salário mínimo
+population,1991,V3563,5,Mais de 1 a 1 1/4 salários mínimos
+population,1991,V3563,6,Mais de 1 1/4 a 1 1/2 salários mínimos
+population,1991,V3563,7,Mais de 1 1/2 a 2 salários mínimos
+population,1991,V3563,8,Mais de 2 a 3 salários mínimos
+population,1991,V3563,9,Mais de 3 a 5 salários mínimos
+population,1991,V3563,10,Mais de 5 a 10 salários mínimos
+population,1991,V3563,11,Mais de 10 a 15 salários mínimos
+population,1991,V3563,12,Mais de 15 a 20 salários mínimos
+population,1991,V3563,13,Mais de 20 salários mínimos
+population,1991,V3563,14,Sem rendimentos
+population,1991,V3563,15,Sem declaração
+population,1991,V3564,1,Até 1/4 de salário mínimo
+population,1991,V3564,2,Mais de 1/4 a 1/2 salário mínimo
+population,1991,V3564,3,Mais de 1/2 a 3/4 salário mínimo
+population,1991,V3564,4,Mais de 3/4 a 1 salário mínimo
+population,1991,V3564,5,Mais de 1 a 1 1/4 salários mínimos
+population,1991,V3564,6,Mais de 1 1/4 a 1 1/2 salários mínimos
+population,1991,V3564,7,Mais de 1 1/2 a 2 salários mínimos
+population,1991,V3564,8,Mais de 2 a 3 salários mínimos
+population,1991,V3564,9,Mais de 3 a 5 salários mínimos
+population,1991,V3564,10,Mais de 5 a 10 salários mínimos
+population,1991,V3564,11,Mais de 10 a 15 salários mínimos
+population,1991,V3564,12,Mais de 15 a 20 salários mínimos
+population,1991,V3564,13,Mais de 20 salários mínimos
+population,1991,V3564,14,Sem rendimentos
+population,1991,V3564,15,Sem declaração
+population,1991,V3574,1,Até 1/4 de salário mínimo
+population,1991,V3574,2,Mais de 1/4 a 1/2 salário mínimo
+population,1991,V3574,3,Mais de 1/2 a 3/4 salário mínimo
+population,1991,V3574,4,Mais de 3/4 a 1 salário mínimo
+population,1991,V3574,5,Mais de 1 a 1 1/4 salários mínimos
+population,1991,V3574,6,Mais de 1 1/4 a 1 1/2 salários mínimos
+population,1991,V3574,7,Mais de 1 1/2 a 2 salários mínimos
+population,1991,V3574,8,Mais de 2 a 3 salários mínimos
+population,1991,V3574,9,Mais de 3 a 5 salários mínimos
+population,1991,V3574,10,Mais de 5 a 10 salários mínimos
+population,1991,V3574,11,Mais de 10 a 15 salários mínimos
+population,1991,V3574,12,Mais de 15 a 20 salários mínimos
+population,1991,V3574,13,Mais de 20 salários mínimos
+population,1991,V3574,14,Sem rendimentos
+population,1991,V3574,15,Sem declaração
+population,1991,V0358,0,Sem ocupação
+population,1991,V0358,1,Procurando trabalho - já trabalhou
+population,1991,V0358,2,Procurando trabalho - nunca trabalhou
+population,1991,V0358,3,Aposentado
+population,1991,V0358,4,Pensionista
+population,1991,V0358,5,Vive de rendas
+population,1991,V0358,6,Detento
+population,1991,V0358,7,Estudante
+population,1991,V0358,8,Doente ou inválido
+population,1991,V0358,9,Afazeres domésticos
+population,1991,V0359,0,Não é
+population,1991,V0359,1,Aposentado
+population,1991,V0359,2,Pensionista
+population,1991,V0359,3,Aposentado e pensionista
+population,1991,V3604,1,Até 1/4 de salário mínimo
+population,1991,V3604,2,Mais de 1/4 a 1/2 salário mínimo
+population,1991,V3604,3,Mais de 1/2 a 3/4 salário mínimo
+population,1991,V3604,4,Mais de 3/4 a 1 salário mínimo
+population,1991,V3604,5,Mais de 1 a 1 1/4 salários mínimos
+population,1991,V3604,6,Mais de 1 1/4 a 1 1/2 salários mínimos
+population,1991,V3604,7,Mais de 1 1/2 a 2 salários mínimos
+population,1991,V3604,8,Mais de 2 a 3 salários mínimos
+population,1991,V3604,9,Mais de 3 a 5 salários mínimos
+population,1991,V3604,10,Mais de 5 a 10 salários mínimos
+population,1991,V3604,11,Mais de 10 a 15 salários mínimos
+population,1991,V3604,12,Mais de 15 a 20 salários mínimos
+population,1991,V3604,13,Mais de 20 salários mínimos
+population,1991,V3604,14,Sem rendimentos
+population,1991,V3604,15,Sem declaração
+population,1991,V3614,1,Até 1/4 de salário mínimo
+population,1991,V3614,2,Mais de 1/4 a 1/2 salário mínimo
+population,1991,V3614,3,Mais de 1/2 a 3/4 salário mínimo
+population,1991,V3614,4,Mais de 3/4 a 1 salário mínimo
+population,1991,V3614,5,Mais de 1 a 1 1/4 salários mínimos
+population,1991,V3614,6,Mais de 1 1/4 a 1 1/2 salários mínimos
+population,1991,V3614,7,Mais de 1 1/2 a 2 salários mínimos
+population,1991,V3614,8,Mais de 2 a 3 salários mínimos
+population,1991,V3614,9,Mais de 3 a 5 salários mínimos
+population,1991,V3614,10,Mais de 5 a 10 salários mínimos
+population,1991,V3614,11,Mais de 10 a 15 salários mínimos
+population,1991,V3614,12,Mais de 15 a 20 salários mínimos
+population,1991,V3614,13,Mais de 20 salários mínimos
+population,1991,V3614,14,Sem rendimentos
+population,1991,V3614,15,Sem declaração
+population,1991,V0216,0,Não tem
+population,1991,V0216,1,Tem
+population,1991,V0220,0,Não tem
+population,1991,V0220,1,Tem
+population,1991,V0223,0,Não tem
+population,1991,V0223,1,Tem
+population,1991,V0225,0,Não tem
+population,1991,V0225,1,Tem
+population,1991,V0226,0,Não tem
+population,1991,V0226,1,Tem
+population,1991,V0227,0,Não tem
+population,1991,V0227,1,Tem
+population,2000,V1006,1,Urbana
+population,2000,V1006,2,Rural
+population,2000,V1005,1,Área urbanizada de vila ou cidade
+population,2000,V1005,2,Área não urbanizada de vila ou cidade
+population,2000,V1005,3,Área urbanizada isolada
+population,2000,V1005,4,Rural - extensão urbana
+population,2000,V1005,5,Rural - povoado
+population,2000,V1005,6,Rural - núcleo
+population,2000,V1005,7,Rural - outros aglomerados
+population,2000,V1005,8,Rural - exclusive os aglomerados rurais
+population,2000,V1004,0,Sem Área de Ponderação
+population,2000,V1004,1,Belém
+population,2000,V1004,2,Grande São Luís
+population,2000,V1004,3,Fortaleza
+population,2000,V1004,4,Natal
+population,2000,V1004,5,Recife
+population,2000,V1004,6,Maceió
+population,2000,V1004,7,Salvador
+population,2000,V1004,8,Belo Horizonte
+population,2000,V1004,9,Colar Metropolitano da RM de Belo Horizonte
+population,2000,V1004,10,Vale do Aço
+population,2000,V1004,11,Colar Metropolitano da RM do Vale do Aço
+population,2000,V1004,12,Grande Vitória
+population,2000,V1004,13,Rio de Janeiro
+population,2000,V1004,14,São Paulo
+population,2000,V1004,15,Baixada Santista
+population,2000,V1004,16,Campinas
+population,2000,V1004,17,Curitiba
+population,2000,V1004,18,Londrina
+population,2000,V1004,19,Maringá
+population,2000,V1004,20,Florianópolis
+population,2000,V1004,21,Área de Expansão Metropolitana da RM de Florianópolis
+population,2000,V1004,22,Núcleo Metropolitano da RM Vale do Itajaí
+population,2000,V1004,23,Área de Expansão Metropolitana da RM Vale do Itajaí
+population,2000,V1004,24,Norte/Nordeste Catarinense
+population,2000,V1004,25,Área de Expansão Metropolitana da RM Norte/Nordeste Catarinense
+population,2000,V1004,26,Porto Alegre
+population,2000,V1004,27,Goiânia
+population,2000,V1004,28,Distrito Federal e Entorno
+population,2000,V1007,0,Não especial: Setor comum
+population,2000,V1007,1,Aglomerado subnormal
+population,2000,V1007,2,Quartel
+population,2000,V1007,3,Alojamento
+population,2000,V1007,4,Embarcação
+population,2000,V1007,5,Aldeia indígena
+population,2000,V1007,6,Penitenciária
+population,2000,V1007,7,Asilo
+population,2000,MARCA,1,A própria pessoa prestou as informações
+population,2000,V0401,1,Masculino
+population,2000,V0401,2,Feminino
+population,2000,V0402,1,Pessoa responsável
+population,2000,V0402,2,"Cônjuge, companheiro(a)"
+population,2000,V0402,3,"Filho(a), enteado(a)"
+population,2000,V0402,4,"Pai, mãe, sogro(a)"
+population,2000,V0402,5,"Neto(a), bisneto(a)"
+population,2000,V0402,6,"Irmão, irmã"
+population,2000,V0402,7,Outro parente
+population,2000,V0402,8,Agregado(a)
+population,2000,V0402,9,Pensionista
+population,2000,V0402,10,Empregado(a) doméstico(a)
+population,2000,V0402,11,Parente do empregado(a) doméstico(a)
+population,2000,V0402,12,Individual em domicílio coletivo
+population,2000,V0403,1,Pessoa responsável
+population,2000,V0403,2,"Cônjuge, companheiro(a)"
+population,2000,V0403,3,"Filho(a), enteado(a)"
+population,2000,V0403,4,"Pai, mãe, sogro(a)"
+population,2000,V0403,5,"Neto(a), bisneto(a)"
+population,2000,V0403,6,"Irmão, irmã"
+population,2000,V0403,7,Outro parente
+population,2000,V0403,8,Agregado(a)
+population,2000,V0403,9,Pensionista
+population,2000,V0403,10,Empregado(a) doméstico(a)
+population,2000,V0403,11,Parente do empregado(a) doméstico(a)
+population,2000,V0403,12,Individual em domicílio coletivo
+population,2000,V4070,1,Idade calculada
+population,2000,V4070,2,Idade presumida/declarada
+population,2000,V0408,1,Branca
+population,2000,V0408,2,Preta
+population,2000,V0408,3,Amarela
+population,2000,V0408,4,Parda
+population,2000,V0408,5,Indígena
+population,2000,V0408,9,Ignorado
+population,2000,V0410,1,Sim
+population,2000,V0410,2,Não
+population,2000,V0410,9,Ignorado
+population,2000,V0411,1,Incapaz
+population,2000,V0411,2,Grande dificuldade permanente
+population,2000,V0411,3,Alguma dificuldade permanente
+population,2000,V0411,4,Nenhuma dificuldade
+population,2000,V0411,9,Ignorado
+population,2000,V0412,1,Incapaz
+population,2000,V0412,2,Grande dificuldade permanente
+population,2000,V0412,3,Alguma dificuldade permanente
+population,2000,V0412,4,Nenhuma dificuldade
+population,2000,V0412,9,Ignorado
+population,2000,V0413,1,Incapaz
+population,2000,V0413,2,Grande dificuldade permanente
+population,2000,V0413,3,Alguma dificuldade permanente
+population,2000,V0413,4,Nenhuma dificuldade
+population,2000,V0413,9,Ignorado
+population,2000,V0414,1,Paralisia permanente total
+population,2000,V0414,2,Paralisia permanente das pernas
+population,2000,V0414,3,Paralisia permanente de um dos lados do corpo
+population,2000,V0414,4,"Falta de perna, braço, mão, pé ou dedo polegar"
+population,2000,V0414,5,Nenhuma das enumeradas
+population,2000,V0414,9,Ignorado
+population,2000,V0419,1,Brasileiro nato
+population,2000,V0419,2,Naturalizado brasileiro
+population,2000,V0419,3,Estrangeiro
+population,2000,V0424,1,"Neste Município, na Zona Urbana"
+population,2000,V0424,2,"Neste Município, na Zona Rural"
+population,2000,V0424,3,"Em outro Município, na Zona Urbana"
+population,2000,V0424,4,"Em outro Município, na Zona Rural"
+population,2000,V0424,5,Em outro País
+population,2000,V0424,6,Não era nascido
+population,2000,V0428,1,Sabe ler e escrever
+population,2000,V0428,2,Não sabe
+population,2000,V0429,1,"Sim, rede particular"
+population,2000,V0429,2,"Sim, rede pública"
+population,2000,V0429,3,"Não, já frequentou"
+population,2000,V0429,4,Nunca frequentou
+population,2000,V0430,1,Creche
+population,2000,V0430,2,Pré-escolar
+population,2000,V0430,3,Classe de alfabetização
+population,2000,V0430,4,Alfabetização de adultos
+population,2000,V0430,5,Ensino fundamental ou 1º grau - regular seriado
+population,2000,V0430,6,Ensino fundamental ou 1º grau - regular não-seriado
+population,2000,V0430,7,Supletivo (ensino fundamental ou 1º grau)
+population,2000,V0430,8,Ensino médio ou 2º grau - regular seriado
+population,2000,V0430,9,Ensino médio ou 2º grau - regular não-seriado
+population,2000,V0430,10,Supletivo (ensino médio ou 2º grau)
+population,2000,V0430,11,Pré-vestibular
+population,2000,V0430,12,Superior - graduação
+population,2000,V0430,13,Mestrado ou doutorado
+population,2000,V0431,1,Primeira Série
+population,2000,V0431,2,Segunda Série
+population,2000,V0431,3,Terceira Série
+population,2000,V0431,4,Quarta Série
+population,2000,V0431,5,Quinta Série
+population,2000,V0431,6,Sexta Série
+population,2000,V0431,7,Sétima Série
+population,2000,V0431,8,Oitava Série
+population,2000,V0431,9,Curso não seriado
+population,2000,V0432,1,Alfabetização de adultos
+population,2000,V0432,2,Antigo primário
+population,2000,V0432,3,Antigo ginásio
+population,2000,V0432,4,"Antigo clássico, científico, etc."
+population,2000,V0432,5,Ensino fundamental ou 1º grau
+population,2000,V0432,6,Ensino médio ou 2º grau
+population,2000,V0432,7,Superior - graduação
+population,2000,V0432,8,Mestrado ou doutorado
+population,2000,V0432,9,Nenhum
+population,2000,V0433,1,Primeira Série
+population,2000,V0433,2,Segunda Série
+population,2000,V0433,3,Terceira Série
+population,2000,V0433,4,Quarta Série
+population,2000,V0433,5,Quinta Série
+population,2000,V0433,6,Sexta Série
+population,2000,V0433,7,Sétima Série
+population,2000,V0433,8,Oitava Série
+population,2000,V0433,9,Curso não seriado
+population,2000,V0433,10,Nenhuma
+population,2000,V4300,0,Sem instrução ou menos de 1 ano
+population,2000,V4300,1,1 ano
+population,2000,V4300,2,2 anos
+population,2000,V4300,3,3 anos
+population,2000,V4300,4,4 anos
+population,2000,V4300,5,5 anos
+population,2000,V4300,6,6 anos
+population,2000,V4300,7,7 anos
+population,2000,V4300,8,8 anos
+population,2000,V4300,9,9 anos
+population,2000,V4300,10,10 anos
+population,2000,V4300,11,11 anos
+population,2000,V4300,12,12 anos
+population,2000,V4300,13,13 anos
+population,2000,V4300,14,14 anos
+population,2000,V4300,15,15 anos
+population,2000,V4300,16,16 anos
+population,2000,V4300,17,17 anos ou mais
+population,2000,V4300,20,Não determinado
+population,2000,V4300,30,Alfabetização de adultos
+population,2000,V0436,1,Sim
+population,2000,V0436,2,"Não, mas viveu"
+population,2000,V0436,3,Nunca viveu
+population,2000,V0437,1,Casamento civil e religioso
+population,2000,V0437,2,Só casamento civil
+population,2000,V0437,3,Só casamento religioso
+population,2000,V0437,4,União consensual
+population,2000,V0437,5,Nunca viveu
+population,2000,V0438,1,Casado(a)
+population,2000,V0438,2,Desquitado(a) ou separado(a) judicialmente
+population,2000,V0438,3,Divorciado(a)
+population,2000,V0438,4,Viúvo(a)
+population,2000,V0438,5,Solteiro(a)
+population,2000,V0444,1,Um
+population,2000,V0444,2,Dois ou mais
+population,2000,V0447,1,Trabalhador doméstico com carteira de trabalho assinada
+population,2000,V0447,2,Trabalhador doméstico sem carteira de trabalho assinada
+population,2000,V0447,3,Empregado com carteira de trabalho assinada
+population,2000,V0447,4,Empregado sem carteira de trabalho assinada
+population,2000,V0447,5,Empregador
+population,2000,V0447,6,Conta-própria
+population,2000,V0447,7,Aprendiz ou estagiário sem remuneração
+population,2000,V0447,8,Não remunerado em ajuda a membro do domicílio
+population,2000,V0447,9,Trabalhador na produção para o próprio consumo
+population,2000,V0449,1,Um
+population,2000,V0449,2,Dois
+population,2000,V0449,3,De 3 a 5 empregados
+population,2000,V0449,4,De 6 a 10 empregados
+population,2000,V0449,5,11 ou mais empregados
+population,2000,V4511,0,Não tem
+population,2000,V4511,1,Somente em benefícios
+population,2000,V4521,0,Não tem
+population,2000,V4521,1,Somente em benefícios
+population,2000,V0464,1,Masculino
+population,2000,V0464,2,Feminino
+population,2000,V0415,1,Sim
+population,2000,V0415,2,Não
+population,2000,V0417,1,Sim
+population,2000,V0417,2,Não
+population,2000,V0418,1,Sim
+population,2000,V0418,2,Não
+population,2000,V0434,1,Sim
+population,2000,V0434,2,Não
+population,2000,V0439,1,Sim
+population,2000,V0439,2,Não
+population,2000,V0440,1,Sim
+population,2000,V0440,2,Não
+population,2000,V0441,1,Sim
+population,2000,V0441,2,Não
+population,2000,V0442,1,Sim
+population,2000,V0442,2,Não
+population,2000,V0443,1,Sim
+population,2000,V0443,2,Não
+population,2000,V0448,1,Sim
+population,2000,V0448,2,Não
+population,2000,V0450,1,Sim
+population,2000,V0450,2,Não
+population,2000,V0455,1,Sim
+population,2000,V0455,2,Não
+population,2000,V0456,1,Sim
+population,2000,V0456,2,Não
+population,2010,V1006,1,Urbana
+population,2010,V1006,2,Rural
+population,2010,V0502,1,Pessoa responsável pelo domicílio 
+population,2010,V0502,2,Cônjuge ou companheiro(a) de sexo diferente
+population,2010,V0502,3,Cônjuge ou companheiro(a) do mesmo sexo
+population,2010,V0502,4,Filho(a) do responsável e do cônjuge
+population,2010,V0502,5,Filho(a) somente do responsável
+population,2010,V0502,6,Enteado(a)
+population,2010,V0502,7,Genro ou nora
+population,2010,V0502,8,"Pai, mãe, padrasto ou madrasta"
+population,2010,V0502,9,Sogro(a)
+population,2010,V0502,10,Neto(a)
+population,2010,V0502,11,Bisneto(a)
+population,2010,V0502,12,Irmão ou irmã
+population,2010,V0502,13,Avô ou avó
+population,2010,V0502,14,Outro parente
+population,2010,V0502,15,Agregado(a)
+population,2010,V0502,16,Convivente
+population,2010,V0502,17,Pensionista
+population,2010,V0502,18,Empregado(a) doméstico(a)
+population,2010,V0502,19,Parente do(a) empregado(a)  doméstico(a)
+population,2010,V0502,20,Individual em domicílio coletivo
+population,2010,V0601,1,Masculino
+population,2010,V0601,2,Feminino
+population,2010,V0601,9,Ignorado
+population,2010,V6040,1,Data de nascimento
+population,2010,V6040,2,Idade declarada
+population,2010,V0606,1,Branca
+population,2010,V0606,2,Preta
+population,2010,V0606,3,Amarela
+population,2010,V0606,4,Parda
+population,2010,V0606,5,Indígena
+population,2010,V0606,9,Ignorado
+population,2010,V0613,1,Do cartório
+population,2010,V0613,2,Declaração de nascido vivo (DNV) do hospital ou da maternidade
+population,2010,V0613,3,Registro administrativo de nascimento indígena (RANI)
+population,2010,V0613,4,Não tem
+population,2010,V0613,5,Não sabe
+population,2010,V0613,9,Ignorado
+population,2010,V0614,1,"Sim, não consegue de modo algum"
+population,2010,V0614,2,"Sim, grande dificuldade"
+population,2010,V0614,3,"Sim, alguma dificuldade"
+population,2010,V0614,4,"Não, nenhuma dificuldade"
+population,2010,V0614,9,Ignorado
+population,2010,V0615,1,"Sim, não consegue de modo algum"
+population,2010,V0615,2,"Sim, grande dificuldade"
+population,2010,V0615,3,"Sim, alguma dificuldade"
+population,2010,V0615,4,"Não, nenhuma dificuldade"
+population,2010,V0615,9,Ignorado
+population,2010,V0616,1,"Sim, não consegue de modo algum"
+population,2010,V0616,2,"Sim, grande dificuldade"
+population,2010,V0616,3,"Sim, alguma dificuldade"
+population,2010,V0616,4,"Não, nenhuma dificuldade"
+population,2010,V0616,9,Ignorado
+population,2010,V0618,1,"Sim, e sempre morou"
+population,2010,V0618,2,Sim mas morou em outro município ou país estrangeiro
+population,2010,V0618,3,Não
+population,2010,V0619,1,"Sim, e sempre morou"
+population,2010,V0619,2,"Sim, mas morou em outra UF ou país estrangeiro"
+population,2010,V0619,3,Não
+population,2010,V0620,1,Brasileiro nato
+population,2010,V0620,2,Naturalizado brasileiro
+population,2010,V0620,3,Estrangeiro
+population,2010,V0628,1,"Sim, pública "
+population,2010,V0628,2,"Sim, particular"
+population,2010,V0628,3,"Não, já frequentou"
+population,2010,V0628,4,"Não, nunca frequentou"
+population,2010,V0629,1,Creche
+population,2010,V0629,2,Pré-escolar (maternal e jardim da infância)
+population,2010,V0629,3,Classe de alfabetização - CA
+population,2010,V0629,4,Alfabetização de jovens e adultos
+population,2010,V0629,5,Regular do ensino fundamental
+population,2010,V0629,6,Educação de jovens e adultos - EJA - ou supletivo do ensino fundamental
+population,2010,V0629,7,Regular do ensino médio
+population,2010,V0629,8,Educação de jovens e adultos - EJA - ou supletivo do ensino médio
+population,2010,V0629,9,Superior de graduação
+population,2010,V0629,10,Especialização de nível superior ( mínimo de 360 horas )
+population,2010,V0629,11,Mestrado
+population,2010,V0629,12,Doutorado
+population,2010,V0630,1,Primeiro ano
+population,2010,V0630,2,Primeira série - Segundo ano
+population,2010,V0630,3,Segunda série - Terceiro ano
+population,2010,V0630,4,Terceira série - Quarto ano
+population,2010,V0630,5,Quarta série - Quinto ano
+population,2010,V0630,6,Quinta série - Sexto ano
+population,2010,V0630,7,Sexta série - Sétimo ano
+population,2010,V0630,8,Sétima série - Oitavo ano
+population,2010,V0630,9,Oitava série - Nono ano
+population,2010,V0630,10,Não seriado
+population,2010,V0631,1,Primeira série
+population,2010,V0631,2,Segunda série
+population,2010,V0631,3,Terceira série
+population,2010,V0631,4,Quarta série
+population,2010,V0631,5,Não seriado
+population,2010,V0633,1,"Creche, pré-escolar (maternal e jardim de infância), classe de alfabetização - CA"
+population,2010,V0633,2,Alfabetização de jovens e adultos
+population,2010,V0633,3,Antigo primário (elementar)
+population,2010,V0633,4,Antigo ginásio (médio 1º ciclo)
+population,2010,V0633,5,Ensino fundamental ou 1º grau (da 1ª a 3ª série/ do 1º ao 4º ano)
+population,2010,V0633,6,Ensino fundamental ou 1º grau (4ª série/ 5º ano)
+population,2010,V0633,7,Ensino fundamental ou 1º grau (da 5ª a 8ª série/ 6º ao 9º ano)
+population,2010,V0633,8,Supletivo do ensino fundamental ou do 1º grau
+population,2010,V0633,9,"Antigo científico, clássico, etc.....(médio 2º ciclo)"
+population,2010,V0633,10,Regular ou supletivo do ensino médio ou do 2º grau
+population,2010,V0633,11,Superior de graduação
+population,2010,V0633,12,Especialização de nível superior ( mínimo de 360 horas )
+population,2010,V0633,13,Mestrado
+population,2010,V0633,14,Doutorado
+population,2010,V0635,1,Superior de graduação
+population,2010,V0635,2,Mestrado
+population,2010,V0635,3,Doutorado
+population,2010,V6400,1,Sem instrução e fundamental incompleto
+population,2010,V6400,2,Fundamental completo e médio incompleto
+population,2010,V6400,3,Médio completo e superior incompleto
+population,2010,V6400,4,Superior completo
+population,2010,V6400,5,Não determinado
+population,2010,V0636,1,Neste município
+population,2010,V0636,2,Em outro município
+population,2010,V0636,3,Em país estrangeiro
+population,2010,V0637,1,Sim
+population,2010,V0637,2,"Não, mas viveu"
+population,2010,V0637,3,"Não, nunca viveu"
+population,2010,V0639,1,Casamento civil e religioso
+population,2010,V0639,2,Só casamento civil
+population,2010,V0639,3,Só casamento religioso
+population,2010,V0639,4,União consensual
+population,2010,V0640,1,Casado(a)
+population,2010,V0640,2,Desquitado(a) ou separado(a) judicialmente
+population,2010,V0640,3,Divorciado(a)
+population,2010,V0640,4,Viúvo(a)
+population,2010,V0640,5,Solteiro(a)
+population,2010,V0645,1,Um
+population,2010,V0645,2,Dois ou mais
+population,2010,V0648,1,Empregado com carteira de trabalho assinada 
+population,2010,V0648,2,"Militar do exército, marinha, aeronáutica, policia militar ou corpo de bombeiros"
+population,2010,V0648,3,Empregado pelo regime jurídico dos funcionários públicos
+population,2010,V0648,4,Empregado sem carteira de trabalho assinada
+population,2010,V0648,5,Conta própria
+population,2010,V0648,6,Empregador
+population,2010,V0648,7,Não remunerado
+population,2010,V0649,1,1 a 5 pessoas
+population,2010,V0649,2,6 ou mais pessoas
+population,2010,V0650,1,"Sim, no trabalho principal"
+population,2010,V0650,2,"Sim, em outro trabalho"
+population,2010,V0650,3,Não
+population,2010,V0660,1,No próprio domicílio
+population,2010,V0660,2,"Apenas neste município, mas não no próprio domicílio"
+population,2010,V0660,3,Em outro município
+population,2010,V0660,4,Em país estrangeiro
+population,2010,V0660,5,Em mais de um município ou país
+population,2010,V0662,1,Até 05 minutos
+population,2010,V0662,2,De 06 minutos até meia hora
+population,2010,V0662,3,Mais de meia hora até uma hora
+population,2010,V0662,4,Mais de uma hora até duas horas
+population,2010,V0662,5,Mais de duas horas
+population,2010,V0670,1,A própria pessoa
+population,2010,V0670,2,Outro morador
+population,2010,V0670,3,Não morador
+population,2010,V0670,9,Ignorado
+population,2010,V6910,1,Ocupadas
+population,2010,V6910,2,Desocupadas
+population,2010,V6920,1,Ocupadas
+population,2010,V6920,2,Não ocupadas
+population,2010,V6930,1,Empregados com carteira de trabalho assinada
+population,2010,V6930,2,Militares e funcionários públicos estatutários
+population,2010,V6930,3,Empregados sem carteira de trabalho assinada
+population,2010,V6930,4,Conta própria
+population,2010,V6930,5,Empregadores
+population,2010,V6930,6,Não remunerados
+population,2010,V6930,7,Trabalhadores na produção para o próprio consumo
+population,2010,V6940,1,Trabalhadores domésticos com carteira de trabalho assinada
+population,2010,V6940,2,Trabalhadores domésticos sem carteira de trabalho assinada
+population,2010,V6940,3,Demais empregados com carteira de trabalho assinada
+population,2010,V6940,4,Militares e funcionários públicos estatutários
+population,2010,V6940,5,Demais empregados sem carteira de trabalho assinada
+population,2010,V0604,1,Sim e mora neste domicílio
+population,2010,V0604,2,Sim e mora em outro domicílio
+population,2010,V0604,3,Não
+population,2010,V0604,4,Não sabe
+population,2010,V0604,9,Ignorado
+population,2010,V5030,1,Unipessoal
+population,2010,V5030,2,Duas pessoas ou mais sem parentesco
+population,2010,V5030,3,Duas pessoas ou mais com parentesco
+population,2010,V0617,0,Não
+population,2010,V0617,1,Sim
+population,2010,V0617,2,Não
+population,2010,V0617,9,Ignorado
+population,2010,V0627,0,Não
+population,2010,V0627,1,Sim
+population,2010,V0627,2,Não
+population,2010,V0627,9,Ignorado
+population,2010,V0632,0,Não
+population,2010,V0632,1,Sim
+population,2010,V0632,2,Não
+population,2010,V0632,9,Ignorado
+population,2010,V0634,0,Não
+population,2010,V0634,1,Sim
+population,2010,V0634,2,Não
+population,2010,V0634,9,Ignorado
+population,2010,V0641,0,Não
+population,2010,V0641,1,Sim
+population,2010,V0641,2,Não
+population,2010,V0641,9,Ignorado
+population,2010,V0642,0,Não
+population,2010,V0642,1,Sim
+population,2010,V0642,2,Não
+population,2010,V0642,9,Ignorado
+population,2010,V0643,0,Não
+population,2010,V0643,1,Sim
+population,2010,V0643,2,Não
+population,2010,V0643,9,Ignorado
+population,2010,V0644,0,Não
+population,2010,V0644,1,Sim
+population,2010,V0644,2,Não
+population,2010,V0644,9,Ignorado
+population,2010,V0654,0,Não
+population,2010,V0654,1,Sim
+population,2010,V0654,2,Não
+population,2010,V0654,9,Ignorado
+population,2010,V0655,0,Não
+population,2010,V0655,1,Sim
+population,2010,V0655,2,Não
+population,2010,V0655,9,Ignorado
+population,2010,V0661,0,Não
+population,2010,V0661,1,Sim
+population,2010,V0661,2,Não
+population,2010,V0661,9,Ignorado
+population,2010,V6664,0,Não
+population,2010,V6664,1,Sim
+population,2010,V6664,2,Não
+population,2010,V6664,9,Ignorado
+population,2010,V0656,0,Não
+population,2010,V0656,1,Sim
+population,2010,V0656,2,Não
+population,2010,V0656,9,Ignorado
+population,2010,V0657,0,Não
+population,2010,V0657,1,Sim
+population,2010,V0657,2,Não
+population,2010,V0657,9,Ignorado
+population,2010,V0658,0,Não
+population,2010,V0658,1,Sim
+population,2010,V0658,2,Não
+population,2010,V0658,9,Ignorado
+population,2010,V0659,0,Não
+population,2010,V0659,1,Sim
+population,2010,V0659,2,Não
+population,2010,V0659,9,Ignorado
+population,2010,V1005,1,Área urbanizada
+population,2010,V1005,2,Área não urbanizada
+population,2010,V1005,3,Área urbanizada isolada
+population,2010,V1005,4,Área rural de extensão urbana
+population,2010,V1005,5,Aglomerado rural (povoado)
+population,2010,V1005,6,Aglomerado rural (núcleo)
+population,2010,V1005,7,Aglomerado rural (outros)
+population,2010,V1005,8,Área rural exclusive aglomerado rural
+population,2022,V1006,1,Urbana
+population,2022,V1006,2,Rural
+population,2022,P0120,1,Área urbana de alta densidade de edificações
+population,2022,P0120,2,Área urbana de baixa densidade de edificações
+population,2022,P0120,3,Núcleo urbano
+population,2022,P0120,5,Povoado
+population,2022,P0120,6,Núcleo rural
+population,2022,P0120,7,Lugarejo
+population,2022,P0120,8,Área rural (exclusive aglomerados)
+population,2022,P0130,1,Domicílio particular permanente ocupado
+population,2022,P0130,5,Domicílio particular improvisado ocupado
+population,2022,P0130,6,Domicílio coletivo com morador
+population,2022,P0140,1,Urbana
+population,2022,P0140,2,Rural
+population,2022,P0150,1,Masculino
+population,2022,P0150,2,Feminino
+population,2022,P0150,9,Ignorado
+population,2022,P0160,1,Masculino
+population,2022,P0160,2,Feminino
+population,2022,P0170,1,Pessoa responsável pelo domicílio
+population,2022,P0170,2,Cônjuge ou companheiro(a) de sexo diferente
+population,2022,P0170,3,Cônjuge ou companheiro(a) do mesmo sexo
+population,2022,P0170,4,Filho(a) do responsável e do cônjuge
+population,2022,P0170,5,Filho(a) somente do responsável
+population,2022,P0170,6,Enteado(a)
+population,2022,P0170,7,Genro ou nora
+population,2022,P0170,8,"Pai, mãe, padrasto ou madrasta"
+population,2022,P0170,9,Sogro(a)
+population,2022,P0170,10,Neto(a)
+population,2022,P0170,11,Bisneto(a)
+population,2022,P0170,12,Irmão ou irmã
+population,2022,P0170,13,Avô ou avó
+population,2022,P0170,14,Outro parente
+population,2022,P0170,15,Agregado(a)
+population,2022,P0170,16,Convivente
+population,2022,P0170,17,Pensionista
+population,2022,P0170,18,Empregado(a) doméstico(a)
+population,2022,P0170,19,Parente do(a) empregado(a) doméstico(a)
+population,2022,P0170,20,Individual em domicílio coletivo
+population,2022,P0180,1,0 a 4 anos
+population,2022,P0180,2,5 a 9 anos
+population,2022,P0180,3,10 a 14 anos
+population,2022,P0180,4,15 a 19 anos
+population,2022,P0180,5,20 a 24 anos
+population,2022,P0180,6,25 a 29 anos
+population,2022,P0180,7,30 a 34 anos
+population,2022,P0180,8,35 a 39 anos
+population,2022,P0180,9,40 a 44 anos
+population,2022,P0180,10,45 a 49 anos
+population,2022,P0180,11,50 a 54 anos
+population,2022,P0180,12,55 a 59 anos
+population,2022,P0180,13,60 a 64 anos
+population,2022,P0180,14,65 a 69 anos
+population,2022,P0180,15,70 a 74 anos
+population,2022,P0180,16,75 a 79 anos
+population,2022,P0180,17,80 anos ou mais
+population,2022,P0180,99,Ignorado
+population,2022,P0200,1,Data de nascimento
+population,2022,P0200,2,Idade declarada
+population,2022,P0210,1,Branca
+population,2022,P0210,2,Preta
+population,2022,P0210,3,Amarela
+population,2022,P0210,4,Parda
+population,2022,P0210,5,Indígena
+population,2022,P0210,9,Ignorado
+population,2022,P0220,0,Não
+population,2022,P0220,1,Sim
+population,2022,P0220,9,Ignorado
+population,2022,P0240,1,Declarou uma etnia
+population,2022,P0240,2,Declarou duas etnias
+population,2022,P0240,3,Declaração não-determinada
+population,2022,P0240,4,Declaração mal definida
+population,2022,P0240,5,Não sabe
+population,2022,P0240,6,Não declarou
+population,2022,P0250,1,Declarou uma língua indígena
+population,2022,P0250,2,Declarou duas línguas indígenas
+population,2022,P0250,3,Declarou três línguas indígenas
+population,2022,P0250,4,Declaração não-determinada
+population,2022,P0250,5,Declaração mal definida
+population,2022,P0250,6,Não sabe
+population,2022,P0250,7,Não fala língua indígena no domicílio
+population,2022,P0270,1,Do cartório
+population,2022,P0270,2,Registro Administrativo de Nascimento Indígena (RANI)
+population,2022,P0270,3,Não tem
+population,2022,P0270,4,Não sabe
+population,2022,P0270,9,Ignorado
+population,2022,P0280,1,Sim
+population,2022,P0280,2,"Não, já viveu antes"
+population,2022,P0280,3,"Não, nunca viveu"
+population,2022,P0290,1,Casamento civil e religioso
+population,2022,P0290,2,Só casamento civil
+population,2022,P0290,3,Só casamento religioso
+population,2022,P0290,4,União consensual
+population,2022,P0380,1,0 a 4 anos
+population,2022,P0380,2,5 a 9 anos
+population,2022,P0380,3,10 a 14 anos
+population,2022,P0380,4,15 a 19 anos
+population,2022,P0380,5,20 a 24 anos
+population,2022,P0380,6,25 a 29 anos
+population,2022,P0380,7,30 a 34 anos
+population,2022,P0380,8,35 a 39 anos
+population,2022,P0380,9,40 a 44 anos
+population,2022,P0380,10,45 a 49 anos
+population,2022,P0380,11,50 a 54 anos
+population,2022,P0380,12,55 a 59 anos
+population,2022,P0380,13,60 a 64 anos
+population,2022,P0380,14,65 a 69 anos
+population,2022,P0380,15,70 a 74 anos
+population,2022,P0380,16,75 a 79 anos
+population,2022,P0380,17,80 anos ou mais
+population,2022,P0380,99,Ignorado
+population,2022,P0390,1,Data de nascimento
+population,2022,P0390,2,Idade declarada
+population,2022,P0410,1,Católica Apostólica Romana
+population,2022,P0410,2,Evangélicas
+population,2022,P0410,3,Espírita
+population,2022,P0410,4,Umbanda e Candomblé
+population,2022,P0410,5,Tradições indígenas
+population,2022,P0410,6,Outras religiosidades
+population,2022,P0410,7,Sem religião
+population,2022,P0410,8,Não sabe
+population,2022,P0410,9,Sem declaração
+population,2022,P0411,1,Católica Apostólica Romana
+population,2022,P0411,2,Católica Apostólica Brasileira
+population,2022,P0411,3,Católica Ortodoxa
+population,2022,P0411,4,Evangélicas de Missão
+population,2022,P0411,5,Evangélicas de origem pentecostal
+population,2022,P0411,6,Igrejas evangélicas indígenas
+population,2022,P0411,7,Evangélica não determinada
+population,2022,P0411,8,Outras religiosidades cristãs
+population,2022,P0411,9,Igreja de Jesus Cristo dos Santos dos Últimos Dias
+population,2022,P0411,10,Testemunhas de Jeová
+population,2022,P0411,11,Espiritualista
+population,2022,P0411,12,Espírita
+population,2022,P0411,13,Umbanda
+population,2022,P0411,14,Candomblé
+population,2022,P0411,15,Outras declarações de religiosidades afrobrasileira
+population,2022,P0411,16,Judaísmo
+population,2022,P0411,17,Hinduísmo
+population,2022,P0411,18,Budismo
+population,2022,P0411,19,Igreja Messiânica Mundial
+population,2022,P0411,20,Outras novas religiões orientais
+population,2022,P0411,21,Outras religiões orientais
+population,2022,P0411,22,Islamismo
+population,2022,P0411,23,Tradições esotéricas
+population,2022,P0411,24,Tradições indígenas
+population,2022,P0411,25,Religiões Ayahuasqueiras
+population,2022,P0411,26,LBV
+population,2022,P0411,27,Sem religião - Sem religião
+population,2022,P0411,28,Sem religião - Ateu
+population,2022,P0411,29,Sem religião - Agnóstico
+population,2022,P0411,30,Múltiplo pertencimento
+population,2022,P0411,31,Não determinada
+population,2022,P0411,32,Não sabe
+population,2022,P0411,33,Sem declaração
+population,2022,P0420,1,"Tem, não consegue de modo algum"
+population,2022,P0420,2,Tem muita dificuldade
+population,2022,P0420,3,Tem alguma dificuldade
+population,2022,P0420,4,Não tem dificuldade
+population,2022,P0420,9,Ignorado
+population,2022,P0430,1,"Tem, não consegue de modo algum"
+population,2022,P0430,2,Tem muita dificuldade
+population,2022,P0430,3,Tem alguma dificuldade
+population,2022,P0430,4,Não tem dificuldade
+population,2022,P0430,9,Ignorado
+population,2022,P0440,1,"Tem, não consegue de modo algum"
+population,2022,P0440,2,Tem muita dificuldade
+population,2022,P0440,3,Tem alguma dificuldade
+population,2022,P0440,4,Não tem dificuldade
+population,2022,P0440,9,Ignorado
+population,2022,P0450,1,"Tem, não consegue de modo algum"
+population,2022,P0450,2,Tem muita dificuldade
+population,2022,P0450,3,Tem alguma dificuldade
+population,2022,P0450,4,Não tem dificuldade
+population,2022,P0450,9,Ignorado
+population,2022,P0460,1,"Tem, não consegue de modo algum"
+population,2022,P0460,2,Tem muita dificuldade
+population,2022,P0460,3,Tem alguma dificuldade
+population,2022,P0460,4,Não tem dificuldade
+population,2022,P0460,9,Ignorado
+population,2022,P0470,1,Pessoa COM Deficiência
+population,2022,P0470,2,Pessoa SEM Deficiência
+population,2022,P0470,9,Não aplicável - Pessoa com menos de 2 anos de idade
+population,2022,P0480,1,Neste município
+population,2022,P0480,2,Em outro município do Brasil
+population,2022,P0480,3,Em outro país
+population,2022,P0480,9,Ignorado
+population,2022,P0520,1,Brasileiro nato
+population,2022,P0520,2,Naturalizado brasileiro
+population,2022,P0520,3,Estrangeiro
+population,2022,P0560,1,Estado/Município
+population,2022,P0560,2,País estrangeiro
+population,2022,P0560,9,Ignorado
+population,2022,P0600,1,Neste município
+population,2022,P0600,2,Outro município do Brasil
+population,2022,P0600,3,Outro país
+population,2022,P0600,9,Ignorado
+population,2022,P0650,1,Sim
+population,2022,P0650,2,"Não, mas já frequentou"
+population,2022,P0650,3,"Não, nunca frequentou"
+population,2022,P0660,1,Creche
+population,2022,P0660,2,Pré escola
+population,2022,P0660,3,Alfabetização de jovens e adultos
+population,2022,P0660,4,Regular do ensino fundamental
+population,2022,P0660,5,Educação de jovens e adultos (EJA) do ensino fundamental
+population,2022,P0660,6,Regular do ensino médio
+population,2022,P0660,7,Educação de jovens e adultos (EJA) do ensino médio
+population,2022,P0660,8,Superior de graduação
+population,2022,P0660,9,Especialização de nível superior (duração mínima de 360 horas)
+population,2022,P0660,10,Mestrado
+population,2022,P0660,11,Doutorado
+population,2022,P0660,99,Ignorado
+population,2022,P0670,1,Primeiro
+population,2022,P0670,2,Segundo
+population,2022,P0670,3,Terceiro
+population,2022,P0670,4,Quarto
+population,2022,P0670,5,Quinto
+population,2022,P0670,6,Sexto
+population,2022,P0670,7,Sétimo
+population,2022,P0670,8,Oitavo
+population,2022,P0670,9,Nono
+population,2022,P0670,10,Curso não classificado em anos
+population,2022,P0670,99,Ignorado
+population,2022,P0680,1,Primeira
+population,2022,P0680,2,Segunda
+population,2022,P0680,3,Terceira
+population,2022,P0680,4,Quarta
+population,2022,P0680,5,Quinta
+population,2022,P0680,6,Sexta
+population,2022,P0680,7,Sétima
+population,2022,P0680,8,Oitava
+population,2022,P0680,9,Nona
+population,2022,P0680,10,Curso não classificado em séries
+population,2022,P0680,99,Ignorado
+population,2022,P0700,1,Creche
+population,2022,P0700,2,Pré escola
+population,2022,P0700,3,Classe de alfabetização
+population,2022,P0700,4,Alfabetização de jovens e adultos
+population,2022,P0700,5,Antigo primário (elementar)
+population,2022,P0700,6,Antigo ginasial (médio 1º ciclo)
+population,2022,P0700,7,Regular do ensino fundamental ou do 1º grau
+population,2022,P0700,8,Educação de jovens e adultos (EJA) do ensino fundamental ou supletivo do 1º grau
+population,2022,P0700,9,"Antigo científico, clássico, etc. (médio 2º ciclo)"
+population,2022,P0700,10,Regular do ensino médio ou do 2º grau
+population,2022,P0700,11,Educação de jovens e adultos (EJA) do ensino médio ou supletivo do 2º grau
+population,2022,P0700,12,Superior de graduação
+population,2022,P0700,13,Especialização de nível superior (duração mínima de 360 horas)
+population,2022,P0700,14,Mestrado
+population,2022,P0700,15,Doutorado
+population,2022,P0700,99,Ignorado
+population,2022,P0710,1,8 séries
+population,2022,P0710,2,9 anos
+population,2022,P0710,9,Ignorado
+population,2022,P0720,1,Nenhum
+population,2022,P0720,2,Primeiro
+population,2022,P0720,3,Segundo
+population,2022,P0720,4,Terceiro
+population,2022,P0720,5,Quarto
+population,2022,P0720,6,Quinto
+population,2022,P0720,7,Sexto
+population,2022,P0720,8,Sétimo
+population,2022,P0720,9,Oitavo
+population,2022,P0720,10,Nono
+population,2022,P0720,11,Curso não era classificado em anos
+population,2022,P0720,99,Ignorado
+population,2022,P0730,1,Nenhuma
+population,2022,P0730,2,Primeira
+population,2022,P0730,3,Segunda
+population,2022,P0730,4,Terceira
+population,2022,P0730,5,Quarta
+population,2022,P0730,6,Quinta
+population,2022,P0730,7,Sexta
+population,2022,P0730,8,Sétima
+population,2022,P0730,9,Oitava
+population,2022,P0730,10,Nona
+population,2022,P0730,11,Curso não classificado em séries
+population,2022,P0730,99,Ignorado
+population,2022,P0760,1,Sem instrução e menos de 1 ano
+population,2022,P0760,2,Ensino fundamental incompleto ou equivalente
+population,2022,P0760,3,Ensino fundamental completo ou equivalente
+population,2022,P0760,4,Ensino médio incompleto ou equivalente
+population,2022,P0760,5,Ensino médio completo ou equivalente
+population,2022,P0760,6,Superior incompleto ou equivalente
+population,2022,P0760,7,Superior completo
+population,2022,P0760,8,Não determinado
+population,2022,P0760,9,"Ignorado ""se frequenta curso"""
+population,2022,P0760,901,"Ignorado ""curso que frequenta"""
+population,2022,P0760,902,"Ignorado ""ano/série que frequenta"""
+population,2022,P0760,903,"Ignorado ""se concluiu outro curso de graduação"""
+population,2022,P0760,911,"Ignorado ""curso que frequentou"""
+population,2022,P0760,912,"Ignorado ""se concluiu o curso que frequentou"""
+population,2022,P0760,913,"Ignorado ""ano/série que frequentou"""
+population,2022,P0760,914,"Ignorado ""duração do curso regular de Ensino Fundamental"""
+population,2022,P0770,1,Sem instrução e fundamental incompleto
+population,2022,P0770,2,Fundamental completo e médio incompleto
+population,2022,P0770,3,Médio completo e superior incompleto
+population,2022,P0770,4,Superior completo
+population,2022,P0770,5,Não determinado
+population,2022,P0780,1,Adequado
+population,2022,P0780,2,Não adequado
+population,2022,P0780,9,Não aplicável - Pessoa com menos de 6 anos ou maior que 24 anos de idade
+population,2022,P0800,1,Neste município
+population,2022,P0800,2,Em outro município do Brasil
+population,2022,P0800,3,Em outro país
+population,2022,P0800,9,Ignorado
+population,2022,P0900,1,Um
+population,2022,P0900,2,Dois
+population,2022,P0900,3,Três ou mais
+population,2022,P0900,9,Ignorado
+population,2022,P0910,0,Pessoa de menos de 10 anos de idade
+population,2022,P0910,1,Pessoa de 10 anos ou mais de idade
+population,2022,P0920,0,Pessoa de menos de 14 anos de idade
+population,2022,P0920,1,Pessoa de 14 anos ou mais de idade
+population,2022,P0930,0,Pessoa de 14 anos ou mais de idade FORA da força de trabalho
+population,2022,P0930,1,Pessoa de 14 anos ou mais de idade na força de trabalho
+population,2022,P0940,0,Pessoa de 14 anos ou mais de idade ocupada NÃO contribuinte de instituto de previdência no trabalho principal
+population,2022,P0940,1,Pessoa de 14 anos ou mais de idade ocupada contribuinte de instituto de previdência no trabalho principal
+population,2022,P0950,0,Desocupada
+population,2022,P0950,1,Ocupada
+population,2022,P0960,0,Não ocupada
+population,2022,P0960,1,Ocupada
+population,2022,P0990,1,Trabalhador doméstico (inclusive diarista)
+population,2022,P0990,2,"Militar do exército, da marinha, da aeronáutica, da polícia militar ou do corpo de bombeiros militar"
+population,2022,P0990,3,Empregado do setor privado
+population,2022,P0990,4,Empregado do setor público - funcionário estatutário
+population,2022,P0990,5,Empregado do setor público - empregado não estatutário
+population,2022,P0990,6,Empregado de empresas estatais
+population,2022,P0990,7,Empregador (com pelo menos um empregado)
+population,2022,P0990,8,Conta própria (sem empregados)
+population,2022,P0990,9,Trabalhador não remunerado em ajuda a morador do domicílio ou parente
+population,2022,P0990,99,Ignorado
+population,2022,P1020,1,Empregado no setor privado COM carteira de trabalho assinada
+population,2022,P1020,2,Empregado no setor privado SEM carteira de trabalho assinada
+population,2022,P1020,3,Trabalhador doméstico COM carteira de trabalho assinada
+population,2022,P1020,4,Trabalhador doméstico SEM carteira de trabalho assinada
+population,2022,P1020,5,Empregado no setor público COM carteira de trabalho assinada
+population,2022,P1020,6,Empregado no setor público SEM carteira de trabalho assinada
+population,2022,P1020,7,Militar e servidor estatutário
+population,2022,P1020,8,Empregador
+population,2022,P1020,9,Conta própria
+population,2022,P1020,10,Trabalhador familiar auxiliar
+population,2022,P1030,1,"Agricultura, pecuária, produção florestal, pesca e aquicultura"
+population,2022,P1030,2,Indústrias extrativas
+population,2022,P1030,3,Indústrias de transformação
+population,2022,P1030,4,Eletricidade e gás
+population,2022,P1030,5,"Água, esgoto, atividades de gestão de resíduos e descontaminação"
+population,2022,P1030,6,Construção
+population,2022,P1030,7,"Comércio, reparação de veículos automotores e motocicletas"
+population,2022,P1030,8,"Transporte, armazenagem e correio"
+population,2022,P1030,9,Alojamento e alimentação
+population,2022,P1030,10,Informação e comunicação
+population,2022,P1030,11,"Atividades financeiras, de seguros e serviços relacionados"
+population,2022,P1030,12,Atividades imobiliárias
+population,2022,P1030,13,"Atividades profissionais, científicas e técnicas"
+population,2022,P1030,14,Atividades administrativas e serviços complementares
+population,2022,P1030,15,"Administração pública, defesa e seguridade social"
+population,2022,P1030,16,Educação
+population,2022,P1030,17,Saúde humana e serviços sociais
+population,2022,P1030,18,"Artes, cultura, esporte e recreação"
+population,2022,P1030,19,Outras atividades de serviços
+population,2022,P1030,20,Serviços domésticos
+population,2022,P1030,21,Organismos internacionais e outras instituições extraterritoriais
+population,2022,P1030,22,Atividades mal definidas ou não especificadas (biscate)
+population,2022,P1040,1,Diretores e gerentes
+population,2022,P1040,2,Profissionais das ciências e intelectuais
+population,2022,P1040,3,Técnicos e profissionais de nível médio
+population,2022,P1040,4,Trabalhadores de apoio administrativo
+population,2022,P1040,5,"Trabalhadores dos serviços, vendedores dos comércios e mercados"
+population,2022,P1040,6,"Trabalhadores qualificados da agropecuária, florestais, da caça e da pesca"
+population,2022,P1040,7,"Trabalhadores qualificados, operários e artesões da construção, das artes mecânicas e outros ofícios"
+population,2022,P1040,8,Operadores de instalações e máquinas e montadores
+population,2022,P1040,9,Ocupações elementares
+population,2022,P1040,10,"Membros das forças armadas, policiais e bombeiros militares"
+population,2022,P1040,11,Ocupações maldefinidas
+population,2022,P1070,1,"Valor em dinheiro, produtos ou mercadorias"
+population,2022,P1070,2,"Outra forma (Moradia, Alimentação, Treinamento, etc.)"
+population,2022,P1120,1,Em casa ou na propriedade
+population,2022,P1120,2,Fora de casa e da propriedade
+population,2022,P1120,3,Em outro município do Brasil
+population,2022,P1120,4,Em outro país
+population,2022,P1120,5,Em mais de um município ou país
+population,2022,P1120,9,Ignorado
+population,2022,P1170,1,A pé
+population,2022,P1170,2,Bicicleta
+population,2022,P1170,3,Motocicleta
+population,2022,P1170,4,Mototáxi
+population,2022,P1170,5,Automóvel
+population,2022,P1170,6,Táxi ou assemelhados
+population,2022,P1170,7,"Van, perua ou assemelhados"
+population,2022,P1170,8,Ônibus
+population,2022,P1170,9,BRT ou ônibus de trânsito rápido
+population,2022,P1170,10,Trem ou metrô
+population,2022,P1170,11,Caminhonete ou caminhão adaptado (pau de arara)
+population,2022,P1170,12,Embarcação de médio e grande porte (acima de 20 pessoas)
+population,2022,P1170,13,Embarcação de pequeno porte (até 20 pessoas)
+population,2022,P1170,14,Outros
+population,2022,P1170,99,Ignorado
+population,2022,P1180,0,Não se desloca para local de trabalho
+population,2022,P1180,1,Até cinco minutos
+population,2022,P1180,2,De seis minutos até quinze minutos
+population,2022,P1180,3,Mais de quinze minutos até meia hora
+population,2022,P1180,4,Mais de meia hora até uma hora
+population,2022,P1180,5,Mais de uma hora até duas horas
+population,2022,P1180,6,Mais de duas horas até quatro horas
+population,2022,P1180,7,Mais de quatro horas
+population,2022,P1180,9,Tempo não informado (ignorado)
+population,2022,P1210,1,A própria pessoa
+population,2022,P1210,2,Outro morador
+population,2022,P1210,3,Não morador
+population,2022,P1210,9,Ignorado
+population,2022,P0260,1,Sim
+population,2022,P0260,2,Não
+population,2022,P0300,1,Sim
+population,2022,P0300,2,Não
+population,2022,P0310,1,Sim
+population,2022,P0310,2,Não
+population,2022,P0400,1,Sim
+population,2022,P0400,2,Não
+population,2022,P0640,1,Sim
+population,2022,P0640,2,Não
+population,2022,P1010,1,Sim
+population,2022,P1010,2,Não
+population,2022,P1200,1,Sim
+population,2022,P1200,2,Não
+population,2022,P0230,1,Sim
+population,2022,P0230,2,Não
+population,2022,P0230,9,Ignorado
+population,2022,P0530,1,Sim
+population,2022,P0530,2,Não
+population,2022,P0530,9,Ignorado
+population,2022,P0690,1,Sim
+population,2022,P0690,2,Não
+population,2022,P0690,9,Ignorado
+population,2022,P0740,1,Sim
+population,2022,P0740,2,Não
+population,2022,P0740,9,Ignorado
+population,2022,P0840,1,Sim
+population,2022,P0840,2,Não
+population,2022,P0840,9,Ignorado
+population,2022,P0850,1,Sim
+population,2022,P0850,2,Não
+population,2022,P0850,9,Ignorado
+population,2022,P0860,1,Sim
+population,2022,P0860,2,Não
+population,2022,P0860,9,Ignorado
+population,2022,P0870,1,Sim
+population,2022,P0870,2,Não
+population,2022,P0870,9,Ignorado
+population,2022,P0880,1,Sim
+population,2022,P0880,2,Não
+population,2022,P0880,9,Ignorado
+population,2022,P0890,1,Sim
+population,2022,P0890,2,Não
+population,2022,P0890,9,Ignorado
+population,2022,P1000,1,Sim
+population,2022,P1000,2,Não
+population,2022,P1000,9,Ignorado
+population,2022,P1050,1,Sim
+population,2022,P1050,2,Não
+population,2022,P1050,9,Ignorado
+population,2022,P1060,1,Sim
+population,2022,P1060,2,Não
+population,2022,P1060,9,Ignorado
+population,2022,P1090,1,Sim
+population,2022,P1090,2,Não
+population,2022,P1090,9,Ignorado
+population,2022,P1160,1,Sim
+population,2022,P1160,2,Não
+population,2022,P1160,9,Ignorado

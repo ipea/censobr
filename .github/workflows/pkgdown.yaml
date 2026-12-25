@@ -2,6 +2,9 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - python-package/**
+      - .github/workflows/python-*.yaml
 
 name: pkgdown
 
