@@ -196,3 +196,64 @@ examples:
     >>> import censobr
     >>> censobr.import_microdata22(zip_path="path/to/the/file_from_IBGE.zip")
     >>> population = censobr.read_population(year=2022)
+
+# Messages. tests/test_messages.py compares every text in the R code with the
+# Python ones, after these replacements. `r` is the R text after the markup of
+# cli is gone, e.g. {.file {x}} becomes '{x}'. The test fails if one of them no
+# longer fits the R code.
+messages:
+  replacements:
+    - r: this R session. Restart R and
+      python: this Python session. Restart Python and
+    - r: censobr::censobr_cache(delete_file = 'old')
+      python: censobr.censobr_cache(delete_file='old')
+    - r: "censobr::"
+      python: "censobr."
+    - r: "`merge_households = TRUE`"
+      python: "`merge_households=True`"
+    - r: data_dictionary(year, dataset = 'microdata')
+      python: data_dictionary(year, dataset='microdata')
+    - r: "'cache = TRUE'"
+      python: "'cache=True'"
+    - r: can only be TRUE if list_files = TRUE
+      python: can only be True if list_files=True
+    - r: "The following cache directory has been deleted: {cache_dir}"
+      python: "All censobr files in the following cache directory have been deleted: {cache_dir}"
+    # the years come from the registry, and the wording is the same for all
+    - r: for the years c(1960, 1970, 1980, 1991, 2000, 2010, 2022)
+      python: for the years {years_available}
+    - r: for the years c(2000, 2010, 2022)
+      python: for the years {years_available}
+    - r: for the year c(2010, 2022)
+      python: for the years {years_available}
+    - r: for the year 2010
+      python: for the years {years_available}
+    # lists of names already have their quotes
+    - r: '"{absent}"'
+      python: "{absent}"
+    - r: "'{removed}'"
+      python: "{removed}"
+    - r: "'{not_cached}'"
+      python: "{not_cached}"
+    - r: "'{keep}'"
+      python: "{keep}"
+    - r: '"{releases}"'
+      python: "{releases}"
+    - r: "Kept {k} file"
+      python: "Kept {n} file"
+    - r: "{cli::qty(length(releases))}{?a previous data release/previous data releases}"
+      python: "{previous}"
+    - r: "'.csv' format"
+      python: ".csv format"
+    - r: " or run `vignette('microdata_2022', package = 'censobr')`"
+      python: ""
+  # R messages with no Python equivalent
+  not_in_python:
+    - r: 'Internal error: no year list registered for "{key}".'
+      why: the registry is checked by the tests
+    - r: 'Internal error: no household identifier ("P0100", "M0100" or "F0100") found in the main table.'
+      why: the merge keys are checked by the tests
+    - r: "Merging household variables failed, possibly due to insufficient memory. Try again with a narrower `columns` selection."
+      why: the merge is part of the query, and DuckDB says when memory runs out
+    - r: The merged data set could not be opened. Please try again.
+      why: Python writes no temporary file for the merge

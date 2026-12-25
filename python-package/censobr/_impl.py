@@ -6,6 +6,12 @@ tests check it.
 
 from __future__ import annotations
 
+from ._cache import (  # noqa: F401
+    censobr_cache,
+    get_censobr_cache_dir,
+    set_censobr_cache_dir,
+)
+
 
 def __getattr__(name: str):
     # imported here, because `_api` imports this module

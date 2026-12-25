@@ -11,9 +11,7 @@ check both.
 
 | Function | Reason |
 |---|---|
-| `censobr_cache` | in development |
 | `data_dictionary` | in development |
-| `get_censobr_cache_dir` | in development |
 | `import_microdata22` | in development |
 | `interview_manual` | in development |
 | `questionnaire` | in development |
@@ -23,4 +21,14 @@ check both.
 | `read_mortality` | in development |
 | `read_population` | in development |
 | `read_tracts` | in development |
-| `set_censobr_cache_dir` | in development |
+
+## Different on purpose
+
+| Topic | R | Python |
+|---|---|---|
+| Failed download, corrupted file | Message and `NULL` | `CensobrDownloadError` or `CensobrCorruptedFileError`, with the same text |
+| Files that `censobr_cache()` lists and deletes | Everything in the cache folder | Only what is in the `data_release_*` folders |
+| Old data releases, once per session | Deletes every release but its own | Deletes only older ones, and only in the default folder of Python |
+| `set_censobr_cache_dir("data")`, a relative path | Saved as it is | Saved as an absolute path |
+| Default cache folder | That of R | That of Python. Use `set_censobr_cache_dir()` to share one |
+| `options(censobr.keep_old_cache = TRUE)` | `options()` | `censobr.options.keep_old_cache = True` |

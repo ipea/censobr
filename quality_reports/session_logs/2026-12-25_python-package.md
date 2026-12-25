@@ -59,3 +59,13 @@ In progress: phase 0.
 - Export refuses conditions such as `x > 5`, because `labels.csv` cannot hold them.
 - The R help of `read_households()` and `read_families()` mentions `merge_households`, which they do not have.
   Python drops the sentence. Worth correcting in R.
+
+## Phase 2 (2026-12-25)
+
+- Built: messages, checks, cache, download, opening files, `censobr.options`. The three cache functions work.
+- Correction to the plan: with DuckDB 2.0.1, a half-read `duckdb.execute()` does not stop a file from being opened.
+  The error comes when rows are read. `_open.reading()` therefore also has to wrap `as_data_frame=True` in phase 3.
+- Race found by a test on Windows: a second download replaced a file that the first process was reading. With
+  `cache=True`, the file that is already there is now kept.
+- Checked: 79 tests on Windows (3.11, 3.15, oldest dependencies), 77 and 2 skipped on Linux (3.12). R and Python
+  used one cache folder with real files from release v1.0.0. macOS runs only in CI.
