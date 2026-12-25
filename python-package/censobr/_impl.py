@@ -11,6 +11,14 @@ from ._cache import (  # noqa: F401
     get_censobr_cache_dir,
     set_censobr_cache_dir,
 )
+from ._read import (  # noqa: F401
+    read_emigration,
+    read_families,
+    read_households,
+    read_mortality,
+    read_population,
+    read_tracts,
+)
 
 
 def __getattr__(name: str):

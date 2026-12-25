@@ -15,12 +15,6 @@ check both.
 | `import_microdata22` | in development |
 | `interview_manual` | in development |
 | `questionnaire` | in development |
-| `read_emigration` | in development |
-| `read_families` | in development |
-| `read_households` | in development |
-| `read_mortality` | in development |
-| `read_population` | in development |
-| `read_tracts` | in development |
 
 ## Different on purpose
 
@@ -32,3 +26,8 @@ check both.
 | `set_censobr_cache_dir("data")`, a relative path | Saved as it is | Saved as an absolute path |
 | Default cache folder | That of R | That of Python. Use `set_censobr_cache_dir()` to share one |
 | `options(censobr.keep_old_cache = TRUE)` | `options()` | `censobr.options.keep_old_cache = True` |
+| Lazy result | Arrow Dataset | DuckDB relation. Printing it shows rows, not only column names |
+| `as_data_frame = TRUE` | tibble, labels as text | pandas DataFrame, labels as unordered categories, in the order of the codes |
+| `columns = character(0)` | A table with no columns | An error |
+| 1960 or 2022 warning | At every call | Once for each line of code, as Python does |
+| Household merge | Written to a temporary file | Part of the query, with nothing written |

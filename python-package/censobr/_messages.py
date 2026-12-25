@@ -156,6 +156,18 @@ PYTHON_ONLY: dict[str, tuple[str, ...]] = {
         "be using them. To delete them, run "
         "`censobr.censobr_cache(delete_file='old')`.",
     ),
+    "public_2022_from_r": (
+        "If you imported these data with the R package, use "
+        "`censobr.set_censobr_cache_dir()` to choose the folder where R keeps them.",
+    ),
+    "public_2022_old_import": (
+        "You imported these data for an older data release, which this version of "
+        "censobr does not use: {files}. Please import them again.",
+    ),
+    "controlled_data": (
+        "Using the controlled-access microdata of 2022. If you show rows in a "
+        "notebook, they are saved in the notebook file.",
+    ),
     "file_in_use": (
         "'{filename}' was downloaded, but the old copy could not be replaced because "
         "another program is using it. Close that program and try again.",
@@ -175,8 +187,10 @@ PYTHON_ONLY: dict[str, tuple[str, ...]] = {
     ),
 }
 
-SYMBOLS = {"info": "ℹ", "success": "✔", "warning": "!", "danger": "✖"}
-PLAIN_SYMBOLS = {"info": "i", "success": "v", "warning": "!", "danger": "x"}
+SYMBOLS = {"plain": "", "info": "ℹ ", "success": "✔ ", "warning": "! ", "danger": "✖ "}
+PLAIN_SYMBOLS = {
+    "plain": "", "info": "i ", "success": "v ", "warning": "! ", "danger": "x "
+}  # fmt: skip
 
 
 def quoted(names, mark: str = "'") -> str:
@@ -215,19 +229,20 @@ def show(line: str) -> None:
 
 
 def inform(kind: str, key: str, **values) -> None:
-    """Show a message. `kind` is info, success, warning or danger."""
+    """Show a message. `kind` is one of the names in `SYMBOLS`."""
     encoding = getattr(sys.stderr, "encoding", None) or "utf-8"
     try:
         SYMBOLS[kind].encode(encoding)
         symbols = SYMBOLS
     except UnicodeEncodeError:
         symbols = PLAIN_SYMBOLS
-    show(f"{symbols[kind]} {text_of(key, **values)}")
+    show(f"{symbols[kind]}{text_of(key, **values)}")
 
 
-def warn(category: type[Warning], key: str, **values) -> None:
-    """Warn at the line where the user called censobr."""
+def warn(category: type[Warning], *keys: str, **values) -> None:
+    """Warn at the line where the user called censobr. Several texts are joined."""
     level, frame = 1, sys._getframe()
     while frame and frame.f_globals.get("__name__", "").split(".")[0] == "censobr":
         frame, level = frame.f_back, level + 1
-    warnings.warn(text_of(key, **values), category, stacklevel=level)
+    text = "\ni ".join(text_of(key, **values) for key in keys)
+    warnings.warn(text, category, stacklevel=level)

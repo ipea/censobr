@@ -69,3 +69,16 @@ In progress: phase 0.
   `cache=True`, the file that is already there is now kept.
 - Checked: 79 tests on Windows (3.11, 3.15, oldest dependencies), 77 and 2 skipped on Linux (3.12). R and Python
   used one cache folder with real files from release v1.0.0. macOS runs only in CI.
+
+## Phase 3 (2026-12-25)
+
+- Built: the six readers, labels as SQL, the household merge, `tests/real_columns.csv` (42 files, 13,349 columns).
+- `r_parity`: 103 calls give the same data, types, messages and errors in R and Python. Two wrong merge keys, put in
+  on purpose, were caught.
+- Corrected by the comparison: in the Sim/Não variables of 2000 and 2010, a missing value stays missing in R. My
+  first version labelled it "Não".
+- R finding: the 1960 labels cover `censobr_source`, `censobr_urban`, `censobr_diag_households` and
+  `censobr_diag_persons`, which are not in the v1.0.0 files. Those labels are never used.
+- `helpers/compare_real_files.py` counts the full real files in both languages. Run it before each release.
+- Real files (data release v1.0.0): 7,705 counts of rows and labels, with and without the merge, are the same in R and
+  Python. The population totals of 1970 to 2010 match the published ones.
