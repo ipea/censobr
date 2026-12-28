@@ -4,14 +4,16 @@
 #' Download microdata of population records from Brazil's census. Data collected
 #' in the sample component of the questionnaire.
 #'
+#' @templateVar years_key population
 #' @template year
 #' @template columns
 #' @template add_labels
 #' @param merge_households Logical. Indicate whether the function should merge
 #'        household variables to the output data. Defaults to `FALSE`. When
 #'        `merge_households = TRUE`, it is mandatory to pass the `columns`
-#'        argument to select which columns should be kept. See the Details
-#'        section.
+#'        argument to select which columns should be kept. The `columns` vector
+#'        can also include the names of columns of the households data set. See
+#'        the Details section.
 #' @template as_data_frame
 #' @template showProgress
 #' @template cache
@@ -143,9 +145,7 @@ read_population <- function(
 
   # 1960 warning
   if (year == 1960) {
-    warning(
-      "This version of the 1960 microdata was compiled by {censobr} from two different releases elaborated by IBGE. The data was processed to ensure consistency and new variables added. See the documentation."
-    )
+    warning_1960_microdata()
   }
 
   ### output format

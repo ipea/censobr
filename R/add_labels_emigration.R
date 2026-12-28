@@ -14,7 +14,7 @@ add_labels_emigration <- function(arrw,
   cols <- names(arrw)
 
   ### YEAR 2010
-  if(year == 2010 & lang == 'pt'){ # nocov start
+  if(year == 2010 && lang == 'pt'){ # nocov start
 
 
     # urban vs rural

@@ -1,3 +1,36 @@
+# censobr (development version)
+
+**Minor changes**
+
+* censobr now requires R >= 4.4.0 (previously R >= 4.1.0).
+* `censobr_cache(delete_file = )` now matches exact file names only, such as `"2010_mortality_v1.0.0.parquet"`, and no longer treats the value as a pattern. A pattern such as `"2010"` could delete many more files than intended, including the controlled-access 2022 microdata, which cannot be downloaded again. It also accepts several names at once. Run `censobr_cache()` to see the exact names of the cached files.
+* `censobr_cache()` now lists and deletes only the files of censobr. Until now, `delete_file = "all"` deleted the whole cache directory. If you had chosen a directory with other files in it, they were deleted too. Two details:
+  * folders named after a data release, such as `data_release_v1.0.0`, belong to censobr, and any file in them can be deleted. Do not save your own files there;
+  * `delete_file = "all"` still includes the 2022 microdata imported with `import_microdata22()`.
+* Only data releases older than the one in use are deleted now, both automatically and with `censobr_cache(delete_file = "old")`. Newer ones used to be deleted as well, for example when two projects with different versions of censobr shared a cache directory.
+* After an update to a new data release, the files of older releases are now deleted only once a new file has been downloaded, or the 2022 microdata imported. They used to be deleted before the download, so users without an internet connection lost the old files and got nothing new.
+* `censobr_cache()` now returns, invisibly, the paths of the files left in the cache, so the result can be used in code. It used to return no defined value.
+* `censobr_cache(delete_file = )` no longer says that a file was removed when it was still open in the R session and could not be deleted. It names the files that remain and asks to restart R.
+* `citation("censobr")` now lists the article published in *Dados* (2026) and the current package version, and reminds users to also cite IBGE as the source of the data.
+* DESCRIPTION now identifies IBGE as the producer of the census data and links to its data files, and adds Ipea's ROR identifier.
+* New contributing guide and code of conduct (the rOpenSci Code of Conduct), including a statement on the use of generative AI in the package's development.
+* Downloads now identify censobr in the HTTP user agent (`censobr/<version>`), which can be changed with `options(censobr.useragent = "...")`, and retry transient server errors up to 3 times.
+* The 1960 warning of `read_population()` and `read_households()` now has class `censobr_warning_1960`, so it can be muffled specifically. It is still a warning, so it is not silenced by `verbose = FALSE`.
+* `import_microdata22()`:
+  * deletes the `csv` files extracted to a temporary directory once the import finishes, so no copy of the controlled-access data is left behind;
+  * its documentation now explains that the Parquet copy is a local working copy, how to delete the imported data, and reminds users of IBGE's *Termo de Compromisso de Confidencialidade e Responsabilidade*;
+  * its example is now run in checks (with `@examplesIf`) and restores the user's cache directory afterwards;
+  * typo fixes in its messages.
+* `set_censobr_cache_dir()` documentation warns against cloud-synced cache folders when using controlled-access data.
+* A corrupted controlled-access 2022 file in the cache is no longer deleted. censobr now keeps it and asks the user to import it again with `import_microdata22()`, because these files cannot be downloaded. Corrupted downloaded files are still removed so that the next call downloads them again.
+* The test suite now runs in temporary cache and config directories, so running it no longer deletes or changes the user's censobr cache.
+* Documentation:
+  * the README has new sections on the data and its provenance, the controlled-access 2022 microdata, and data ethics and privacy, an expanded comparison with related packages (including {ibger}, {sidrar}, {PNADcIBGE}, {datazoom.social} and {basedosdados}), and a note on the use of generative AI;
+  * the `microdata_2022` vignette now explains users' obligations under IBGE's terms and how to delete the imported data;
+  * new `DESIGN.md` explaining the package's main design decisions;
+  * the help of `read_households()` and `read_families()` no longer mentions `merge_households`, an argument they do not have;
+  * the package options `censobr.keep_old_cache` and `censobr.useragent` are documented in `?censobr`.
+
 # censobr v1.0.0
 
 * New data release [v1.0.0](https://github.com/ipea/censobr_prep_data/releases/tag/v1.0.0), 

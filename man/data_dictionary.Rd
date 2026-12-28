@@ -13,7 +13,10 @@ data_dictionary(
 )
 }
 \arguments{
-\item{year}{Numeric. Year of reference in the format \code{yyyy}.}
+\item{year}{Numeric. Year of reference in the format \code{yyyy}. Available years
+depend on \code{dataset}: for \code{"microdata"},
+1960, 1970, 1980, 1991, 2000, 2010, 2022; for
+\code{"tracts"}, 1970, 1980, 1991, 2000, 2010, 2022.}
 
 \item{dataset}{Character (case insensitive). The type of data dictionary to
 be opened, either \code{"microdata"} or \code{"tracts"}. With \code{"microdata"}, the
@@ -60,6 +63,7 @@ data_dictionary(
 }
 \seealso{
 Other Census documentation:
-\code{\link[=interview_manual]{interview_manual()}}
+\code{\link[=interview_manual]{interview_manual()}},
+\code{\link[=questionnaire]{questionnaire()}}
 }
 \concept{Census documentation}

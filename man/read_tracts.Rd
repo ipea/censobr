@@ -14,7 +14,8 @@ read_tracts(
 )
 }
 \arguments{
-\item{year}{Numeric. Year of reference in the format \code{yyyy}.}
+\item{year}{Numeric. Year of reference in the format \code{yyyy}. Available years:
+2000, 2010, 2022.}
 
 \item{dataset}{Character. The dataset to be opened. The following options are
 available for each edition of the census:

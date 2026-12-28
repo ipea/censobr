@@ -7,29 +7,42 @@
 set_censobr_cache_dir(path, verbose = TRUE)
 }
 \arguments{
-\item{path}{String. The path to an existing directory. It defaults to
-\code{path = NULL}, to use the default directory}
+\item{path}{String. The path to an existing directory. Use \code{path = NULL} to
+go back to the default directory.}
 
 \item{verbose}{A logical. Whether the function should print informative
 messages. Defaults to \code{TRUE}.}
 }
 \value{
-A message pointing to the directory where censobr files are cached.
+The path to the cache directory, invisibly. Called for its side
+effect of recording that path for future sessions.
 }
 \description{
 Set custom directory for caching files from the censobr package. The user
 only needs to run this function once. This set directory is persistent across
 R sessions.
 }
+\details{
+If you import the 2022 controlled-access microdata with \code{\link[=import_microdata22]{import_microdata22()}},
+do not set the cache directory inside a cloud-synced or shared folder (e.g.
+Dropbox, OneDrive, Google Drive or a network drive): IBGE's terms of use do not
+allow these data to be kept where others can reach them.
+}
 \examples{
 \dontshow{if (identical(tolower(Sys.getenv("NOT_CRAN")), "true")) withAutoprint(\{ # examplesIf}
+
+# keep the current setting, to restore it at the end
+old_dir <- get_censobr_cache_dir()
 
 # Set custom cache directory
 tempd <- tempdir()
 set_censobr_cache_dir(path = tempd)
 
-# back to default path
+# back to the default path
 set_censobr_cache_dir(path = NULL)
+
+# restore the previous setting
+set_censobr_cache_dir(path = old_dir)
 \dontshow{\}) # examplesIf}
 }
 \seealso{

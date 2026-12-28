@@ -1,7 +1,8 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^\.github$
-^tests_rafa
+^\.git$
+^tests/tests_rafa$
 ^data_prep
 ^CRAN-SUBMISSION$
 ^cran-comments\.md$
@@ -20,3 +21,5 @@
 ^CLAUDE\.md$
 ^MEMORY\.md$
 ^\.quarto$
+^DESIGN\.md$
+^codemeta\.json$

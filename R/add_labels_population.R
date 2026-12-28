@@ -30,7 +30,7 @@ add_labels_population <- function(
   }
 
   # YEAR 2022 ------------------------------------------------------------------
-  if (year == 2022 & lang == 'pt') {
+  if (year == 2022 && lang == 'pt') {
     # NOTE: variable names follow the CD2022 PESS layout (Controlled Access).
     # Every block below checks var %in% cols first, so this same function
     # works on the Public Access layout too -- variables that only exist in
@@ -1014,7 +1014,7 @@ add_labels_population <- function(
   }
 
   # YEAR 2010 ------------------------------------------------------------------
-  if (year == 2010 & lang == 'pt') {
+  if (year == 2010 && lang == 'pt') {
     # RELACAO DE PARENTESCO OU DE CONVIVENCIA COM A PESSOA RESPONSAVEL PELO DOMICILIO
     if ('V0502' %in% cols) {
       arrw <- dplyr::mutate(
@@ -1591,7 +1591,7 @@ add_labels_population <- function(
   }
 
   # YEAR 2000----------------------------------------------------------------
-  if (year == 2000 & lang == 'pt') {
+  if (year == 2000 && lang == 'pt') {
     # NOTE: labels transcribed from the 'Population' sheet of the 2000 microdata
     # dictionary, `data_dictionary(2000, "microdata")`. Where that sheet spells a
     # category as "<short label>: <long explanation>" (V0408, V0411-V0413, V0414,
@@ -2103,7 +2103,7 @@ add_labels_population <- function(
   }
 
   # YEAR 1960 ------------------------------------------------------------------
-  if (year == 1960 & lang == 'pt') {
+  if (year == 1960 && lang == 'pt') {
     # NOTE: labels transcribed from the 1960 population dictionary,
     # `data_dictionary(1960, "population")`, normalised to sentence case as in
     # the other blocks. Unlike 2000/2010, the 1960 codes are stored as integers,
@@ -2111,22 +2111,10 @@ add_labels_population <- function(
     # separate lookup sheet of the dictionary ("Ver aba": V207 naturalidade,
     # V210 residencia anterior, V214 curso completo, V216 ano do casamento,
     # V221 ocupacao habitual, V223b ramo de atividade) are left as codes, as
-    # are the numeric variables (V100, V112, V113, V204b, V217, V218, the
-    # censobr_* ids, weights and counts), the record-identification and
-    # sample-design variables (V001-V004, V200, V201, censobr_estrato,
-    # censobr_upa, censobr_usa), the two censobr_diag_*_vars text columns, and
-    # the geography codes code_muni_1960, V116 and V117.
-
-    # FONTE DA INFORMACAO SOBRE O REGISTRO (variavel adicionada pelo censobr)
-    if ('censobr_source' %in% cols) {
-      arrw <- dplyr::mutate(
-        arrw,
-        censobr_source = dplyr::case_when(
-          censobr_source == 1 ~ 'Registro advindo da amostra de 1,27%',
-          censobr_source == 2 ~ 'Registro advindo da amostra de 25%'
-        )
-      )
-    }
+    # are the numeric variables (V100, V112, V113, V204b, V217, V218), the
+    # record-identification and sample-design variables (V001-V004, V200, V201),
+    # the variables added by censobr (censobr_*) and the geography codes
+    # code_muni_1960, V116 and V117.
 
     # ESPECIE DO DOMICILIO
     if ('V101' %in% cols) {
@@ -2291,17 +2279,6 @@ add_labels_population <- function(
           V118 == 1 ~ 'Urbana',
           V118 == 3 ~ 'Suburbana',
           V118 == 5 ~ 'Rural'
-        )
-      )
-    }
-
-    # URBANO / RURAL (variavel adicionada pelo censobr)
-    if ('censobr_urban' %in% cols) {
-      arrw <- dplyr::mutate(
-        arrw,
-        censobr_urban = dplyr::case_when(
-          censobr_urban == 0 ~ 'Rural',
-          censobr_urban == 1 ~ 'Urbana e suburbana'
         )
       )
     }
@@ -2573,27 +2550,10 @@ add_labels_population <- function(
         )
       )
     }
-
-    # DIAGNOSTICO DE CONSISTENCIA DO REGISTRO (variaveis adicionadas pelo
-    # censobr; only filled for records from the 1.27% sample)
-    diag_vars_1960 <- c('censobr_diag_households', 'censobr_diag_persons')
-    diag_vars_1960 <- diag_vars_1960[diag_vars_1960 %in% cols]
-    if (length(diag_vars_1960) > 0) {
-      arrw <- dplyr::mutate(
-        arrw,
-        dplyr::across(
-          all_of(diag_vars_1960),
-          ~ case_when(
-            .x == 2 ~ 'Problema n\u00e3o corrigido, mas ignor\u00e1vel (valores inv\u00e1lidos, n\u00e3o listados no dicion\u00e1rio, marcados como missing)',
-            .x == 3 ~ 'Registro n\u00e3o problem\u00e1tico'
-          )
-        )
-      )
-    }
   }
 
   # YEAR 1970 ------------------------------------------------------------------
-  if (year == 1970 & lang == 'pt') {
+  if (year == 1970 && lang == 'pt') {
     # NOTE: labels transcribed from the 1970 population dictionary, normalised to
     # sentence case and cross-checked against the 1970 sample questionnaire
     # (CD 1.01, `questionnaire(1970)`); where the two disagree the comment on the
@@ -3146,7 +3106,7 @@ add_labels_population <- function(
   }
 
   # YEAR 1980 ------------------------------------------------------------------
-  if (year == 1980 & lang == 'pt') {
+  if (year == 1980 && lang == 'pt') {
     # NOTE: labels transcribed from the 1980 microdata dictionary
     # (`data_dictionary(1980, "population")` / `1980_dictionary_microdata.xlsx`,
     # both sheets), normalised to sentence case and cross-checked against the
@@ -4135,7 +4095,7 @@ add_labels_population <- function(
   }
 
   # YEAR 1991 ------------------------------------------------------------------
-  if (year == 1991 & lang == 'pt') {
+  if (year == 1991 && lang == 'pt') {
     # NOTE: labels transcribed from the 1991 microdata dictionary
     # (`data_dictionary(1991, "population")` / `1991_dictionary_microdata.xlsx`,
     # both sheets), normalised to sentence case and cross-checked against the

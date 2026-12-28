@@ -5,44 +5,6 @@
 
 testthat::skip_on_cran()
 
-# builds a cache dir holding one current and one previous data release
-setup_fake_cache <- function(files_old = "1960_households_v0.6.0.parquet") {
-  cache_dir <- file.path(tempfile("censobr_cache"))
-
-  old_dir <- file.path(cache_dir, "data_release_v0.6.0")
-  new_dir <- file.path(
-    cache_dir,
-    paste0("data_release_", censobr_env$data_release)
-  )
-
-  dir.create(old_dir, recursive = TRUE)
-  dir.create(new_dir, recursive = TRUE)
-
-  for (f in files_old) {
-    writeLines("old", file.path(old_dir, f))
-  }
-  writeLines("current", file.path(new_dir, "1960_households_current.parquet"))
-
-  list(cache_dir = cache_dir, old_dir = old_dir, new_dir = new_dir)
-}
-
-# points censobr at a fake cache dir for the duration of the calling test, and
-# resets the once-per-session guard
-use_fake_cache <- function(fake, env = parent.frame()) {
-  original <- get_censobr_cache_dir()
-  censobr::set_censobr_cache_dir(path = fake$cache_dir, verbose = FALSE)
-  censobr_env$old_cache_checked <- NULL
-
-  withr::defer(
-    {
-      censobr::set_censobr_cache_dir(path = original, verbose = FALSE)
-      censobr_env$old_cache_checked <- NULL
-    },
-    envir = env
-  )
-}
-
-
 test_that("delete_old_cache_dirs removes previous releases only", {
   fake <- setup_fake_cache()
   use_fake_cache(fake)
@@ -172,4 +134,78 @@ test_that("'old' is a keyword, not a file pattern", {
   testthat::expect_true(
     file.exists(file.path(fake$new_dir, "old_looking_file.parquet"))
   )
+})
+
+
+# answers a download without using the network: writes `size` bytes, or fails
+mock_download <- function(size = NULL, env = parent.frame()) {
+  testthat::local_mocked_bindings(
+    req_perform = function(req, path = NULL, ...) {
+      if (is.null(size)) { stop("no connection") }
+      writeBin(raw(size), path)
+      httr2::response(200)
+    },
+    .package = "httr2",
+    .env = env
+  )
+}
+
+download <- function(cache = TRUE) {
+  suppressMessages(download_file(
+    file_url = "https://example.com/2010_mortality_new.parquet",
+    showProgress = FALSE,
+    cache = cache,
+    verbose = FALSE
+  ))
+}
+
+
+test_that("a failed download does not delete previous releases", {
+  fake <- setup_fake_cache()
+  use_fake_cache(fake)
+  old_file <- file.path(fake$old_dir, "1960_households_v0.6.0.parquet")
+
+  # no connection
+  mock_download()
+  testthat::expect_null(download())
+  testthat::expect_true(file.exists(old_file))
+
+  # incomplete file
+  mock_download(size = 10)
+  testthat::expect_null(download())
+  testthat::expect_true(file.exists(old_file))
+
+  # the next download of the same session works, and deletes them
+  mock_download(size = 6000)
+  testthat::expect_true(file.exists(download()))
+  testthat::expect_false(dir.exists(fake$old_dir))
+})
+
+
+test_that("reading a cached file does not delete previous releases", {
+  fake <- setup_fake_cache()
+  use_fake_cache(fake)
+  writeLines("new", file.path(fake$new_dir, "2010_mortality_new.parquet"))
+
+  testthat::expect_true(file.exists(download()))
+  testthat::expect_true(dir.exists(fake$old_dir))
+})
+
+
+test_that("import_microdata22 deletes previous releases only if it succeeds", {
+  fake <- setup_fake_cache()
+  use_fake_cache(fake)
+  zip <- system.file(
+    "extdata/microdata_2022_controlado_fake.zip",
+    package = "censobr"
+  )
+
+  testthat::with_mocked_bindings(
+    testthat::expect_error(import_microdata22(zip, verbose = FALSE), "disk full"),
+    add_geography_cols = function(...) stop("disk full")
+  )
+  testthat::expect_true(dir.exists(fake$old_dir))
+
+  import_microdata22(zip, verbose = FALSE)
+  testthat::expect_false(dir.exists(fake$old_dir))
 })

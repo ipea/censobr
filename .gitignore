@@ -21,3 +21,6 @@ docs
 
 /.quarto/
 **/*.quarto_ipynb
+
+# Crash dumps from Git Bash / MSYS
+*.stackdump

@@ -1,5 +1,7 @@
 # Single source of truth for which census years each public function serves.
-# A new census release is added here, not in nine files.
+# A new census release is added here, not in nine files. The help pages read
+# these lists too (man/roxygen/templates/year.R), so run devtools::document()
+# after changing them.
 # Values transcribed verbatim from the literals they replace -- behaviour-preserving.
 .censobr_availability <- list(
   population = c(1960, 1970, 1980, 1991, 2000, 2010, 2022),

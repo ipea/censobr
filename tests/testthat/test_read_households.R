@@ -1,6 +1,7 @@
 # skip tests because they take too much time
 skip_if(Sys.getenv("TEST_ONE") != "")
 testthat::skip_on_cran()
+testthat::skip_if_offline()
 testthat::skip_if_not_installed("arrow")
 
 
@@ -135,19 +136,19 @@ test_that("read_households totals", {
 
   # 2000
   dfh <- tester(year = 2000)
-  total_2000_p <- dplyr::summarise(dfh, total = sum(P001, na.rm=T)) |> dplyr::collect()
+  total_2000_p <- dplyr::summarise(dfh, total = sum(P001, na.rm = TRUE)) |> dplyr::collect()
   expect_equal(total_2000_p$total, 45507516)
 
 
   # 1991
   dfh <- tester(year = 1991)
-  total_1991_p <- dplyr::summarise(dfh, total = sum(V7300, na.rm=T)) |> dplyr::collect()
+  total_1991_p <- dplyr::summarise(dfh, total = sum(V7300, na.rm = TRUE)) |> dplyr::collect()
   expect_equal(total_1991_p$total, 35435725)
 
 
   # 1980
   dfh <- tester(year = 1980)
-  total_1980_p <- dplyr::summarise(dfh, total = sum(V603, na.rm=T)) |> dplyr::collect()
+  total_1980_p <- dplyr::summarise(dfh, total = sum(V603, na.rm = TRUE)) |> dplyr::collect()
   expect_equal(total_1980_p$total, 25210639)
 
 
@@ -155,7 +156,7 @@ test_that("read_households totals", {
   dfh <- tester(year = 1970)
   # since the v0.7.0 data release weight_household is stored as an integer,
   # which moves this total down from the 17682112 of earlier releases
-  total_1970_p <- dplyr::summarise(dfh, total = sum(weight_household, na.rm=T)) |> dplyr::collect()
+  total_1970_p <- dplyr::summarise(dfh, total = sum(weight_household, na.rm = TRUE)) |> dplyr::collect()
   expect_equal(total_1970_p$total, 17643387)
 
 })

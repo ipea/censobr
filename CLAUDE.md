@@ -6,7 +6,7 @@ familiar {dplyr} verbs.
 **Maintainer:** Rafael H. M. Pereira (aut, cre) · **Authors:** Rogério J. Barbosa (aut);
 Diego Rabatone Oliveira, Neal Richardson (ctb) · **Copyright/funding:** Ipea
 **Repo:** https://github.com/ipea/censobr · **Site:** https://ipea.github.io/censobr/
-**Branch:** main · **Version:** 0.6.0.999 (dev) · **Language:** English (NEWS, roxygen, vignettes, messages)
+**Branch:** main · **Version:** 1.0.0 (on CRAN; rOpenSci review prep on branch `ropensci-software-review`) · **Language:** English (NEWS, roxygen, vignettes, messages)
 
 ---
 
@@ -48,15 +48,18 @@ the files of the previous release.** It is a deliberate, NEWS-worthy release dec
 drive-by edit. The package version (`DESCRIPTION`) and the data release are *separate* decisions.
 
 **The stale-cache prune** — `delete_old_cache_dirs()` (`R/cache.R:290`), called once per session
-through `prune_old_cache_once()` (`:382`) from `download_file()` (`R/utils.R:53`) and
-`import_microdata22()` (`R/import_microdata22_controlado.R:105`). It deletes files in `data_release_*` directories whose
-basename is not the current pin. Three constraints, all deliberate:
+through `prune_old_cache_once()` at the end of `download_file()` (`R/utils.R`) and of
+`import_microdata22()` (`R/import_microdata22_controlado.R`). It deletes files in `data_release_*` directories whose
+version is lower than the current pin. Four constraints, all deliberate:
 
-- It runs **at download time, not in `.onLoad()`** (where it lived until v0.6.0), because the cache
+- It runs **after a successful download or import**, never before it: otherwise a failed download
+  leaves the user with neither the old files nor the new ones. A cache hit does not trigger it.
+- It does **not run in `.onLoad()`** (where it lived until v0.6.0), because the cache
   dir is only known once `set_censobr_cache_dir()` has had its chance to run — and unlinking GBs
   during `library()` is the worst possible moment.
-- It matches `^data_release_` directories and compares the current release by **equality**, never by
-  `grepl()`. The cache dir can be any directory the user chose, so anything else there is off limits.
+- It considers only `data_release_v<x.y.z>` directories (`cache_release_dirs()`) and deletes only those
+  with a **lower version** than the pin, compared with `numeric_version()`. The cache dir can be any
+  directory the user chose, so anything else there is off limits.
 - **`*controlado*` files are never deleted** — they come from an IBGE zip and cannot be downloaded
   again. A release dir still holding them is kept.
 
@@ -66,9 +69,15 @@ Escape hatch: `options(censobr.keep_old_cache = TRUE)`. Manual trigger: `censobr
 
 - The **documentation** functions (`data_dictionary()`, `questionnaire()`, `interview_manual()`)
   use a *fixed* tag `censo_docs`, **not** the pin — docs are not re-released per data version.
-- `censobr_cache()` lists recursively from the cache **root**, not the versioned subdir
-  (`R/cache.R:174` is commented out on purpose), so users can see and delete files from older
-  releases — including a release dir the prune kept because of controlled-access data.
+- `censobr_cache()` lists the files of **all** data releases, not only the current one, so users can
+  see and delete files from older releases — including a release dir the prune kept because of
+  controlled-access data. It lists nothing else: `cache_files()` returns the release directories plus
+  the files that v0.3.0 to v0.5.0 saved directly in a chosen directory, by exact name.
+
+**Do not change the pin before this is done.** The help says that the 2022 microdata are imported only
+once, but `open_censobr_data()` looks for them only in the current release. Decided on 2026-12-27: read
+the import of an older release. The design is in `quality_reports/plans/2026-12-27_r-fixes-before-review.md`,
+section "Design of issue 2".
 
 **Data lives elsewhere.** As of v0.6.0 all data and the pipeline that builds it moved to
 `ipea/censobr_prep_data`. The local `data_prep/` folder is **legacy** and `.Rbuildignore`d —
@@ -126,8 +135,8 @@ censobr/
 ├── DESCRIPTION / NAMESPACE       # Metadata / GENERATED exports (never hand-edit NAMESPACE)
 ├── NEWS.md                       # User-facing changelog (bump per release)
 ├── cran-comments.md              # CRAN notes — justify every remaining NOTE here
-├── R/                            # Source: 6 read_*, 3 docs, 3 cache fns + utils/onLoad
-├── tests/testthat/               # 16 test files; tests/tests_rafa/ is scratch (Rbuildignored)
+├── R/                            # Source: 6 read_*, 3 docs, 3 cache fns, import_microdata22 + utils/onLoad
+├── tests/testthat/               # 21 test files; tests/tests_rafa/ is scratch (Rbuildignored)
 ├── man/                          # GENERATED .Rd — edit roxygen in R/
 │   └── roxygen/templates/        # 9 shared @template blocks (year, cache, columns, verbose, ...)
 ├── vignettes/                    # censobr, census_tracts_data, documentation, larger_than_memory
@@ -211,7 +220,7 @@ there if ever needed.
 
 ---
 
-## Exported functions (12)
+## Exported functions (13)
 
 | Family | Functions |
 |---|---|
@@ -219,6 +228,7 @@ there if ever needed.
 | Census tracts | `read_tracts()` |
 | Documentation | `data_dictionary()` `questionnaire()` `interview_manual()` |
 | Cache | `censobr_cache()` `set_censobr_cache_dir()` `get_censobr_cache_dir()` |
+| Controlled-access data | `import_microdata22()` (2022 sample microdata obtained from IBGE; never downloaded or redistributed) |
 
 All `read_*()` share the `year`, `columns`, `add_labels`, `as_data_frame`, `showProgress`, `cache`,
 `verbose` roxygen `@template`s in `man/roxygen/templates/` — check those before adding a parameter
@@ -227,6 +237,11 @@ with the same shape.
 ---
 
 ## Pipeline of each function
+
+> **STALE (flagged 2026-12-15):** this section predates v1.0.0. Known drift: `read_population()`
+> now has a live `merge_households` argument and covers 2022; years come from `censobr_years()`
+> (`R/availability.R`), not hard-coded vectors; most line numbers have moved. **Verify every
+> claim below against the source before acting on it.**
 
 Line references are to the current source; re-check them after refactors.
 
@@ -270,7 +285,7 @@ error — if the download fails.
 9. **Add labels** — `:82-86` → `add_labels_population()` (`R/add_labels_population.R:3-446`).
    Recodes categorical variables to Portuguese via `case_when()`, guarded per variable by
    `if ('V0601' %in% cols)` against the column list captured at `:14`.
-10. **1960 warning** — `:89-91`. A base `warning()` explaining that the 1960 microdata combines two
+10. **1960 warning** — `warning_1960_microdata()` (classed `cli_warn`), explaining that the 1960 microdata combines two
     IBGE releases (25% sample + 1.27% sub-sample); see the `1960_census_section` `@template`.
 11. **Return** — `:94-97`. `as_data_frame = TRUE` triggers `dplyr::collect(df)` — **the only point
     where data enters memory** (except the merge path, below). Otherwise the lazy Dataset is returned.
@@ -286,8 +301,9 @@ error — if the download fails.
 - **Steps 8 and 9 are order-dependent.** Columns are selected *before* labels are applied, and the
   labeller only touches variables still present. Selecting a narrow `columns` set silently skips
   labelling for everything dropped — no warning.
-- **The 1960 warning ignores `verbose`.** Every other message in the pipeline is gated on it; this
-  one fires even with `verbose = FALSE`.
+- **The 1960 warning ignores `verbose` — deliberately.** It is a data-validity *warning*, not a
+  message (like the 2022 not-imported warning). It is raised by `warning_1960_microdata()`
+  (`R/utils.R`) with class `censobr_warning_1960`, so users can muffle it by class. Don't gate it on `verbose`.
 - **`assert_string(add_labels, pattern = "pt")` is a regex match**, not equality — `"ptbr"` passes
   both asserts, then silently skips the `lang == 'pt'`-guarded labelling block
   (`R/add_labels_population.R:27`) — no error, no labels.
@@ -347,10 +363,10 @@ explicitly (`:115`); the other two return the value of `utils::browseURL()`.
   invisibly. Note it does **not** create the cache directory itself, only records the path.
 - **`get_censobr_cache_dir()`** — `R/cache.R:87-100`. Reads the config file if present, else falls
   back to the default. Every download resolves its destination through this.
-- **`censobr_cache(list_files, print_tree, delete_file, verbose)`** — `R/cache.R:158-263`. Lists
-  recursively from the cache **root** (`:177`), so files from *all* data releases are visible.
-  `delete_file` is a `grepl()` **pattern**, not an exact name (`:206-213`) — it deletes every match.
-  Two values are **keywords, not patterns** (`:192`): `"all"` unlinks the whole cache dir (`:216`),
+- **`censobr_cache(list_files, print_tree, delete_file, verbose)`** — `R/cache.R`. Lists the files of
+  censobr from *all* data releases (`cache_files()`), and no other file of the user.
+  `delete_file` takes **exact file names** (one or more), never a pattern (changed 2026-12-17; it used to be a `grepl()` pattern).
+  Two values are **keywords, not patterns** (`:192`): `"all"` deletes all censobr files and keeps the cache dir,
   and `"old"` calls `delete_old_cache_dirs()` (`:195`).
 
 **Gotchas across these**

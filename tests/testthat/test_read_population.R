@@ -1,6 +1,7 @@
 # skip tests because they take too much time
 skip_if(Sys.getenv("TEST_ONE") != "")
 testthat::skip_on_cran()
+testthat::skip_if_offline()
 testthat::skip_if_not_installed("arrow")
 
 
@@ -153,25 +154,25 @@ test_that("read_population check totals", {
 
   # 2000
   dfp <- tester(year = 2000)
-  total_2000_p <- dplyr::summarise(dfp, total = sum(P001, na.rm=T)) |> dplyr::collect()
+  total_2000_p <- dplyr::summarise(dfp, total = sum(P001, na.rm = TRUE)) |> dplyr::collect()
   expect_equal(total_2000_p$total, 169872856)
 
 
   # 1991
   dfp <- tester(year = 1991)
-  total_1991_p <- dplyr::summarise(dfp, total = sum(V7301, na.rm=T)) |> dplyr::collect()
+  total_1991_p <- dplyr::summarise(dfp, total = sum(V7301, na.rm = TRUE)) |> dplyr::collect()
   expect_equal(total_1991_p$total, 146815212)
 
 
   # 1980
   dfp <- tester(year = 1980)
-  total_1980_p <- dplyr::summarise(dfp, total = sum(V604, na.rm=T)) |> dplyr::collect()
+  total_1980_p <- dplyr::summarise(dfp, total = sum(V604, na.rm = TRUE)) |> dplyr::collect()
   expect_equal(total_1980_p$total, 119011052)
 
 
   # 1970
   dfp <- tester(year = 1970)
-  total_1970_p <- dplyr::summarise(dfp, total = sum(V054, na.rm=T)) |> dplyr::collect()
+  total_1970_p <- dplyr::summarise(dfp, total = sum(V054, na.rm = TRUE)) |> dplyr::collect()
   expect_equal(total_1970_p$total, 94461969)
 
 })

@@ -1,12 +1,34 @@
-citHeader("To cite censobr in publications use:")
+citHeader(
+  "To cite censobr in publications use the article below. ",
+  "Please also cite IBGE (Instituto Brasileiro de Geografia e Estatistica) ",
+  "as the original source of the census data, e.g. ",
+  "'Fonte: IBGE, Censo Demografico 2010'."
+)
+
+bibentry(
+  bibtype  = "Article",
+  title    = "{censobr}: Fácil Acesso aos Dados dos Censos Demográficos Brasileiros",
+  author   = c(
+    person("Rafael H. M.", "Pereira", comment = c(ORCID = "0000-0003-2125-7465")),
+    person("Rogério J.", "Barbosa", comment = c(ORCID = "0000-0002-6796-4547"))
+  ),
+  journal  = "Dados",
+  volume   = "69",
+  number   = "1",
+  pages    = "e20240150",
+  year     = "2026",
+  doi      = "10.1590/dados.2026.69.1.006"
+)
 
 bibentry(
   bibtype  = "Manual",
-  title       = "censobr: Download Data from Brazil's Population Census",
-  author      = "Rafael H. M. Pereira [aut, cre] and Rogério J. Barbosa [aut]",
-  year        = 2023,
-  version     = "v0.4.0",
-  url         = "https://CRAN.R-project.org/package=censobr",
-  doi = "10.32614/CRAN.package.censobr",
-  textVersion = "Pereira, R. H. M.; Barbosa, R. J. (2023) censobr: Download Data from Brazil's Population Census. R package version v0.4.0, <https://CRAN.R-project.org/package=censobr>. DOI: 10.32614/CRAN.package.censobr."
+  title    = "censobr: Download Data from Brazil's Population Census",
+  author   = c(
+    person("Rafael H. M.", "Pereira", comment = c(ORCID = "0000-0003-2125-7465")),
+    person("Rogério J.", "Barbosa", comment = c(ORCID = "0000-0002-6796-4547"))
+  ),
+  year     = substr(meta$`Date/Publication` %||% format(Sys.Date(), "%Y"), 1, 4),
+  note     = paste("R package version", meta$Version),
+  url      = "https://CRAN.R-project.org/package=censobr",
+  doi      = "10.32614/CRAN.package.censobr"
 )

@@ -30,8 +30,8 @@ install.packages("censobr")
 
 # or use the development version with latest features
 utils::remove.packages('censobr')
-remotes::install_github("ipea/censobr", ref="dev")
-
+remotes::install_github("ipea/censobr")
+library(censobr)
 ```
 
 
@@ -49,28 +49,28 @@ The package currently includes 6 main functions to download census data:
 <table cellpadding="0" cellspacing="0" style="border-collapse:collapse" border="1">
   <thead>
     <tr>
-      <th rowspan="2"><center>Função</center></th>
-      <th rowspan="2"><center>Origem</center></th>
-      <th rowspan="2"><center>Unidade</center></th>
-      <th rowspan="2"><center>Definição</center></th>
-      <th colspan="7"><center>Disponibilidade</center></th>
+      <th rowspan="2"><center>Function</center></th>
+      <th rowspan="2"><center>Source</center></th>
+      <th rowspan="2"><center>Unit</center></th>
+      <th rowspan="2"><center>Description</center></th>
+      <th colspan="7"><center>Availability</center></th>
     </tr>
     <tr>
       <th>1960</th>
-      <th>70</th>
-      <th>80</th>
-      <th>91</th>
+      <th>1970</th>
+      <th>1980</th>
+      <th>1991</th>
       <th>2000</th>
-      <th>10</th>
-      <th>22</th>
+      <th>2010</th>
+      <th>2022</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>read_population()</td>
-      <td>Amostra</td>
-      <td>Microdado</td>
-      <td>Lê os microdados de pessoas.</td>
+      <td>Sample</td>
+      <td>Microdata</td>
+      <td>Reads the person-level microdata.</td>
       <td>X</td>
       <td>X</td>
       <td>X</td>
@@ -81,9 +81,9 @@ The package currently includes 6 main functions to download census data:
     </tr>
     <tr>
       <td>read_households()</td>
-      <td>Amostra</td>
-      <td>Microdado</td>
-      <td>Lê os microdados de domicílios.</td>
+      <td>Sample</td>
+      <td>Microdata</td>
+      <td>Reads the household-level microdata.</td>
       <td>X</td>
       <td>X</td>
       <td>X</td>
@@ -94,35 +94,35 @@ The package currently includes 6 main functions to download census data:
     </tr>
     <tr>
       <td>read_families()</td>
-      <td>Amostra</td>
-      <td>Microdado</td>
-      <td>Lê os microdados de famílias.</td>
+      <td>Sample</td>
+      <td>Microdata</td>
+      <td>Reads the family-level microdata.</td>
+      <td></td>
       <td></td>
       <td></td>
       <td></td>
       <td>X</td>
-      <td></td>
       <td></td>
       <td>X</td>
     </tr>
     <tr>
       <td>read_emigration()</td>
-      <td>Amostra</td>
-      <td>Microdado</td>
-      <td>Lê os microdados de emigração.</td>
+      <td>Sample</td>
+      <td>Microdata</td>
+      <td>Reads the emigration microdata.</td>
+      <td></td>
       <td></td>
       <td></td>
       <td></td>
       <td></td>
       <td>X</td>
       <td></td>
-      <td></td>
     </tr>
     <tr>
       <td>read_mortality()</td>
-      <td>Amostra</td>
-      <td>Microdado</td>
-      <td>Lê os microdados de mortalidade.</td>
+      <td>Sample</td>
+      <td>Microdata</td>
+      <td>Reads the mortality microdata.</td>
       <td></td>
       <td></td>
       <td></td>
@@ -133,9 +133,9 @@ The package currently includes 6 main functions to download census data:
     </tr>
     <tr>
       <td>read_tracts()</td>
-      <td>Universo</td>
-      <td>Setor Censitário</td>
-      <td>Lê os dados do Universo agregados por setores censitários.</td>
+      <td>Universe (full count)</td>
+      <td>Census tract</td>
+      <td>Reads the Universe data aggregated by census tract.</td>
       <td></td>
       <td></td>
       <td></td>
@@ -183,7 +183,7 @@ The first time the user runs a function, **{censobr}** will download the file an
 
 # Larger-than-memory Data
 
-Data of Brazilian censuses are often too big to load in users' RAM memory. To avoid this problem, **{censobr}** will by default return an [Arrow table](https://arrow.apache.org/docs/r/articles/arrow.html#tabular-data-in-arrow), which can be analyzed like a regular `data.frame` using the `dplyr` package without loading the full data to memory.
+Data of Brazilian censuses are often too big to load in users' RAM memory. To avoid this problem, **{censobr}** will by default return an [Arrow Dataset](https://arrow.apache.org/docs/r/articles/arrow.html#tabular-data-in-arrow), which can be analyzed like a regular `data.frame` using the `dplyr` package without loading the full data to memory.
 
 Let's see how **{censobr}** works in a couple examples:
 
@@ -373,9 +373,9 @@ censobr::censobr_cache(
   )
 ```
 
-Delete a particular file:
+Delete a particular file, using its exact name as listed by `censobr_cache()`:
 ```{r warning=FALSE, eval=FALSE}
-censobr::censobr_cache(delete_file = "2010_emigration")
+censobr::censobr_cache(delete_file = "2010_emigration_v1.0.0.parquet")
 
 ```
 

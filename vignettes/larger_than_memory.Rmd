@@ -20,7 +20,7 @@ knitr::opts_chunk$set(
 ```
 # Larger-than-memory Data
 
-Many data sets of Brazilian censuses are too big to load in users' RAM memory. To avoid this problem, **{censobr}** works with files saved in `.parquet` format and, by default, the functions in **{censobr}** returns an [Arrow table](https://arrow.apache.org/docs/r/articles/arrow.html#tabular-data-in-arrow) rather than a `data.frame`. There are a few really simple alternative ways to work with Arrow tables in R without loading the full data to memory. We cover four alternative approaches in this vignette.
+Many data sets of Brazilian censuses are too big to load in users' RAM memory. To avoid this problem, **{censobr}** works with files saved in `.parquet` format and, by default, the functions in **{censobr}** return an [Arrow Dataset](https://arrow.apache.org/docs/r/articles/arrow.html#tabular-data-in-arrow) rather than a `data.frame`. There are a few really simple alternative ways to work with Arrow tables in R without loading the full data to memory. We cover four alternative approaches in this vignette.
 
 First, let's read the 2010 mortality data, which we'll use throughout vignette for illustration purposes.
 

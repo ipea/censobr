@@ -4,6 +4,7 @@
 #' Download microdata of emigration records from Brazil's census. Data collected in
 #' the sample component of the questionnaire.
 #'
+#' @templateVar years_key emigration
 #' @template year
 #' @template columns
 #' @template add_labels

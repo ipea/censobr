@@ -16,12 +16,11 @@ read_population(
 )
 }
 \arguments{
-\item{year}{Numeric. Year of reference in the format \code{yyyy}.}
+\item{year}{Numeric. Year of reference in the format \code{yyyy}. Available years:
+1960, 1970, 1980, 1991, 2000, 2010, 2022.}
 
 \item{columns}{String. A vector of column names to keep. The rest of the
-columns are not read. Defaults to \code{NULL} and read all columns. If the
-user passes \code{merge_households = TRUE}, then the \code{columns} vector can
-also include the names of the households data set that should be kept.}
+columns are not read. Defaults to \code{NULL} and read all columns.}
 
 \item{add_labels}{Character. Whether the function should add labels to the
 responses of categorical variables. When \code{add_labels = "pt"}, the
@@ -47,8 +46,9 @@ messages. Defaults to \code{TRUE}.}
 \item{merge_households}{Logical. Indicate whether the function should merge
 household variables to the output data. Defaults to \code{FALSE}. When
 \code{merge_households = TRUE}, it is mandatory to pass the \code{columns}
-argument to select which columns should be kept. See the Details
-section.}
+argument to select which columns should be kept. The \code{columns} vector
+can also include the names of columns of the households data set. See
+the Details section.}
 }
 \value{
 An arrow \code{Dataset} or a \code{"data.frame"} object.
