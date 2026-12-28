@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "censobr"
+version = "0.1.0a1"
+description = "Download data from Brazil's population censuses"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Rafael H. M. Pereira" },
+  { name = "Rogério J. Barbosa" },
+]
+keywords = ["census", "brazil", "ibge", "microdata", "demography", "duckdb"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+  "duckdb>=2.0.1,<3",
+  "pandas>=2.2",
+  "platformdirs>=4.0",
+  "requests>=2.31",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+arrow = ["pyarrow>=15.0"]
+polars = ["polars>=1.0"]
+
+[dependency-groups]
+dev = ["censobr[arrow,polars]", "pytest>=8.0", "pytest-cov>=6.0", "pyyaml>=6.0"]
+
+[project.urls]
+Homepage = "https://ipea.github.io/censobr/"
+Repository = "https://github.com/ipea/censobr"
+Issues = "https://github.com/ipea/censobr/issues"
+Changelog = "https://github.com/ipea/censobr/blob/main/python-package/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["censobr"]
+
+[tool.hatch.build.targets.sdist]
+include = ["censobr", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers -m 'not r_parity and not network and not article'"
+markers = [
+  "r_parity: runs the same call in R and in Python (needs R and the R package)",
+  "network: downloads small real files",
+  "article: runs the code of the website article (about 1 GB of downloads)",
+]

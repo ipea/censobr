@@ -1,0 +1,80 @@
+# Checks that the Python package matches the R package. If it fails, run
+#   Rscript python-package/helpers/export_from_r.R
+# from the root of the repository and commit the files it changes.
+on:
+  push:
+    branches:
+      - main
+    paths: &paths
+      - R/**
+      - man/**
+      - NAMESPACE
+      - DESCRIPTION
+      - inst/extdata/**
+      - python-package/**
+      - .github/workflows/python-parity.yaml
+  pull_request:
+    branches:
+      - main
+    paths: *paths
+
+name: python-parity
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  export:
+    name: files exported from R (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+
+    # both, because the script must write the same files everywhere
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - uses: r-lib/actions/setup-r@465b7d8e732ca3921382b1674c59bada9cbf3399 # v2.13.0
+        with:
+          use-public-rspm: true
+
+      - name: Install the R packages of the script
+        run: install.packages(c("dplyr", "jsonlite", "yaml"))
+        shell: Rscript {0}
+
+      - name: Compare the Python files with the R code
+        run: Rscript python-package/helpers/export_from_r.R --check
+
+  same-results:
+    name: same results as R
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - uses: r-lib/actions/setup-r@465b7d8e732ca3921382b1674c59bada9cbf3399 # v2.13.0
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@465b7d8e732ca3921382b1674c59bada9cbf3399 # v2.13.0
+        with:
+          extra-packages: any::pkgload, any::jsonlite
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+
+      - name: Same calls in R and in Python, on made-up files
+        run: uv run --project python-package --locked pytest python-package/tests -m r_parity
+
+      - name: Small real files
+        run: uv run --project python-package --locked pytest python-package/tests -m network

@@ -2,6 +2,9 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - python-package/**
+      - .github/workflows/python-*.yaml
 
 name: pkgdown
 
@@ -16,9 +19,11 @@ jobs:
 
       - uses: r-lib/actions/setup-pandoc@465b7d8e732ca3921382b1674c59bada9cbf3399 # v2.13.0
 
+      - uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2.2.0
+
       - uses: r-lib/actions/setup-r-dependencies@465b7d8e732ca3921382b1674c59bada9cbf3399 # v2.13.0
         with:
-          extra-packages: any::pkgdown, local::.
+          extra-packages: any::pkgdown, any::quarto, local::.
           needs: website
 
       - name: Build and deploy pkgdown site

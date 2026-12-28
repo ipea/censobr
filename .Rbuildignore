@@ -23,3 +23,7 @@
 ^\.quarto$
 ^DESIGN\.md$
 ^codemeta\.json$
+
+# Python package, and articles shown only on the website
+^python-package$
+^vignettes/articles$

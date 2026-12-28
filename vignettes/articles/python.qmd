@@ -1,0 +1,548 @@
+---
+title: "censobr in R and Python"
+---
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(
+  collapse = TRUE, comment = "#>", message = FALSE, warning = FALSE
+)
+options(pillar.width = 60)
+```
+
+```{=html}
+<style>
+/* R and Python side by side, one above the other below 1200 px */
+div.r-py { display: flex; gap: 1rem; align-items: flex-start; }
+div.r-py > div { flex: 1 1 0; min-width: 0; }
+div.r-py pre code { font-size: .87em; }
+div.r-py > div > p:first-child { margin-bottom: .25rem; font-weight: 600; }
+@media (max-width: 1199px) {
+  div.r-py { flex-direction: column; gap: 0; }
+  div.r-py > div { width: 100%; }
+}
+</style>
+```
+
+censobr is available in R and in Python. Both packages have the same functions
+and read the same files. The arguments are also the same, except that
+`as_data_frame` in R is `output` in Python. This page shows them side by side.
+
+::: {.callout-note}
+The Python package is a test version. Some details may still change.
+:::
+
+## Installation
+
+:::: {.r-py}
+::: {}
+R
+
+```r
+install.packages("censobr")
+```
+:::
+
+::: {}
+Python
+
+```bash
+pip install censobr
+```
+:::
+::::
+
+The Python package needs Python 3.11 or newer.
+
+## Read and summarise
+
+This example counts the population of Brazil in 2010 by sex. `V0601` is sex and
+`V0010` is the sample weight. With `add_labels = "pt"`, the codes become labels
+in Portuguese. The first time, censobr downloads the file (822 MB). After that,
+it reads the copy on your computer.
+
+:::: {.r-py}
+::: {}
+R
+
+```{r}
+library(censobr)
+library(dplyr)
+
+pop <- read_population(
+  year = 2010,
+  columns = c(
+    "abbrev_state", "V0601", "V0010"
+  ),
+  add_labels = "pt",
+  showProgress = FALSE
+)
+
+by_sex <- pop |>
+  group_by(V0601) |>
+  summarise(people = sum(V0010)) |>
+  arrange(V0601) |>
+  collect()
+```
+:::
+
+::: {}
+Python
+
+```python
+import censobr
+import duckdb
+
+pop = censobr.read_population(
+    year=2010,
+    columns=[
+        "abbrev_state", "V0601", "V0010"
+    ],
+    add_labels="pt",
+    showProgress=False,
+)
+
+by_sex = duckdb.sql("""
+    SELECT V0601, sum(V0010) AS people
+    FROM pop
+    GROUP BY V0601
+    ORDER BY V0601
+""").df()
+```
+:::
+::::
+
+```{r}
+by_sex
+```
+
+Census files are often larger than the memory of a computer, so neither package
+loads them unless you ask:
+
+- **In R**, `read_*()` functions return an Arrow Dataset. You work on it with
+  {dplyr}, and `collect()` brings the result to memory.
+- **In Python**, they return a [DuckDB](https://duckdb.org/docs/stable/clients/python/overview)
+  relation, a query that has not run yet. You use the name of the variable in
+  `duckdb.sql()`, and `.df()` brings the result to a pandas `DataFrame`.
+
+A relation also has its own methods, so SQL is not required. This gives the
+population of the state of Rio de Janeiro:
+
+:::: {.r-py}
+::: {}
+R
+
+```{r}
+rio <- pop |>
+  filter(abbrev_state == "RJ") |>
+  summarise(people = sum(V0010)) |>
+  collect()
+
+rio
+```
+:::
+
+::: {}
+Python
+
+```python
+rio = (
+    pop.filter("abbrev_state = 'RJ'")
+    .aggregate("sum(V0010) AS people")
+    .df()
+)
+```
+:::
+::::
+
+If you prefer [polars](https://pola.rs), install `censobr[polars]` and use
+`output="polars"`. You get a `LazyFrame`, which also works with data larger than
+memory. This is the first example again:
+
+```python
+import polars as pl
+
+pop_polars = censobr.read_population(
+    year=2010,
+    columns=[
+        "abbrev_state", "V0601", "V0010"
+    ],
+    add_labels="pt",
+    output="polars",
+    showProgress=False,
+)
+
+by_sex_polars = (
+    pop_polars.group_by("V0601")
+    .agg(people=pl.col("V0010").sum())
+    .sort("V0601")
+    .collect()
+)
+```
+
+## Load a table to memory
+
+Use `as_data_frame = TRUE` in R, or `output="pandas"` in Python, for small tables
+or after choosing a few `columns`. In Python, labels become pandas categories,
+which take much less memory than text.
+
+To work with [Arrow](https://arrow.apache.org/docs/python/) in Python, install
+`censobr[arrow]` and use `output="arrow"`. You get a `Dataset`, which is not
+loaded to memory, or a `Table` in memory if you use `add_labels`. With
+`merge_households=True`, the data are always in memory.
+
+:::: {.r-py}
+::: {}
+R
+
+```{r}
+deaths <- read_mortality(
+  year = 2010,
+  add_labels = "pt",
+  as_data_frame = TRUE,
+  showProgress = FALSE
+)
+
+nrow(deaths)
+```
+:::
+
+::: {}
+Python
+
+```python
+deaths = censobr.read_mortality(
+    year=2010,
+    add_labels="pt",
+    output="pandas",
+    showProgress=False,
+)
+
+len(deaths)
+```
+:::
+::::
+
+## Add household variables
+
+With `merge_households`, you can also ask for columns of the household data. This
+example counts the deaths reported in the 2010 census by the type of sewage
+disposal of the household (`V0207`).
+
+:::: {.r-py}
+::: {}
+R
+
+```{r}
+deaths_hh <- read_mortality(
+  year = 2010,
+  columns = c("V0704", "V0010", "V0207"),
+  add_labels = "pt",
+  merge_households = TRUE,
+  showProgress = FALSE
+)
+
+by_sewage <- deaths_hh |>
+  group_by(V0207) |>
+  summarise(deaths = sum(V0010)) |>
+  arrange(desc(deaths)) |>
+  collect()
+```
+:::
+
+::: {}
+Python
+
+```python
+deaths_hh = censobr.read_mortality(
+    year=2010,
+    columns=["V0704", "V0010", "V0207"],
+    add_labels="pt",
+    merge_households=True,
+    showProgress=False,
+)
+
+by_sewage = duckdb.sql("""
+    SELECT V0207, sum(V0010) AS deaths
+    FROM deaths_hh
+    GROUP BY V0207
+    ORDER BY deaths DESC
+""").df()
+```
+:::
+::::
+
+```{r}
+by_sewage
+```
+
+## Census tracts
+
+The aggregate data by census tract come in several data sets for each year. See
+the list in the help page of `read_tracts()`. In 2010, `V002` of the `"Basico"`
+data set is the number of residents.
+
+:::: {.r-py}
+::: {}
+R
+
+```{r}
+tracts <- read_tracts(
+  year = 2010,
+  dataset = "Basico",
+  showProgress = FALSE
+)
+
+largest <- tracts |>
+  group_by(abbrev_state) |>
+  summarise(
+    tracts = n(),
+    residents = sum(V002, na.rm = TRUE)
+  ) |>
+  arrange(desc(residents)) |>
+  head(3) |>
+  collect()
+```
+:::
+
+::: {}
+Python
+
+```python
+tracts = censobr.read_tracts(
+    year=2010,
+    dataset="Basico",
+    showProgress=False,
+)
+
+largest = duckdb.sql("""
+    SELECT
+        abbrev_state,
+        count(*) AS tracts,
+        sum(V002) AS residents
+    FROM tracts
+    GROUP BY abbrev_state
+    ORDER BY residents DESC
+    LIMIT 3
+""").df()
+```
+:::
+::::
+
+```{r}
+largest
+```
+
+## What each variable means
+
+These functions download the documentation of each census and open it if you are
+working interactively. They return the path of the file.
+
+:::: {.r-py}
+::: {}
+R
+
+```r
+data_dictionary(2010, "microdata")
+questionnaire(2010, "long")
+interview_manual(2010)
+```
+:::
+
+::: {}
+Python
+
+```python
+censobr.data_dictionary(2010, "microdata")
+censobr.questionnaire(2010, "long")
+censobr.interview_manual(2010)
+```
+:::
+::::
+
+## Two habits that change the numbers
+
+If you come from R, two common steps give other results in Python.
+
+**Weighted means with missing values.** In R, `weighted.mean(na.rm = TRUE)` also
+leaves out the weights of the missing values. In SQL, you have to do it, or the
+mean comes out too low. Most households pay no rent (`V2011`), so the difference
+is large here:
+
+:::: {.r-py}
+::: {}
+R
+
+```{r}
+hh <- read_households(
+  year = 2010,
+  columns = c(
+    "abbrev_state", "V2011", "V0010"
+  ),
+  showProgress = FALSE
+)
+
+rent <- hh |>
+  filter(abbrev_state == "RJ") |>
+  collect() |>
+  summarise(
+    rent = weighted.mean(
+      V2011, V0010, na.rm = TRUE
+    )
+  )
+
+rent
+```
+:::
+
+::: {}
+Python
+
+```python
+hh = censobr.read_households(
+    year=2010,
+    columns=[
+        "abbrev_state", "V2011", "V0010"
+    ],
+    showProgress=False,
+)
+
+rent = duckdb.sql("""
+    SELECT
+        sum(V2011 * V0010) / sum(V0010) AS rent
+    FROM hh
+    WHERE abbrev_state = 'RJ'
+        AND V2011 IS NOT NULL
+""").df()
+```
+:::
+::::
+
+**Groups with missing labels.** {dplyr} and SQL keep a group for the missing
+values. The `groupby()` of pandas leaves it out unless you use `dropna=False`. In
+the household example above, that would lose the 23,863 deaths without
+information on sewage:
+
+:::: {.r-py}
+::: {}
+R
+
+```{r}
+total <- deaths_hh |>
+  group_by(V0207) |>
+  summarise(deaths = sum(V0010)) |>
+  collect()
+
+sum(total$deaths)
+```
+:::
+
+::: {}
+Python
+
+```python
+total = (
+    deaths_hh.df()
+    .groupby("V0207", dropna=False)["V0010"]
+    .sum()
+)
+
+total.sum()
+```
+:::
+::::
+
+## Files on your computer
+
+censobr keeps the files it downloads, and you can see or delete them:
+
+:::: {.r-py}
+::: {}
+R
+
+```r
+censobr_cache()
+censobr_cache(
+  delete_file = "2010_mortality_v1.0.0.parquet"
+)
+```
+:::
+
+::: {}
+Python
+
+```python
+censobr.censobr_cache()
+censobr.censobr_cache(
+    delete_file="2010_mortality_v1.0.0.parquet"
+)
+```
+:::
+::::
+
+Each package has its own folder. If you use both, you can make them share one and
+download each file only once:
+
+:::: {.r-py}
+::: {}
+R
+
+```r
+set_censobr_cache_dir("D:/censobr")
+```
+:::
+
+::: {}
+Python
+
+```{.python .no-run}
+censobr.set_censobr_cache_dir("D:/censobr")
+```
+:::
+::::
+
+When you share a folder:
+
+- Keep both packages up to date. When they use different data releases, R deletes
+  the files of the older one. Version 1.0.0 of the R package also deletes the files
+  of a newer one. To prevent both, set `options(censobr.keep_old_cache = TRUE)`
+  in R.
+- Do not use a folder synced to the cloud, such as Dropbox or OneDrive, for the
+  controlled-access microdata of 2022.
+
+## Controlled-access microdata of 2022
+
+IBGE releases the complete 2022 microdata only on request. Once you have the zip
+file, `import_microdata22()` prepares it in either language, and `read_*()`
+functions with `year = 2022` start to use it. The article on the
+[2022 microdata](microdata_2022.html) explains how to ask for the data. If both
+packages share a folder, import the file only once.
+
+If you show rows of these data in a notebook, they are saved in the notebook
+file. Clear the output before you share it.
+
+## More about DuckDB in Python
+
+- **Several threads.** Give each thread its own `duckdb.cursor()`. Queries fail
+  when threads share a connection.
+- **Your own DuckDB database.** Attach it, and use its tables together with the
+  census data:
+
+```{.python .no-run}
+duckdb.sql("ATTACH 'my_data.duckdb' AS mine")
+duckdb.sql("SELECT * FROM pop JOIN mine.my_table USING (abbrev_state)")
+```
+
+Other differences between the two packages are listed in
+[PARITY.md](https://github.com/ipea/censobr/blob/main/python-package/PARITY.md).
+
+## Citation
+
+If you use censobr in R or in Python, please cite:
+
+> Pereira, R. H. M., & Barbosa, R. J. (2026). censobr: Fácil Acesso aos Dados dos
+> Censos Demográficos Brasileiros. *Dados*, 69(1), e20240150.
+> <https://doi.org/10.1590/dados.2026.69.1.006>
+
+Please also cite IBGE as the source of the data, e.g. "Fonte: IBGE, Censo
+Demográfico 2010".
