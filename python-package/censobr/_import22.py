@@ -166,7 +166,6 @@ def import_microdata22(zip_path, verbose) -> None:
                 inform("info", "unzipping")
             found = _csv_files(archive)
 
-            delete_old_releases_once(verbose)
             destination = release_dir()
             destination.mkdir(parents=True, exist_ok=True)
             delete_abandoned(destination)
@@ -192,3 +191,5 @@ def import_microdata22(zip_path, verbose) -> None:
 
     if verbose:
         inform("info", "import_finished", cache_dir=destination.as_posix())
+    # only after the new files have been saved, as in download_file()
+    delete_old_releases_once(verbose)

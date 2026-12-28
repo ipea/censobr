@@ -109,8 +109,8 @@ replacements:
       `delete_file="old"`. Set `options(censobr.keep_old_cache=True)` to keep
       them, for example to go on working with an older data release.
     python: >-
-      Files from previous releases are deleted automatically the first time data
-      is downloaded in a session, but only from the default cache directory of
+      Files from previous releases are deleted automatically after the first
+      successful download of a session, but only from the default cache directory of
       the Python package. In a directory that you chose, a message says how much
       space they use. They can be deleted at any time with `delete_file="old"`.
       Set `censobr.options.keep_old_cache = True` to keep them, for example to go

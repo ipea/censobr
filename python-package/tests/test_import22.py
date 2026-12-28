@@ -155,6 +155,23 @@ def test_stopped_by_the_user(tmp_path, own_temp, monkeypatch):
     assert list(_cache.release_dir().iterdir()) == []
 
 
+def test_old_releases_are_deleted_after_the_import(
+    tmp_path, own_temp, monkeypatch, cached
+):
+    def stop(*args):
+        raise KeyboardInterrupt
+
+    old = cached("a.parquet", release="v0.6.0")
+    path = make_zip(tmp_path / "a.zip")
+    with monkeypatch.context() as patch:
+        patch.setattr(_import22, "_table_sql", stop)
+        with pytest.raises(KeyboardInterrupt):
+            censobr.import_microdata22(path, verbose=False)
+    assert old.exists()
+    censobr.import_microdata22(path, verbose=False)
+    assert not old.exists()
+
+
 def test_folders_left_behind(tmp_path, own_temp):
     old = own_temp / f"{_import22.FOLDER_PREFIX}old"
     recent = own_temp / f"{_import22.FOLDER_PREFIX}recent"

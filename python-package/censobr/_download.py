@@ -128,8 +128,6 @@ def download_file(url: str, showProgress: bool, cache: bool, verbose: bool) -> P
     check_bool("showProgress", showProgress)
     check_bool("cache", cache)
 
-    delete_old_releases_once(verbose)
-
     folder = release_dir()
     file = folder / url.rsplit("/", 1)[1]
     exists = file.is_file()
@@ -155,4 +153,7 @@ def download_file(url: str, showProgress: bool, cache: bool, verbose: bool) -> P
     finally:
         # also after Ctrl+C
         unfinished.unlink(missing_ok=True)
+
+    # only now: if the download had failed, the old files would be all there is
+    delete_old_releases_once(verbose)
     return file

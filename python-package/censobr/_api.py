@@ -75,10 +75,10 @@ def censobr_cache(
     -----
     censobr caches data in a directory versioned by data release, so a new data
     release does not read files downloaded from the previous one. Files from
-    previous releases are deleted automatically the first time data is downloaded in
-    a session, but only from the default cache directory of the Python package. In a
-    directory that you chose, a message says how much space they use. They can be
-    deleted at any time with `delete_file="old"`. Set
+    previous releases are deleted automatically after the first successful download
+    of a session, but only from the default cache directory of the Python package.
+    In a directory that you chose, a message says how much space they use. They can
+    be deleted at any time with `delete_file="old"`. Set
     `censobr.options.keep_old_cache = True` to keep them, for example to go on
     working with an older data release. Microdata imported with
     `import_microdata22()` are never deleted automatically, because censobr cannot

@@ -166,7 +166,7 @@ def delete_old_releases(verbose: bool, automatic: bool = False) -> None:
 
 
 def delete_old_releases_once(verbose: bool) -> None:
-    """Once per session and cache folder."""
+    """Once per session and cache folder, after a download or import succeeds."""
     folder = cache_dir()
     if folder not in _checked:
         _checked.add(folder)

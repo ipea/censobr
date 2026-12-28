@@ -123,6 +123,23 @@ def test_failed_download_keeps_the_old_copy(server, cached):
     assert old.exists()
 
 
+def test_old_releases_are_deleted_after_the_download(server, cached):
+    old = cached("a.parquet", release="v0.6.0")
+    for name in ("missing.parquet", "cut.parquet", "tiny.parquet"):
+        with pytest.raises(censobr.CensobrDownloadError):
+            get(server, name)
+        assert old.exists()
+
+    # reading a file of the cache does not delete them either
+    cached("here.parquet")
+    get(server, "here.parquet")
+    assert old.exists()
+
+    # the next download of the same session works, and deletes them
+    assert get(server).exists()
+    assert not old.exists()
+
+
 def test_retry(server):
     assert get(server, "retry.parquet").read_bytes() == BODY
     assert len(server.seen) == 3

@@ -116,3 +116,10 @@ In progress: phase 0.
 - Corrected by the maintainer: `output="arrow"` gives a Table only when labels are asked for, and a Dataset otherwise.
   `columns` is kept lazy with `Dataset.replace_schema()`. The household merge gives a Dataset in memory, because
   pyarrow has no lazy merge.
+
+## Old releases are deleted after the download (2026-12-28)
+
+- Asked by the maintainer, in both languages: files of older data releases are deleted only after a download or an
+  import succeeds. Before, a failed download left the user with neither the old files nor the new ones.
+- The R change is in the branch `fix-cache-before-review`. When it is merged here, the `r:` text of this rule in
+  `python_side.yml` has to be updated to match the new help of R.
