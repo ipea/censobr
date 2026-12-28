@@ -11,8 +11,9 @@
 #' @param merge_households Logical. Indicate whether the function should merge
 #'        household variables to the output data. Defaults to `FALSE`. When
 #'        `merge_households = TRUE`, it is mandatory to pass the `columns`
-#'        argument to select which columns should be kept. See the Details
-#'        section.
+#'        argument to select which columns should be kept. The `columns` vector
+#'        can also include the names of columns of the households data set. See
+#'        the Details section.
 #' @template as_data_frame
 #' @template showProgress
 #' @template cache

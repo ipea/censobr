@@ -31,6 +31,7 @@
   * the README has new sections on the data and its provenance, the controlled-access 2022 microdata, and data ethics and privacy, an expanded comparison with related packages (including {ibger}, {sidrar}, {PNADcIBGE}, {datazoom.social} and {basedosdados}), and a note on the use of generative AI;
   * the `microdata_2022` vignette now explains users' obligations under IBGE's terms and how to delete the imported data;
   * new `DESIGN.md` explaining the package's main design decisions;
+  * the help of `read_households()` and `read_families()` no longer mentions `merge_households`, an argument they do not have;
   * the package options `censobr.keep_old_cache` and `censobr.useragent` are documented in `?censobr`.
 
 # censobr v1.0.0

@@ -23,3 +23,10 @@
 - The maintainer asked for the deletion to come after a successful download, in R and in Python. Reading a cached file
   no longer triggers it.
 - The simulation also confirmed issue 2: imported 2022 microdata are kept after the update, but ignored.
+
+## Small fixes (issues 4, 6 and 7, 2026-12-28)
+
+- pkgcheck: runs are now grouped by branch also on a push.
+- The sentence about household columns moved to the help of the functions that have `merge_households`.
+- Removed the 1960 labels of `censobr_source`, `censobr_urban`, `censobr_diag_households` and `censobr_diag_persons`.
+  No column of the 1960 files of data release v1.0.0 has these names.

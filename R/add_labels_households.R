@@ -873,20 +873,9 @@ add_labels_households <- function(
     # block in add_labels_population(). Unlike 2000/2010, the 1960 codes are
     # stored as integers, so comparisons below are numeric. Numeric variables
     # (V100, V112, V113, weights, ids and counts), the record-identification
-    # and sample-design variables (V001-V004, censobr_estrato, censobr_upa,
-    # censobr_usa), the censobr_diag_households_vars text column and the
-    # geography codes code_muni_1960, V116 and V117 are left as they are.
-
-    # FONTE DA INFORMACAO SOBRE O REGISTRO (variavel adicionada pelo censobr)
-    if ('censobr_source' %in% cols) {
-      arrw <- dplyr::mutate(
-        arrw,
-        censobr_source = dplyr::case_when(
-          censobr_source == 1 ~ 'Registro advindo da amostra de 1,27%',
-          censobr_source == 2 ~ 'Registro advindo da amostra de 25%'
-        )
-      )
-    }
+    # and sample-design variables (V001-V004), the variables added by censobr
+    # (censobr_*) and the geography codes code_muni_1960, V116 and V117 are
+    # left as they are.
 
     # ESPECIE DO DOMICILIO
     if ('V101' %in% cols) {
@@ -1051,29 +1040,6 @@ add_labels_households <- function(
           V118 == 1 ~ 'Urbana',
           V118 == 3 ~ 'Suburbana',
           V118 == 5 ~ 'Rural'
-        )
-      )
-    }
-
-    # URBANO / RURAL (variavel adicionada pelo censobr)
-    if ('censobr_urban' %in% cols) {
-      arrw <- dplyr::mutate(
-        arrw,
-        censobr_urban = dplyr::case_when(
-          censobr_urban == 0 ~ 'Rural',
-          censobr_urban == 1 ~ 'Urbana e suburbana'
-        )
-      )
-    }
-
-    # DIAGNOSTICO DE CONSISTENCIA DO REGISTRO (variavel adicionada pelo
-    # censobr; only filled for records from the 1.27% sample)
-    if ('censobr_diag_households' %in% cols) {
-      arrw <- dplyr::mutate(
-        arrw,
-        censobr_diag_households = dplyr::case_when(
-          censobr_diag_households == 2 ~ 'Problema n\u00e3o corrigido, mas ignor\u00e1vel (valores inv\u00e1lidos, n\u00e3o listados no dicion\u00e1rio, marcados como missing)',
-          censobr_diag_households == 3 ~ 'Registro n\u00e3o problem\u00e1tico'
         )
       )
     }
