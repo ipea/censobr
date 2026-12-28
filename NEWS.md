@@ -1,6 +1,6 @@
 # censobr (development version)
 
-**Breaking changes**
+**Minor changes**
 
 * censobr now requires R >= 4.4.0 (previously R >= 4.1.0).
 * `censobr_cache(delete_file = )` now matches exact file names only, such as `"2010_mortality_v1.0.0.parquet"`, and no longer treats the value as a pattern. A pattern such as `"2010"` could delete many more files than intended, including the controlled-access 2022 microdata, which cannot be downloaded again. It also accepts several names at once. Run `censobr_cache()` to see the exact names of the cached files.
@@ -8,9 +8,6 @@
   * folders named after a data release, such as `data_release_v1.0.0`, belong to censobr, and any file in them can be deleted. Do not save your own files there;
   * `delete_file = "all"` still includes the 2022 microdata imported with `import_microdata22()`.
 * Only data releases older than the one in use are deleted now, both automatically and with `censobr_cache(delete_file = "old")`. Newer ones used to be deleted as well, for example when two projects with different versions of censobr shared a cache directory.
-
-**Minor changes**
-
 * After an update to a new data release, the files of older releases are now deleted only once a new file has been downloaded, or the 2022 microdata imported. They used to be deleted before the download, so users without an internet connection lost the old files and got nothing new.
 * `censobr_cache()` now returns, invisibly, the paths of the files left in the cache, so the result can be used in code. It used to return no defined value.
 * `censobr_cache(delete_file = )` no longer says that a file was removed when it was still open in the R session and could not be deleted. It names the files that remain and asks to restart R.
