@@ -24,7 +24,8 @@ delete, including the extension, e.g. \code{"2010_mortality_v1.0.0.parquet"}.
 Names are matched exactly, not as patterns, so a partial name deletes
 nothing. Run \code{censobr_cache()} to see the names of the cached files.
 Defaults to \code{NULL}, so that no file is deleted. Two values are read as
-keywords: \code{delete_file = "all"} deletes all of the cached files, and
+keywords: \code{delete_file = "all"} deletes all files of censobr,
+including microdata imported with \code{import_microdata22()}, and
 \code{delete_file = "old"} deletes only the files cached from previous data
 releases.}
 
@@ -42,12 +43,20 @@ Manage cached files from the censobr package
 \details{
 censobr caches data in a directory versioned by data release, so a new data
 release does not read files downloaded from the previous one. Files from
-previous releases are deleted automatically the first time data is downloaded
-in a session, and can be deleted at any time with \code{delete_file = "old"}. Set
+previous releases are deleted automatically after the first successful download
+of a session, and can be deleted at any time with \code{delete_file = "old"}. Set
 \code{options(censobr.keep_old_cache = TRUE)} to keep them, for example to go on
 working with an older data release. Microdata imported with
 \code{import_microdata22()} are never deleted automatically, because
 censobr cannot download them again.
+
+Other files that you keep in the cache directory are not listed or deleted.
+The exception are the folders named after a data release, such as
+\code{data_release_v1.0.0}: they belong to censobr, which can delete any file in
+them, so do not save your own files there. Older versions of censobr saved
+files directly in the cache directory. These files are listed, and can be
+deleted by name or with \code{delete_file = "all"}, but not with
+\code{delete_file = "old"}.
 }
 \examples{
 \dontshow{if (identical(tolower(Sys.getenv("NOT_CRAN")), "true")) withAutoprint(\{ # examplesIf}

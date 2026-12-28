@@ -58,8 +58,9 @@ def censobr_cache(
         exactly, not as patterns, so a partial name deletes nothing. Run
         `censobr_cache()` to see the names of the cached files. Defaults to `None`,
         so that no file is deleted. Two values are read as keywords:
-        `delete_file="all"` deletes all of the cached files, and `delete_file="old"`
-        deletes only the files cached from previous data releases.
+        `delete_file="all"` deletes all files of censobr, including microdata
+        imported with `import_microdata22()`, and `delete_file="old"` deletes only
+        the files cached from previous data releases.
     verbose : bool
         Whether the function should print informative messages. Defaults to `True`.
 
@@ -83,6 +84,12 @@ def censobr_cache(
     working with an older data release. Microdata imported with
     `import_microdata22()` are never deleted automatically, because censobr cannot
     download them again.
+
+    Other files that you keep in the cache directory are not listed or deleted. The
+    exception are the folders named after a data release, such as
+    `data_release_v1.0.0`: they belong to censobr, which can delete any file in
+    them, so do not save your own files there. Files that old versions of the R
+    package saved directly in the cache directory are not listed or deleted either.
 
     Examples
     --------
@@ -376,16 +383,15 @@ def read_emigration(
         Year of reference in the format `yyyy`. Available years: 2010.
     columns : str | list[str] | None
         Names of the columns to keep, as a list or as a single text. The rest of the
-        columns are not read. Defaults to `None` and read all columns. If the user
-        passes `merge_households=True`, then `columns` can also include the names of
-        the households data set that should be kept.
+        columns are not read. Defaults to `None` and read all columns.
     add_labels : str | None
         Whether the function should add labels to the responses of categorical
         variables. When `add_labels="pt"`, the function adds labels in Portuguese.
         Defaults to `None`.
     merge_households : bool
         Indicate whether the function should merge household variables to the output
-        data. Defaults to `False`.
+        data. Defaults to `False`. If `True`, `columns` can also include the names
+        of columns of the households data set that should be kept.
     output : str
         Type of the result: `"duckdb"` (default) for a DuckDB relation, `"polars"`
         for a polars `LazyFrame`, `"arrow"` for a pyarrow `Dataset`, or `"pandas"`
@@ -642,16 +648,15 @@ def read_mortality(
         Year of reference in the format `yyyy`. Available years: 2010, 2022.
     columns : str | list[str] | None
         Names of the columns to keep, as a list or as a single text. The rest of the
-        columns are not read. Defaults to `None` and read all columns. If the user
-        passes `merge_households=True`, then `columns` can also include the names of
-        the households data set that should be kept.
+        columns are not read. Defaults to `None` and read all columns.
     add_labels : str | None
         Whether the function should add labels to the responses of categorical
         variables. When `add_labels="pt"`, the function adds labels in Portuguese.
         Defaults to `None`.
     merge_households : bool
         Indicate whether the function should merge household variables to the output
-        data. Defaults to `False`.
+        data. Defaults to `False`. If `True`, `columns` can also include the names
+        of columns of the households data set that should be kept.
     output : str
         Type of the result: `"duckdb"` (default) for a DuckDB relation, `"polars"`
         for a polars `LazyFrame`, `"arrow"` for a pyarrow `Dataset`, or `"pandas"`
@@ -727,9 +732,7 @@ def read_population(
         1991, 2000, 2010, 2022.
     columns : str | list[str] | None
         Names of the columns to keep, as a list or as a single text. The rest of the
-        columns are not read. Defaults to `None` and read all columns. If the user
-        passes `merge_households=True`, then `columns` can also include the names of
-        the households data set that should be kept.
+        columns are not read. Defaults to `None` and read all columns.
     add_labels : str | None
         Whether the function should add labels to the responses of categorical
         variables. When `add_labels="pt"`, the function adds labels in Portuguese.
@@ -756,8 +759,9 @@ def read_population(
     merge_households : bool
         Indicate whether the function should merge household variables to the output
         data. Defaults to `False`. When `merge_households=True`, it is mandatory to
-        pass the `columns` argument to select which columns should be kept. See the
-        Notes section.
+        pass the `columns` argument to select which columns should be kept.
+        `columns` can also include the names of columns of the households data set.
+        See the Notes section.
 
     Returns
     -------

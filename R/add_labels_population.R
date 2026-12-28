@@ -2111,22 +2111,10 @@ add_labels_population <- function(
     # separate lookup sheet of the dictionary ("Ver aba": V207 naturalidade,
     # V210 residencia anterior, V214 curso completo, V216 ano do casamento,
     # V221 ocupacao habitual, V223b ramo de atividade) are left as codes, as
-    # are the numeric variables (V100, V112, V113, V204b, V217, V218, the
-    # censobr_* ids, weights and counts), the record-identification and
-    # sample-design variables (V001-V004, V200, V201, censobr_estrato,
-    # censobr_upa, censobr_usa), the two censobr_diag_*_vars text columns, and
-    # the geography codes code_muni_1960, V116 and V117.
-
-    # FONTE DA INFORMACAO SOBRE O REGISTRO (variavel adicionada pelo censobr)
-    if ('censobr_source' %in% cols) {
-      arrw <- dplyr::mutate(
-        arrw,
-        censobr_source = dplyr::case_when(
-          censobr_source == 1 ~ 'Registro advindo da amostra de 1,27%',
-          censobr_source == 2 ~ 'Registro advindo da amostra de 25%'
-        )
-      )
-    }
+    # are the numeric variables (V100, V112, V113, V204b, V217, V218), the
+    # record-identification and sample-design variables (V001-V004, V200, V201),
+    # the variables added by censobr (censobr_*) and the geography codes
+    # code_muni_1960, V116 and V117.
 
     # ESPECIE DO DOMICILIO
     if ('V101' %in% cols) {
@@ -2291,17 +2279,6 @@ add_labels_population <- function(
           V118 == 1 ~ 'Urbana',
           V118 == 3 ~ 'Suburbana',
           V118 == 5 ~ 'Rural'
-        )
-      )
-    }
-
-    # URBANO / RURAL (variavel adicionada pelo censobr)
-    if ('censobr_urban' %in% cols) {
-      arrw <- dplyr::mutate(
-        arrw,
-        censobr_urban = dplyr::case_when(
-          censobr_urban == 0 ~ 'Rural',
-          censobr_urban == 1 ~ 'Urbana e suburbana'
         )
       )
     }
@@ -2570,23 +2547,6 @@ add_labels_population <- function(
           V224 == 7 ~ 'Trabalha por conta pr\u00f3pria',
           V224 == 8 ~ 'Parceiro ou meeiro',
           V224 == 9 ~ 'Empregador'
-        )
-      )
-    }
-
-    # DIAGNOSTICO DE CONSISTENCIA DO REGISTRO (variaveis adicionadas pelo
-    # censobr; only filled for records from the 1.27% sample)
-    diag_vars_1960 <- c('censobr_diag_households', 'censobr_diag_persons')
-    diag_vars_1960 <- diag_vars_1960[diag_vars_1960 %in% cols]
-    if (length(diag_vars_1960) > 0) {
-      arrw <- dplyr::mutate(
-        arrw,
-        dplyr::across(
-          all_of(diag_vars_1960),
-          ~ case_when(
-            .x == 2 ~ 'Problema n\u00e3o corrigido, mas ignor\u00e1vel (valores inv\u00e1lidos, n\u00e3o listados no dicion\u00e1rio, marcados como missing)',
-            .x == 3 ~ 'Registro n\u00e3o problem\u00e1tico'
-          )
         )
       )
     }

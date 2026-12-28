@@ -412,8 +412,6 @@ families,2022,F0270,3,Responsável sem rendimento e cônjuge ou companheiro(a) c
 families,2022,F0270,4,Ambos sem rendimento
 households,1960,V1006,1,Urbana
 households,1960,V1006,2,Rural
-households,1960,censobr_source,1,"Registro advindo da amostra de 1,27%"
-households,1960,censobr_source,2,Registro advindo da amostra de 25%
 households,1960,V101,1,Domicílio particular único
 households,1960,V101,2,Domicílio particular 1ª família
 households,1960,V101,3,Domicílio coletivo
@@ -472,10 +470,6 @@ households,1960,V111,3,Ignorado
 households,1960,V118,1,Urbana
 households,1960,V118,3,Suburbana
 households,1960,V118,5,Rural
-households,1960,censobr_urban,0,Rural
-households,1960,censobr_urban,1,Urbana e suburbana
-households,1960,censobr_diag_households,2,"Problema não corrigido, mas ignorável (valores inválidos, não listados no dicionário, marcados como missing)"
-households,1960,censobr_diag_households,3,Registro não problemático
 households,1970,V1006,1,Urbana
 households,1970,V1006,2,Rural
 households,1970,V004,0,Urbana
@@ -1257,8 +1251,6 @@ mortality,2022,M0170,17,80 anos ou mais
 mortality,2022,M0170,99,Idade ao falecer ignorada
 population,1960,V1006,1,Urbana
 population,1960,V1006,2,Rural
-population,1960,censobr_source,1,"Registro advindo da amostra de 1,27%"
-population,1960,censobr_source,2,Registro advindo da amostra de 25%
 population,1960,V101,1,Domicílio particular único
 population,1960,V101,2,Domicílio particular 1ª família
 population,1960,V101,3,Domicílio coletivo
@@ -1317,8 +1309,6 @@ population,1960,V111,3,Ignorado
 population,1960,V118,1,Urbana
 population,1960,V118,3,Suburbana
 population,1960,V118,5,Rural
-population,1960,censobr_urban,0,Rural
-population,1960,censobr_urban,1,Urbana e suburbana
 population,1960,V202,1,Homem presente
 population,1960,V202,2,Mulher presente
 population,1960,V202,3,Homem ausente
@@ -1434,10 +1424,6 @@ population,1960,V224,6,Empregado particular
 population,1960,V224,7,Trabalha por conta própria
 population,1960,V224,8,Parceiro ou meeiro
 population,1960,V224,9,Empregador
-population,1960,censobr_diag_households,2,"Problema não corrigido, mas ignorável (valores inválidos, não listados no dicionário, marcados como missing)"
-population,1960,censobr_diag_households,3,Registro não problemático
-population,1960,censobr_diag_persons,2,"Problema não corrigido, mas ignorável (valores inválidos, não listados no dicionário, marcados como missing)"
-population,1960,censobr_diag_persons,3,Registro não problemático
 population,1970,V1006,1,Urbana
 population,1970,V1006,2,Rural
 population,1970,V004,0,Urbana

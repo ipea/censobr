@@ -16,8 +16,8 @@ listed here with the reason. The tests check it.
 | Topic | R | Python |
 |---|---|---|
 | Failed download, corrupted file | Message and `NULL` | `CensobrDownloadError` or `CensobrCorruptedFileError`, with the same text |
-| Files that `censobr_cache()` lists and deletes | Everything in the cache folder | Only what is in the `data_release_*` folders |
-| Old data releases, once per session | Deletes every release but its own | Deletes only older ones, and only in the default folder of Python |
+| Files that `censobr_cache()` lists and deletes | Those in the `data_release_v<x.y.z>` folders, and those that R versions 0.3.0 to 0.5.0 saved directly in the cache folder | Only those in the `data_release_v<x.y.z>` folders |
+| Older data releases, once per session, after a successful download | Deleted from the cache folder in use | Deleted only from the default folder of Python. In a folder the user chose, a message says how much space they use |
 | `set_censobr_cache_dir("data")`, a relative path | Saved as it is | Saved as an absolute path |
 | Default cache folder | That of R | That of Python. Use `set_censobr_cache_dir()` to share one |
 | `options(censobr.keep_old_cache = TRUE)` | `options()` | `censobr.options.keep_old_cache = True` |

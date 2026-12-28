@@ -49,7 +49,7 @@ def test_bad_folder():
 
 def test_empty_cache(capsys):
     assert censobr.censobr_cache() == []
-    assert "currently empty" in capsys.readouterr().err
+    assert "No censobr files are cached" in capsys.readouterr().err
     assert censobr.censobr_cache(delete_file="all", verbose=False) == []
     assert capsys.readouterr().err == ""
 
@@ -87,7 +87,13 @@ def test_all_leaves_other_files_alone(tmp_path, cached, capsys):
     censobr.set_censobr_cache_dir(chosen, verbose=False)
     cached("a.parquet")
     cached("b.parquet", release="v0.6.0")
-    others = [chosen / "thesis.docx", chosen / "data_release" / "x.csv"]
+    # the last one was saved by an old version of the R package
+    others = [
+        chosen / "thesis.docx",
+        chosen / "data_release" / "x.csv",
+        chosen / "data_release_v1.0.0_backup" / "x.csv",
+        chosen / "2010_tracts_Basico_v0.5.0.parquet",
+    ]
     for other in others:
         other.parent.mkdir(exist_ok=True)
         other.write_text("mine")
@@ -97,7 +103,8 @@ def test_all_leaves_other_files_alone(tmp_path, cached, capsys):
     censobr.censobr_cache(delete_file="thesis.docx")
     assert censobr.censobr_cache(delete_file="all") == []
     assert all(other.read_text() == "mine" for other in others)
-    assert sorted(p.name for p in chosen.iterdir()) == ["data_release", "thesis.docx"]
+    assert not (chosen / "data_release_v1.0.0").exists()
+    assert not (chosen / "data_release_v0.6.0").exists()
     assert "All censobr files" in capsys.readouterr().err
 
 
@@ -152,7 +159,9 @@ def test_file_still_open(cached, capsys):
     file = cached("a.parquet")
     with file.open("rb"):
         assert censobr.censobr_cache(delete_file="all") == [file.as_posix()]
-    assert "1 file could not be removed because it is" in capsys.readouterr().err
+    err = capsys.readouterr().err
+    assert "1 file could not be removed because it is" in err
+    assert f"this Python session: '{file.as_posix()}'. Restart Python" in err
 
 
 def test_folder_as_r_leaves_it(tmp_path, cached):

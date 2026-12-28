@@ -123,3 +123,11 @@ In progress: phase 0.
   import succeeds. Before, a failed download left the user with neither the old files nor the new ones.
 - The R change is in the branch `fix-cache-before-review`. When it is merged here, the `r:` text of this rule in
   `python_side.yml` has to be updated to match the new help of R.
+
+## `main` merged after PR #93 (2026-12-28)
+
+- The Python code, texts, `python_side.yml` and `PARITY.md` now follow the R cache fixes. As in R, only folders named
+  exactly `data_release_v<x.y.z>` belong to censobr, and the message about files still open names them.
+- Chosen here: Python does not list or delete the files that R versions 0.3.0 to 0.5.0 saved directly in the cache
+  folder. Python never saved files there. It is in `PARITY.md` and in the help of `censobr_cache()`.
+- The unused 1960 labels are gone from `labels.csv`, as in R.

@@ -1,8 +1,8 @@
 """The folder where censobr keeps the files it downloads.
 
 The layout is that of the R package, `data_release_{tag}/{file}`, so both can
-use the same folder. Python never touches anything outside `data_release_*`,
-because the user may have chosen a folder with other files.
+use the same folder. Python never touches anything outside the folders named
+`data_release_v<x.y.z>`, because the user may have chosen a folder with other files.
 """
 
 from __future__ import annotations
@@ -73,7 +73,11 @@ def set_censobr_cache_dir(path, verbose) -> str:
 def _releases(folder: Path) -> list[Path]:
     if not folder.is_dir():
         return []
-    return sorted(d for d in folder.glob("data_release_*") if d.is_dir())
+    return sorted(
+        d
+        for d in folder.iterdir()
+        if re.fullmatch(r"data_release_v[0-9]+\.[0-9]+\.[0-9]+", d.name) and d.is_dir()
+    )
 
 
 def _files(folders: list[Path]) -> list[Path]:
@@ -102,9 +106,8 @@ def _delete_empty(folders: list[Path]) -> None:
                 pass
 
 
-def _version(name: str) -> tuple[int, ...] | None:
-    found = re.fullmatch(r"(?:data_release_)?v(\d+(?:\.\d+)*)", name)
-    return tuple(int(n) for n in found[1].split(".")) if found else None
+def _version(name: str) -> tuple[int, ...]:
+    return tuple(int(n) for n in name.removeprefix("data_release_v").split("."))
 
 
 def _size(files: list[Path]) -> str:
@@ -127,12 +130,8 @@ def delete_old_releases(verbose: bool, automatic: bool = False) -> None:
         return
 
     folder = cache_dir()
-    current = _version(registry()["data_release"])
-    old = []
-    for d in _releases(folder):
-        version = _version(d.name)
-        if version is not None and version < current:
-            old.append(d)
+    current = _version(release_dir().name)
+    old = [d for d in _releases(folder) if _version(d.name) < current]
 
     files = _files(old)
     keep = [f for f in files if CONTROLLED in f.name]
@@ -173,6 +172,11 @@ def delete_old_releases_once(verbose: bool) -> None:
         delete_old_releases(verbose, automatic=True)
 
 
+def _warn_open(files: list[Path]) -> None:
+    locked = quoted(f.as_posix() for f in files)
+    inform("warning", "files_open", n=len(files), locked=locked)
+
+
 def _tree(folder: Path, indent: str = "") -> list[str]:
     lines = []
     inside = sorted(folder.iterdir())
@@ -208,7 +212,7 @@ def censobr_cache(list_files, print_tree, delete_file, verbose) -> list[str]:
         _, in_use = _delete(files)
         _delete_empty(releases)
         if in_use:
-            inform("warning", "files_open", n=len(in_use))
+            _warn_open(in_use)
         elif verbose:
             inform("success", "all_deleted", cache_dir=folder.as_posix())
     elif names:
@@ -217,7 +221,7 @@ def censobr_cache(list_files, print_tree, delete_file, verbose) -> list[str]:
         if deleted and verbose:
             inform("success", "removed", removed=quoted(f.name for f in deleted))
         if in_use:
-            inform("warning", "files_open", n=len(in_use))
+            _warn_open(in_use)
         cached = {f.name for f in files}
         absent = [name for name in dict.fromkeys(names) if name not in cached]
         if absent and verbose:

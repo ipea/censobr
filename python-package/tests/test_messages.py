@@ -59,10 +59,12 @@ def test_no_text_is_written_twice():
 
 
 def test_plurals_and_lists():
-    assert text_of("files_open", n=1).startswith(
+    assert text_of("files_open", n=1, locked="'a'").startswith(
         "1 file could not be removed because it is still open"
     )
-    assert "2 files could not be removed because they are" in text_of("files_open", n=2)
+    assert "2 files could not be removed because they are" in text_of(
+        "files_open", n=2, locked="'a' and 'b'"
+    )
     assert quoted([]) == ""
     assert quoted(["a"]) == "'a'"
     assert quoted(["a", "b"]) == "'a' and 'b'"

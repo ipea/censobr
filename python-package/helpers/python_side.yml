@@ -88,13 +88,10 @@ replacements:
   # columns
   - r: A vector of column names to keep.
     python: Names of the columns to keep, as a list or as a single text.
-  - r: then the `columns` vector can also include
-    python: then `columns` can also include
-  - r: >-
-      If the user passes `merge_households=True`, then `columns` can also
-      include the names of the households data set that should be kept.
-    python: ""
-    only: [read_households, read_families]
+  - r: the `columns` vector can also include
+    python: "`columns` can also include"
+  - r: The `columns` vector can also include
+    python: "`columns` can also include"
   - r: See the Details section.
     python: See the Notes section.
 
@@ -104,8 +101,8 @@ replacements:
 
   # cache
   - r: >-
-      Files from previous releases are deleted automatically the first time data
-      is downloaded in a session, and can be deleted at any time with
+      Files from previous releases are deleted automatically after the first
+      successful download of a session, and can be deleted at any time with
       `delete_file="old"`. Set `options(censobr.keep_old_cache=True)` to keep
       them, for example to go on working with an older data release.
     python: >-
@@ -115,6 +112,13 @@ replacements:
       space they use. They can be deleted at any time with `delete_file="old"`.
       Set `censobr.options.keep_old_cache = True` to keep them, for example to go
       on working with an older data release.
+  - r: >-
+      Older versions of censobr saved files directly in the cache directory.
+      These files are listed, and can be deleted by name or with
+      `delete_file="all"`, but not with `delete_file="old"`.
+    python: >-
+      Files that old versions of the R package saved directly in the cache
+      directory are not listed or deleted either.
   - r: This set directory is persistent across R sessions.
     python: >-
       This set directory is persistent across Python sessions. The Python and the
@@ -230,6 +234,8 @@ messages:
   replacements:
     - r: this R session. Restart R and
       python: this Python session. Restart Python and
+    - r: "this R session: '{locked}'. Restart R and"
+      python: "this Python session: {locked}. Restart Python and"
     - r: censobr::censobr_cache(delete_file = 'old')
       python: censobr.censobr_cache(delete_file='old')
     - r: "censobr::"
@@ -242,8 +248,6 @@ messages:
       python: "'cache=True'"
     - r: can only be TRUE if list_files = TRUE
       python: can only be True if list_files=True
-    - r: "The following cache directory has been deleted: {cache_dir}"
-      python: "All censobr files in the following cache directory have been deleted: {cache_dir}"
     # the years come from the registry, and the wording is the same for all
     - r: for the years c(1960, 1970, 1980, 1991, 2000, 2010, 2022)
       python: for the years {years_available}

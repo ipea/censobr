@@ -29,8 +29,11 @@ name of the cache subdirectory (`data_release_<tag>`). Changing it is a delibera
 decision: users then download the new files, and files of older releases are removed from the
 cache. The package version and the data release are separate decisions.
 
-Old releases are removed at download time, not when the package loads, and only inside
-`data_release_*` directories, because the cache can be any folder the user chose. Files imported
+Old releases are removed after the first successful download of a session, not when the package
+loads, so a failed download never leaves users with neither the old files nor the new ones. censobr lists and deletes only
+its own files, because the cache can be any folder the user chose: everything in the
+`data_release_v<x.y.z>` directories, and the files that versions up to v0.5.0 saved directly in the
+cache, recognised by their exact names. Only releases older than the current one are removed. Files imported
 by `import_microdata22()` are never removed automatically, since they cannot be downloaded again.
 Users can opt out with `options(censobr.keep_old_cache = TRUE)`.
 

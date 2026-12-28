@@ -62,7 +62,7 @@ TEXTS: dict[str, tuple[str, ...]] = {
     ),
     # cache
     "cache_dir": ("censobr files will be cached at '{cache_dir}'.",),
-    "cache_empty": ("Cache directory is currently empty.",),
+    "cache_empty": ("No censobr files are cached.",),
     "cache_files": ("Files currently cached:",),
     "removed": ("Removed {removed}.",),
     "not_cached": (
@@ -75,8 +75,8 @@ TEXTS: dict[str, tuple[str, ...]] = {
     ),
     "files_open": (
         "{n} file{?s} could not be removed because {?it is/they are} still open in "
-        "this Python session. Restart Python and run the function again to delete "
-        "{?it/them}.",
+        "this Python session: {locked}. Restart Python and run the function again to "
+        "delete {?it/them}.",
     ),
     "old_deleted": (
         "Deleted {n} file{?s} ({size}) cached from {previous}: {releases}.",

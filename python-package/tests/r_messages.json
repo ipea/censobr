@@ -68,7 +68,7 @@
     "function": "censobr_cache",
     "call": "cli_alert_info",
     "text": [
-      "Cache directory is currently empty."
+      "No censobr files are cached."
     ]
   },
   {
@@ -92,15 +92,7 @@
     "function": "censobr_cache",
     "call": "cli_alert_success",
     "text": [
-      "The following cache directory has been deleted: {cache_dir}"
-    ]
-  },
-  {
-    "file": "cache.R",
-    "function": "censobr_cache",
-    "call": "cli_alert_warning",
-    "text": [
-      "{n} file{?s} could not be removed because {?it is/they are} still open in this R session. Restart R and run the function again to delete {?it/them}."
+      "All censobr files in the following cache directory have been deleted: {cache_dir}"
     ]
   },
   {
@@ -116,6 +108,14 @@
     "function": "censobr_cache",
     "call": "message",
     "code": "paste0(fs::path(files), collapse = \"\\n\")"
+  },
+  {
+    "file": "cache.R",
+    "function": "alert_files_locked",
+    "call": "cli_alert_warning",
+    "text": [
+      "{n} file{?s} could not be removed because {?it is/they are} still open in this R session: {.file {locked}}. Restart R and run the function again to delete {?it/them}."
+    ]
   },
   {
     "file": "cache.R",

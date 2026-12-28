@@ -33,7 +33,7 @@ Rscript python-package/helpers/export_from_r.R --check   # compare only, as in C
   reset the user's cache folder.
 - Results use DuckDB's default connection. Results opened on separate cursors cannot be joined with
   `a.join(b)`.
-- Never delete `*controlado*` files, or anything in the cache folder outside `data_release_*`.
+- Never delete `*controlado*` files, or anything in the cache folder outside the `data_release_v<x.y.z>` folders.
 - `pyproject.toml` and `uv.lock` change together (`uv lock --project python-package`).
 
 ## Commands

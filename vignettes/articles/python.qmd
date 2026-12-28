@@ -503,9 +503,10 @@ censobr.set_censobr_cache_dir("D:/censobr")
 
 When you share a folder:
 
-- Keep both packages up to date. When they use different data releases, R may
-  delete the files that Python uses. To prevent it, set
-  `options(censobr.keep_old_cache = TRUE)` in R.
+- Keep both packages up to date. When they use different data releases, R deletes
+  the files of the older one. Version 1.0.0 of the R package also deletes the files
+  of a newer one. To prevent both, set `options(censobr.keep_old_cache = TRUE)`
+  in R.
 - Do not use a folder synced to the cloud, such as Dropbox or OneDrive, for the
   controlled-access microdata of 2022.
 
