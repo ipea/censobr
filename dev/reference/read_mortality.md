@@ -22,14 +22,13 @@ read_mortality(
 
 - year:
 
-  Numeric. Year of reference in the format `yyyy`.
+  Numeric. Year of reference in the format `yyyy`. Available years:
+  2010, 2022.
 
 - columns:
 
   String. A vector of column names to keep. The rest of the columns are
-  not read. Defaults to `NULL` and read all columns. If the user passes
-  `merge_households = TRUE`, then the `columns` vector can also include
-  the names of the households data set that should be kept.
+  not read. Defaults to `NULL` and read all columns.
 
 - add_labels:
 
@@ -40,7 +39,9 @@ read_mortality(
 - merge_households:
 
   Logical. Indicate whether the function should merge household
-  variables to the output data. Defaults to `FALSE`.
+  variables to the output data. Defaults to `FALSE`. If `TRUE`, the
+  `columns` vector can also include the names of columns of the
+  households data set that should be kept.
 
 - as_data_frame:
 
@@ -74,10 +75,10 @@ An arrow `Dataset` or a `"data.frame"` object.
 ## See also
 
 Other Microdata:
-[`read_emigration()`](https://ipeagit.github.io/censobr/dev/reference/read_emigration.md),
-[`read_families()`](https://ipeagit.github.io/censobr/dev/reference/read_families.md),
-[`read_households()`](https://ipeagit.github.io/censobr/dev/reference/read_households.md),
-[`read_population()`](https://ipeagit.github.io/censobr/dev/reference/read_population.md)
+[`read_emigration()`](https://ipea.github.io/censobr/dev/reference/read_emigration.md),
+[`read_families()`](https://ipea.github.io/censobr/dev/reference/read_families.md),
+[`read_households()`](https://ipea.github.io/censobr/dev/reference/read_households.md),
+[`read_population()`](https://ipea.github.io/censobr/dev/reference/read_population.md)
 
 ## Examples
 

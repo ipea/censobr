@@ -21,14 +21,13 @@ read_households(
 
 - year:
 
-  Numeric. Year of reference in the format `yyyy`.
+  Numeric. Year of reference in the format `yyyy`. Available years:
+  1960, 1970, 1980, 1991, 2000, 2010, 2022.
 
 - columns:
 
   String. A vector of column names to keep. The rest of the columns are
-  not read. Defaults to `NULL` and read all columns. If the user passes
-  `merge_households = TRUE`, then the `columns` vector can also include
-  the names of the households data set that should be kept.
+  not read. Defaults to `NULL` and read all columns.
 
 - add_labels:
 
@@ -98,10 +97,10 @@ documentation of how this dataset was processed on this link
 ## See also
 
 Other Microdata:
-[`read_emigration()`](https://ipeagit.github.io/censobr/dev/reference/read_emigration.md),
-[`read_families()`](https://ipeagit.github.io/censobr/dev/reference/read_families.md),
-[`read_mortality()`](https://ipeagit.github.io/censobr/dev/reference/read_mortality.md),
-[`read_population()`](https://ipeagit.github.io/censobr/dev/reference/read_population.md)
+[`read_emigration()`](https://ipea.github.io/censobr/dev/reference/read_emigration.md),
+[`read_families()`](https://ipea.github.io/censobr/dev/reference/read_families.md),
+[`read_mortality()`](https://ipea.github.io/censobr/dev/reference/read_mortality.md),
+[`read_population()`](https://ipea.github.io/censobr/dev/reference/read_population.md)
 
 ## Examples
 

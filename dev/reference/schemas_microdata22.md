@@ -12,10 +12,10 @@ The width and the decimal places give the type:
   The sample weights carry 13 decimal places and the income variables
   carry 9 digits plus 2 decimals, so neither fits in a 32 bit float.
 
-- `DEC == 0` becomes an integer sized by `INT`: `int8()` up to 2 digits,
-  `int16()` up to 4, `int32()` up to 9 and `int64()` for the 10 digit
-  codes. The "area de ponderacao" is one of the latter: from state 22
-  onwards it is above 2147483647 and overflows a 32 bit integer.
+- `DEC == 0` becomes an integer sized by `INT`: up to 4, `int32()` up to
+  9 and `int64()` for the 10 digit codes. The "area de ponderacao" is
+  one of the latter: from state 22 onwards it is above 2147483647 and
+  overflows a 32 bit integer.
 
 - `F0101` and `M0101` are the exception and become `string()`: they
   carry a letter prefix, `"F001"` and `"M001"`. `P0101` looks like them

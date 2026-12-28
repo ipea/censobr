@@ -18,16 +18,18 @@ data_dictionary(
 
 - year:
 
-  Numeric. Year of reference in the format `yyyy`.
+  Numeric. Year of reference in the format `yyyy`. Available years
+  depend on `dataset`: for `"microdata"`, 1960, 1970, 1980, 1991, 2000,
+  2010, 2022; for `"tracts"`, 1970, 1980, 1991, 2000, 2010, 2022.
 
 - dataset:
 
-  Character. The type of data dictionary to be opened. Options include
-  `c("microdata", "tracts", "population", "households")`. In the case of
-  `"microdata"`, the function opens a single Excel file with the data
-  dictionary of all variables of the microdata, available for the years
-  2000, 2010 and 2022. For earlier censuses, use `"population"` or
-  `"households"`, which open a separate file per data set.
+  Character (case insensitive). The type of data dictionary to be
+  opened, either `"microdata"` or `"tracts"`. With `"microdata"`, the
+  function opens a single Excel file with the data dictionary of all
+  variables of the microdata, available for every census since 1960.
+  With `"tracts"`, it opens the data dictionary of the census
+  tract-level aggregate data, available since 1970.
 
 - showProgress:
 
@@ -57,31 +59,24 @@ invisibly.
 ## See also
 
 Other Census documentation:
-[`interview_manual()`](https://ipeagit.github.io/censobr/dev/reference/interview_manual.md)
+[`interview_manual()`](https://ipea.github.io/censobr/dev/reference/interview_manual.md),
+[`questionnaire()`](https://ipea.github.io/censobr/dev/reference/questionnaire.md)
 
 ## Examples
 
 ``` r
 # Open data dictionary
 data_dictionary(
-  year = 2010,
+  year = 2022,
   dataset = 'microdata'
   )
 #> ℹ Downloading data and storing it locally for future use.
-#> /home/runner/.cache/R/censobr/data_release_v0.6.0/2010_dictionary_microdata.xlsx
+#> /home/runner/.cache/R/censobr/data_release_v1.0.0/2022_dictionary_microdata.xlsx
 
 data_dictionary(
   year = 2022,
   dataset = 'tracts'
   )
 #> ℹ Downloading data and storing it locally for future use.
-#> /home/runner/.cache/R/censobr/data_release_v0.6.0/2022_dictionary_tracts.xlsx
-
-data_dictionary(
-  year = 1980,
-  dataset = 'households'
-  )
-#> ℹ Downloading data and storing it locally for future use.
-#> /home/runner/.cache/R/censobr/data_release_v0.6.0/1980_dictionary_microdata_households.html
-
+#> /home/runner/.cache/R/censobr/data_release_v1.0.0/2022_dictionary_tracts.xlsx
 ```

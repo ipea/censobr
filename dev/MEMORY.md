@@ -25,20 +25,29 @@ a drive-by edit. Package version and data release are independent
 decisions that merely happen to both read `v0.6.0` today.
 
 \[LEARN:data-release\] The three documentation functions
-([`data_dictionary()`](https://ipeagit.github.io/censobr/dev/reference/data_dictionary.md),
-[`questionnaire()`](https://ipeagit.github.io/censobr/dev/reference/questionnaire.md),
-[`interview_manual()`](https://ipeagit.github.io/censobr/dev/reference/interview_manual.md))
+([`data_dictionary()`](https://ipea.github.io/censobr/dev/reference/data_dictionary.md),
+[`questionnaire()`](https://ipea.github.io/censobr/dev/reference/questionnaire.md),
+[`interview_manual()`](https://ipea.github.io/censobr/dev/reference/interview_manual.md))
 use a **fixed** release tag `censo_docs`, *not* the data-release pin.
 This looks like an inconsistency but is correct — documentation is not
 re-released per data version. Do not “unify” it with the pin.
 
 \[LEARN:cache\]
-[`censobr_cache()`](https://ipeagit.github.io/censobr/dev/reference/censobr_cache.md)
-deliberately lists files recursively from the cache **root**, not from
-the versioned subdirectory — the versioning line at `R/cache.R:162` is
-commented out on purpose. This lets users see and delete files left
-behind by *older* data releases. Uncommenting it would hide exactly the
-files users most need to clean up.
+[`censobr_cache()`](https://ipea.github.io/censobr/dev/reference/censobr_cache.md)
+deliberately lists the files of **all** data releases, not only the
+current one, so that users can see and delete files left behind by
+*older* releases. Since 2026-12-27 it lists and deletes only censobr’s
+own files
+([`cache_files()`](https://ipea.github.io/censobr/dev/reference/cache_files.md)
+in `R/cache.R`), because the cache can be any folder the user chose.
+v0.3.0 to v0.5.0 saved files directly in a chosen folder, with no
+`data_release_*` folder: they are recognised by exact name.
+
+\[LEARN:check\] Examples and vignettes do not use the test sandbox of
+`tests/testthat/setup.R`. With `NOT_CRAN=true` they run on the real
+cache, and one example deletes the 2010 mortality file. Run
+`devtools::check()` with `R_USER_CACHE_DIR` and `R_USER_CONFIG_DIR` set
+to temporary folders.
 
 \[LEARN:arrow\] `read_*()` returning an arrow `Dataset`
 (`as_data_frame = FALSE`) is the package’s core promise, not a default
@@ -50,14 +59,13 @@ guarantee the package is built on.
 **9 separate files** with genuinely different sets per dataset. There is
 no shared constant. Any change to supported years must touch every
 relevant copy — the reference table is in
-[CLAUDE.md](https://ipeagit.github.io/censobr/dev/CLAUDE.md).
-**Superseded 2026-09-04:** the nine copies were replaced by
-`.censobr_availability` in `R/availability.R`, read through
-`censobr_years(key)`. A new census release is added there. Three sets
-are still deliberately outside the registry — see the `[LEARN:api]`
-entry in the 2026-09-04 session below before registering anything else.
-This drift is what produced the 2022
-[`data_dictionary()`](https://ipeagit.github.io/censobr/dev/reference/data_dictionary.md)
+[CLAUDE.md](https://ipea.github.io/censobr/dev/CLAUDE.md). **Superseded
+2026-09-04:** the nine copies were replaced by `.censobr_availability`
+in `R/availability.R`, read through `censobr_years(key)`. A new census
+release is added there. Three sets are still deliberately outside the
+registry — see the `[LEARN:api]` entry in the 2026-09-04 session below
+before registering anything else. This drift is what produced the 2022
+[`data_dictionary()`](https://ipea.github.io/censobr/dev/reference/data_dictionary.md)
 bug: `a0bc4aa` added 2022 to the year list but left three error strings
 saying “2000 and 2010”.
 
@@ -190,13 +198,13 @@ check against the same library at the same time.
 
 \[LEARN:api\] `verbose` in the docs functions means “be quiet”, **not**
 “skip the side effect”. The `@return` of
-[`questionnaire()`](https://ipeagit.github.io/censobr/dev/reference/questionnaire.md)
+[`questionnaire()`](https://ipea.github.io/censobr/dev/reference/questionnaire.md)
 and
-[`interview_manual()`](https://ipeagit.github.io/censobr/dev/reference/interview_manual.md)
+[`interview_manual()`](https://ipea.github.io/censobr/dev/reference/interview_manual.md)
 is literally “Opens a `.pdf` file on the browser”, so gating
 [`browseURL()`](https://rdrr.io/r/utils/browseURL.html) on `verbose`
 would make them documented no-ops.
-[`data_dictionary()`](https://ipeagit.github.io/censobr/dev/reference/data_dictionary.md)
+[`data_dictionary()`](https://ipea.github.io/censobr/dev/reference/data_dictionary.md)
 already gates (issue \#72) and is the inconsistent one. If the goal is a
 quiet test suite, the correct gate is
 [`interactive()`](https://rdrr.io/r/base/interactive.html) on all
@@ -209,7 +217,7 @@ mismatch* WARNING and silently breaks the 0/0/0 baseline.
 
 \[LEARN:api\] **Every function taking `year` must require the user to
 declare it - no function may assume a year.** Enforced by
-[`error_year_not_declared()`](https://ipeagit.github.io/censobr/dev/reference/error_year_not_declared.md)
+[`error_year_not_declared()`](https://ipea.github.io/censobr/dev/reference/error_year_not_declared.md)
 (`R/utils.R`) called from a `if (missing(year) || is.null(year))` guard
 in all 9 functions. Use the bare `year` signature, not `year = NULL`: a
 NULL default makes advertise a default and implies NULL is meaningful,
@@ -237,7 +245,7 @@ for why.
 
 \[LEARN:api\] **When you make an argument required, test the *missing*
 path, not just the bad-value path.** Dropping `type = NULL` from
-[`questionnaire()`](https://ipeagit.github.io/censobr/dev/reference/questionnaire.md)
+[`questionnaire()`](https://ipea.github.io/censobr/dev/reference/questionnaire.md)
 swapped one poor message (`Must be of type 'string', not 'NULL'`) for
 another (`argument "type" is missing, with no default`) - because the
 `checkmate` assert ran before the block that knew the valid options. The
@@ -246,7 +254,7 @@ already exists, then let `checkmate` run. Now handled by
 `error_arg_not_declared(arg, options)` in `R/utils.R`, used by
 `questionnaire(type)`, `read_tracts(dataset)` and
 `data_dictionary(dataset)`;
-[`read_tracts()`](https://ipeagit.github.io/censobr/dev/reference/read_tracts.md)
+[`read_tracts()`](https://ipea.github.io/censobr/dev/reference/read_tracts.md)
 shows the options for the *requested year*.
 
 \[LEARN:workflow\] The four `error_*` helpers in `R/utils.R`
@@ -259,7 +267,7 @@ helper.
 \[LEARN:workflow\] The adversarial-review loop paid for itself twice
 this session: it rejected a test that would have corrupted the suite (an
 undeclared `withr` dependency plus a persistent
-[`set_censobr_cache_dir()`](https://ipeagit.github.io/censobr/dev/reference/set_censobr_cache_dir.md)
+[`set_censobr_cache_dir()`](https://ipea.github.io/censobr/dev/reference/set_censobr_cache_dir.md)
 config write), and it killed a proposed fix whose stated motivation I
 had simply got wrong. Have the reviewer verify the *premise* of each
 fix, not only its diff.
@@ -267,15 +275,15 @@ fix, not only its diff.
 ## Docs-function behaviour change (commit b9ca5ed, 2026-08-28)
 
 \[LEARN:api\]
-**[`data_dictionary()`](https://ipeagit.github.io/censobr/dev/reference/data_dictionary.md),
-[`questionnaire()`](https://ipeagit.github.io/censobr/dev/reference/questionnaire.md)
+**[`data_dictionary()`](https://ipea.github.io/censobr/dev/reference/data_dictionary.md),
+[`questionnaire()`](https://ipea.github.io/censobr/dev/reference/questionnaire.md)
 and
-[`interview_manual()`](https://ipeagit.github.io/censobr/dev/reference/interview_manual.md)
+[`interview_manual()`](https://ipea.github.io/censobr/dev/reference/interview_manual.md)
 open the file only when `verbose = TRUE` AND
 [`interactive()`](https://rdrr.io/r/base/interactive.html).** Otherwise
 they return the path to the downloaded file (visibly); when the file is
 opened the path is returned invisibly.
-[`data_dictionary()`](https://ipeagit.github.io/censobr/dev/reference/data_dictionary.md)
+[`data_dictionary()`](https://ipea.github.io/censobr/dev/reference/data_dictionary.md)
 previously returned `NULL` - that is an API change, filed under Major
 changes in NEWS, not bug fixes. Both halves of the gate are
 load-bearing: `verbose` is the user-facing rule, and
@@ -346,11 +354,11 @@ slept, and whether more than one R session was running.
 logged this as “download_file() cannot detect a truncated download”.
 That was wrong: libcurl compares Content-Length against bytes received
 at the transport layer, so
-[`curl::multi_download()`](https://jeroen.r-universe.dev/curl/reference/multi_download.html)
+[`curl::multi_download()`](https://rdrr.io/pkg/curl/man/multi_download.html)
 already returned `success = FALSE` on a partial transfer (verified with
 a local server sending 50 of a declared 100000 bytes). The real bug was
 that **the partial file stayed on disk**, and since
-[`download_file()`](https://ipeagit.github.io/censobr/dev/reference/download_file.md)
+[`download_file()`](https://ipea.github.io/censobr/dev/reference/download_file.md)
 returns early on `file.exists() && cache`, it was served as a valid
 cache hit and then failed inside arrow as “File cached locally seems to
 be corrupted”. Fixed by the httr2 port, which
@@ -375,7 +383,7 @@ number of 10 failures reached” cap hiding the rest.
 ## httr2 port + data_dictionary cleanup (2026-08-28)
 
 \[LEARN:api\]
-**[`data_dictionary()`](https://ipeagit.github.io/censobr/dev/reference/data_dictionary.md)
+**[`data_dictionary()`](https://ipea.github.io/censobr/dev/reference/data_dictionary.md)
 file format depends on year AND dataset.** `"microdata"` opens a single
 Excel file, published only for **2000 and 2010**. **Corrected
 2026-09-04**: 2022 was added in `a0bc4aa`, so the microdata dictionary
@@ -399,7 +407,7 @@ the years 2000 and 2010”) - the release notes said the Excel covered two
 years, not all of them, and I did not read that as the constraint it
 was. \[LEARN:defect\] **A poisoned cache hid the 404s for an entire
 release cycle.**
-[`curl::multi_download()`](https://jeroen.r-universe.dev/curl/reference/multi_download.html)
+[`curl::multi_download()`](https://rdrr.io/pkg/curl/man/multi_download.html)
 treated a 404 as a completed transfer and wrote the 9-byte error body
 into the cache. The size check caught it once and returned NULL, but the
 file stayed, so every later call short-circuited on
@@ -424,15 +432,15 @@ status errors throw and inherit `httr2_http`, which is how the two
 failure messages are told apart. Both leave a file on disk, so
 [`unlink()`](https://rdrr.io/r/base/unlink.html) on any failure is
 mandatory. `req_progress()` writes 0 bytes non-interactively where
-[`curl::multi_download`](https://jeroen.r-universe.dev/curl/reference/multi_download.html)
+[`curl::multi_download`](https://rdrr.io/pkg/curl/man/multi_download.html)
 wrote 169 to stderr.
 
 \[LEARN:cran\] **Fail-gracefully is verified, not assumed.** All 10
 download sites now guard on
 [`is.null()`](https://rdrr.io/r/base/NULL.html);
-[`merge_household_var()`](https://ipeagit.github.io/censobr/dev/reference/merge_household_var.md)
+[`merge_household_var()`](https://ipea.github.io/censobr/dev/reference/merge_household_var.md)
 was the only gap (it used
-[`read_households()`](https://ipeagit.github.io/censobr/dev/reference/read_households.md)’s
+[`read_households()`](https://ipea.github.io/censobr/dev/reference/read_households.md)’s
 result directly). `tests/testthat/test_graceful_failure.R` locks the
 behaviour in using
 [`httr2::with_mocked_responses()`](https://httr2.r-lib.org/reference/with_mocked_responses.html) -
@@ -444,16 +452,16 @@ condition of class `httr2_failure`; mock an HTTP error with
 \[LEARN:testing\] **A graceful-failure test through an exported function
 can be decorative.** My first merge test passed with the guard removed:
 under a global mock,
-[`read_mortality()`](https://ipeagit.github.io/censobr/dev/reference/read_mortality.md)’s
+[`read_mortality()`](https://ipea.github.io/censobr/dev/reference/read_mortality.md)’s
 own download fails first and it returns before ever reaching the merge
 block. The path had to be tested by calling
-[`merge_household_var()`](https://ipeagit.github.io/censobr/dev/reference/merge_household_var.md)
+[`merge_household_var()`](https://ipea.github.io/censobr/dev/reference/merge_household_var.md)
 directly. **Always confirm a regression test fails without the fix** -
 comment the fix out, re-run, and check the count goes up. Here: 2
 failures without, 0 with.
 
 \[LEARN:cran\]
-**[`arrow_open_dataset()`](https://ipeagit.github.io/censobr/dev/reference/arrow_open_dataset.md)
+**[`arrow_open_dataset()`](https://ipea.github.io/censobr/dev/reference/arrow_open_dataset.md)
 no longer throws.** It used
 [`cli::cli_abort()`](https://cli.r-lib.org/reference/cli_abort.html) on
 a corrupt cached parquet, which violated fail-gracefully and, worse, was
@@ -469,7 +477,7 @@ file into the cache path.
 \[LEARN:defect\] **Truncation detection was needed after all - my
 earlier entry saying otherwise was wrong.** A partial download of the
 802 MB `2010_population` parquet passed
-[`download_file()`](https://ipeagit.github.io/censobr/dev/reference/download_file.md)’s
+[`download_file()`](https://ipea.github.io/censobr/dev/reference/download_file.md)’s
 only test (`size < 5000`), was cached, and then failed in arrow as
 corrupted - breaking the vignette build. libcurl catches a transfer that
 *errors*, but not every way a large transfer ends short. The fix
@@ -477,7 +485,7 @@ compares bytes-on-disk to `content-length`, but **only when
 `content-encoding` is absent**, because curl decompresses on the fly and
 a gzip response legitimately differs (r-project.org: header 2714, disk
 7216). Logic lives in
-[`download_is_incomplete()`](https://ipeagit.github.io/censobr/dev/reference/download_is_incomplete.md)
+[`download_is_incomplete()`](https://ipea.github.io/censobr/dev/reference/download_is_incomplete.md)
 (`R/utils.R`).
 
 \[LEARN:testing\] **httr2 mocked responses do NOT write a body to
@@ -493,13 +501,13 @@ test.** A test that poisoned `2010_population_v0.6.0.parquet` relied on
 [`unlink()`](https://rdrr.io/r/base/unlink.html) to clean up; when the
 file was locked on Windows the unlink failed silently and the garbage
 stayed, breaking the vignette build. Test
-[`arrow_open_dataset()`](https://ipeagit.github.io/censobr/dev/reference/arrow_open_dataset.md)
+[`arrow_open_dataset()`](https://ipea.github.io/censobr/dev/reference/arrow_open_dataset.md)
 directly in [`tempdir()`](https://rdrr.io/r/base/tempfile.html) instead.
 
 ## Session close 2026-08-29 (commits b9674f5, bc942e5, 42747c0)
 
 \[LEARN:cran\]
-**[`data_dictionary()`](https://ipeagit.github.io/censobr/dev/reference/data_dictionary.md)
+**[`data_dictionary()`](https://ipea.github.io/censobr/dev/reference/data_dictionary.md)
 error paths now guide, not just refuse.** Three shapes: an unknown
 dataset lists valid options; a real-but-undocumented dataset
 (`families`/`mortality`/`emigration`) says none was published and points
@@ -521,7 +529,7 @@ its result as a passing check.** The release gate is both modes:
 `NOT_CRAN='true'` to actually run examples, tests and vignettes.
 
 \[LEARN:api\]
-[`questionnaire()`](https://ipeagit.github.io/censobr/dev/reference/questionnaire.md)
+[`questionnaire()`](https://ipea.github.io/censobr/dev/reference/questionnaire.md)
 requires both `year` and `type`; each missing argument gives its own
 informative error. Reviewed and **accepted** by the user 2026-08-29 -
 not an open item.
@@ -558,9 +566,9 @@ explicitly asked for this to be an error**
 (`read_emigration(year = 2010, columns = c(1, 3))` should throw), so
 numeric-index support was removed package-wide rather than kept as a
 quiet exception. Do not reintroduce it. Absent names raise
-[`error_columns_absent()`](https://ipeagit.github.io/censobr/dev/reference/error_columns_absent.md)
+[`error_columns_absent()`](https://ipea.github.io/censobr/dev/reference/error_columns_absent.md)
 (`R/utils.R`) naming the columns and pointing at
-[`data_dictionary()`](https://ipeagit.github.io/censobr/dev/reference/data_dictionary.md).
+[`data_dictionary()`](https://ipea.github.io/censobr/dev/reference/data_dictionary.md).
 
 \[LEARN:process\] **Edit-distance suggestions are useless for coded
 variable names.** I proposed
@@ -574,7 +582,7 @@ data before shipping a did-you-mean.
 \[LEARN:testing\] **Graceful-failure tests are destructive to the cache
 and MUST run last.** `test_zz_graceful_failure.R` calls the real
 exported functions with real years under mocked download failures.
-[`download_file()`](https://ipeagit.github.io/censobr/dev/reference/download_file.md)
+[`download_file()`](https://ipea.github.io/censobr/dev/reference/download_file.md)
 [`unlink()`](https://rdrr.io/r/base/unlink.html)s the target on failure,
 and with `cache = FALSE` that target is a real path in the user’s
 cache - so the file gets deleted. Named `test_zz_` so it runs after the
@@ -587,13 +595,13 @@ test-ordering, not code.**
 \[LEARN:refactor\] **Do not route validation through a shared helper in
 this package.** `checkmate::assert_*()` has no `call` argument, so an
 extra frame permanently changes error attribution from
-[`read_families()`](https://ipeagit.github.io/censobr/dev/reference/read_families.md)
+[`read_families()`](https://ipea.github.io/censobr/dev/reference/read_families.md)
 to the internal helper - verified: 2-frame reports `inner(c(1,2))`,
 3-frame reports `inner(year = year)`. That would degrade ~30 of the most
 common user-facing errors, and **no test would catch it**: every
 `expect_error` here matches message text, never `conditionCall`. Extract
 only code with **no `cli_abort` and no `checkmate`** -
-[`open_censobr_data()`](https://ipeagit.github.io/censobr/dev/reference/open_censobr_data.md)
+[`open_censobr_data()`](https://ipea.github.io/censobr/dev/reference/open_censobr_data.md)
 (`R/utils.R`) is the safe shape: URL + download + open, no validation.
 
 \[LEARN:process\] **Two of my three stated motivations for that refactor
@@ -645,10 +653,10 @@ lookup.
 \[LEARN:api\] **A local reassignment inside a helper function does not
 propagate back to the caller’s variable of the same name - obvious in
 the abstract, easy to miss in a specific call chain.**
-[`merge_household_var()`](https://ipeagit.github.io/censobr/dev/reference/merge_household_var.md)
+[`merge_household_var()`](https://ipea.github.io/censobr/dev/reference/merge_household_var.md)
 first resolved numeric `columns` indices to names internally
 (`columns <- names(df)[columns]`), but
-[`read_population()`](https://ipeagit.github.io/censobr/dev/reference/read_population.md)’s
+[`read_population()`](https://ipea.github.io/censobr/dev/reference/read_population.md)’s
 own `columns` variable was untouched, so its *post-merge*
 `dplyr::select(df, dplyr::all_of(columns))` re-applied the original
 numeric indices against the merged (narrower) result and indexed out of
@@ -681,7 +689,7 @@ parquet. **The trap when fixing it:** the four chunks are save →
 redirect → download → restore, so guarding only the two that *write the
 config* (redirect, restore) is **worse than doing nothing** — the
 redirect is skipped while
-[`read_emigration()`](https://ipeagit.github.io/censobr/dev/reference/read_emigration.md)
+[`read_emigration()`](https://ipea.github.io/censobr/dev/reference/read_emigration.md)
 still runs, dumping the download into the reader’s real cache dir and
 printing their actual cache tree. Guard all four or none.
 
@@ -706,7 +714,7 @@ R session held `curl.dll`) does **not** fail at load:
 `loadNamespace("httr2")` succeeds and only
 [`httr2::req_perform()`](https://httr2.r-lib.org/reference/req_perform.html)
 aborts with *“package ‘curl’ does not have a namespace”*.
-[`download_file()`](https://ipeagit.github.io/censobr/dev/reference/download_file.md)
+[`download_file()`](https://ipea.github.io/censobr/dev/reference/download_file.md)
 catches that in its non-`httr2_http` branch and prints *“Download
 failed. Please check your internet connection and try again.”* — sending
 you after the network instead of the library. When downloads fail
@@ -724,7 +732,7 @@ invariant test fails on day one and forces an availability *decision*
 inside what must stay a transcription-only refactor. (2)
 `R/data_dictionary.R:98`’s `c(1960, 1970, 1980, 1991)` means “pre-2000
 censuses” and equals `dictionary_population` only by coincidence. (3)
-[`read_tracts()`](https://ipeagit.github.io/censobr/dev/reference/read_tracts.md)’s
+[`read_tracts()`](https://ipea.github.io/censobr/dev/reference/read_tracts.md)’s
 per-census dataset lists are a year×dataset matrix of a different shape.
 
 \[LEARN:workflow\] **The year guards are not uniform, so there is
@@ -734,7 +742,7 @@ nothing to unify into a single `check_year()` helper.** Six sites call
 `paste(years, collapse = " ")`; `data_dictionary.R:96-111` has a bespoke
 abort plus a pre-2000 redirect branch. Wrapping them would also add a
 frame under
-[`error_missing_years()`](https://ipeagit.github.io/censobr/dev/reference/error_missing_years.md)’s
+[`error_missing_years()`](https://ipea.github.io/censobr/dev/reference/error_missing_years.md)’s
 `call = rlang::caller_env()`, re-attributing every year error away from
 the public function. Refactor the *lookup*, leave the *guard* alone.
 
@@ -742,3 +750,10 @@ the public function. Refactor the *lookup*, leave the *guard* alone.
 ~line 60, an older release at ~160). A scripted edit anchored on that
 string must target the first occurrence, or it silently lands the bullet
 in a shipped release section.
+
+\[LEARN:lint\] **lintr `object_usage_linter` flags locals used only
+inside cli `{var}` strings as “assigned but may not be used”** -\>
+before deleting one, grep the function for `{var}`; removing `dir_name`
+from
+[`cache_message()`](https://ipea.github.io/censobr/dev/reference/cache_message.md)
+broke downloads with `cache = FALSE` (caught 2026-12-17).

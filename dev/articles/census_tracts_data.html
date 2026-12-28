@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">censobr</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.902</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.0.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -75,7 +75,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Census tract-level data</h1>
             
-            <h4 data-toc-skip class="date">2026-09-07</h4>
+            <h4 data-toc-skip class="date">2026-12-28</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/ipea/censobr/blob/main/vignettes/census_tracts_data.Rmd" class="external-link"><code>vignettes/census_tracts_data.Rmd</code></a></small>
       <div class="d-none name"><code>census_tracts_data.Rmd</code></div>
@@ -101,13 +101,13 @@ sake of convenience, we have gathered all of the files into different
 datasets:</p>
 <table class="table table" style="width: auto !important; ">
 <thead><tr>
-<th style="text-align:left;">
+<th scope="col" style="text-align:left;">
 2000
 </th>
-<th style="text-align:left;">
+<th scope="col" style="text-align:left;">
 2010
 </th>
-<th style="text-align:left;">
+<th scope="col" style="text-align:left;">
 2022
 </th>
 </tr></thead>
@@ -237,17 +237,17 @@ organized as follows:</p>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Reading data cached locally.</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">dom</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">30</span><span class="op">:</span><span class="fl">33</span>,<span class="fl">119</span><span class="op">:</span><span class="fl">121</span>, <span class="fl">526</span><span class="op">:</span><span class="fl">528</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;  [1] "domicilio01_V00001" "domicilio01_V00002" "domicilio01_V00003"</span></span>
-<span><span class="co">#&gt;  [4] "domicilio01_V00004" "domicilio02_V00090" "domicilio02_V00091"</span></span>
-<span><span class="co">#&gt;  [7] "domicilio02_V00092" "domicilio03_V00497" "domicilio03_V00498"</span></span>
-<span><span class="co">#&gt; [10] "domicilio03_V00499"</span></span></code></pre></div>
+<span><span class="co">#&gt;  [1] "CD_SETOR"           "CD_SIT"             "CD_TIPO"           </span></span>
+<span><span class="co">#&gt;  [4] "CD_REGIAO"          "domicilio01_V00063" "domicilio01_V00064"</span></span>
+<span><span class="co">#&gt;  [7] "domicilio01_V00065" "domicilio02_V00470" "domicilio02_V00471"</span></span>
+<span><span class="co">#&gt; [10] "domicilio02_V00472"</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="dictionary-of-variables">Dictionary of variables<a class="anchor" aria-label="anchor" href="#dictionary-of-variables"></a>
 </h3>
 <p>To check the meaning of each variable, users can run the
-<code><a href="../reference/data_dictionary.html">data_dictionary()</a></code>, which will open the file with the
-dictionary of variables in each dataset. The dictionary file is either
-an <code>.html</code>, a <code>.pdf</code> or an <code>.xlsx</code>
+<code><a href="../reference/data_dictionary.html">data_dictionary()</a></code>, which returns the path to the file with
+the dictionary of variables, and opens it in an interactive session. The
+dictionary file is either a <code>.pdf</code> or an <code>.xlsx</code>
 file, depending on the data set and year.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/data_dictionary.html">data_dictionary</a></span><span class="op">(</span></span>
@@ -265,7 +265,7 @@ we’ll be using in this vignette.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/apache/arrow/" class="external-link">arrow</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ipeagit.github.io/geobr/" class="external-link">geobr</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ipea.github.io/geobr/" class="external-link">geobr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span></code></pre></div>
 <p>In these examples below, example we’ll use the city of Belo Horizonte
 for demonstration purposes. So we can start by downloading the the
@@ -274,7 +274,7 @@ the geometries of all census tracts in the state of Minas Gerais (MG),
 and then keep only the ones in the municipality of Belo Horizonte. We’ll
 also download the municipality borders of BH.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">muni_bh</span> <span class="op">&lt;-</span> <span class="fu">geobr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/geobr/man/read_municipality.html" class="external-link">read_municipality</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">muni_bh</span> <span class="op">&lt;-</span> <span class="fu">geobr</span><span class="fu">::</span><span class="fu"><a href="https://ipea.github.io/geobr/reference/read_municipality.html" class="external-link">read_municipality</a></span><span class="op">(</span></span>
 <span>  code_muni <span class="op">=</span> <span class="st">'MG'</span>, </span>
 <span>  year <span class="op">=</span> <span class="fl">2010</span>, </span>
 <span>  showProgress <span class="op">=</span> <span class="cn">FALSE</span></span>
@@ -282,7 +282,7 @@ also download the municipality borders of BH.</p>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">name_muni</span> <span class="op">==</span> <span class="st">"Belo Horizonte"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Using year/date 2010</span></span>
 <span><span class="co">#&gt; duckdb keeps downloaded extensions and secrets in a temporary directory:</span></span>
-<span><span class="co">#&gt; <span style="color: #0000BB;">ℹ</span> /tmp/RtmpAZ9YTg/duckdb</span></span>
+<span><span class="co">#&gt; <span style="color: #0000BB;">ℹ</span> /tmp/RtmpegWgdd/duckdb</span></span>
 <span><span class="co">#&gt; This is removed when the R session ends.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">•</span> Extensions are re-downloaded each session.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">•</span> Secrets are lost.</span></span>
@@ -290,7 +290,7 @@ also download the municipality borders of BH.</p>
 <span><span class="co">#&gt; <span style="color: #0000BB;">ℹ</span> Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).</span></span>
 <span><span class="co">#&gt; <span style="color: #0000BB;">ℹ</span> See ?duckdb_storage for details and alternatives.</span></span>
 <span></span>
-<span><span class="va">tracts_sf</span> <span class="op">&lt;-</span> <span class="fu">geobr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/geobr/man/read_census_tract.html" class="external-link">read_census_tract</a></span><span class="op">(</span></span>
+<span><span class="va">tracts_sf</span> <span class="op">&lt;-</span> <span class="fu">geobr</span><span class="fu">::</span><span class="fu"><a href="https://ipea.github.io/geobr/reference/read_census_tract.html" class="external-link">read_census_tract</a></span><span class="op">(</span></span>
 <span>  code_tract <span class="op">=</span> <span class="st">"MG"</span>,</span>
 <span>  simplified <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  year <span class="op">=</span> <span class="fl">2010</span>,</span>
@@ -335,7 +335,7 @@ variables
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 4</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># Groups:   code_tract [6]</span></span></span>
 <span><span class="co">#&gt;   code_tract total_households trees trees_prop</span></span>
-<span><span class="co">#&gt;        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt;        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    3.11<span style="color: #949494;">e</span>14              222   222      1    </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    3.11<span style="color: #949494;">e</span>14              158   158      1    </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>    3.11<span style="color: #949494;">e</span>14              294   294      1    </span></span>
@@ -401,7 +401,7 @@ per capita of all census tracts in Brazil.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">tracts_df</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 4</span></span></span>
 <span><span class="co">#&gt;   code_tract  V002   V003 income_pc</span></span>
-<span><span class="co">#&gt;        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt;        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    1.10<span style="color: #949494;">e</span>14   956 <span style="text-decoration: underline;">522</span>231      546.</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    1.10<span style="color: #949494;">e</span>14   859 <span style="text-decoration: underline;">406</span>191      473.</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>    1.10<span style="color: #949494;">e</span>14   661 <span style="text-decoration: underline;">241</span>587      365.</span></span>

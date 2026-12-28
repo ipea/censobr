@@ -19,7 +19,8 @@ read_tracts(
 
 - year:
 
-  Numeric. Year of reference in the format `yyyy`.
+  Numeric. Year of reference in the format `yyyy`. Available years:
+  2000, 2010, 2022.
 
 - dataset:
 

@@ -3,7 +3,7 @@
 only needs to run this function once. This set directory is persistent across
 R sessions."><meta property="og:description" content="Set custom directory for caching files from the censobr package. The user
 only needs to run this function once. This set directory is persistent across
-R sessions."><meta property="og:image" content="https://ipeagit.github.io/censobr/logo.png"><meta name="robots" content="noindex"></head><body>
+R sessions."><meta property="og:image" content="https://ipea.github.io/censobr/logo.png"><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -11,7 +11,7 @@ R sessions."><meta property="og:image" content="https://ipeagit.github.io/censob
 
     <a class="navbar-brand me-2" href="../index.html">censobr</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.902</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.0.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,8 +66,8 @@ R sessions.</p>
 
 
 <dl><dt id="arg-path">path<a class="anchor" aria-label="anchor" href="#arg-path"></a></dt>
-<dd><p>String. The path to an existing directory. It defaults to
-<code>path = NULL</code>, to use the default directory</p></dd>
+<dd><p>String. The path to an existing directory. Use <code>path = NULL</code> to
+go back to the default directory.</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
@@ -77,7 +77,15 @@ messages. Defaults to <code>TRUE</code>.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A message pointing to the directory where censobr files are cached.</p>
+    <p>The path to the cache directory, invisibly. Called for its side
+effect of recording that path for future sessions.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>If you import the 2022 controlled-access microdata with <code><a href="import_microdata22.html">import_microdata22()</a></code>,
+do not set the cache directory inside a cloud-synced or shared folder (e.g.
+Dropbox, OneDrive, Google Drive or a network drive): IBGE's terms of use do not
+allow these data to be kept where others can reach them.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -89,13 +97,20 @@ messages. Defaults to <code>TRUE</code>.</p></dd>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># keep the current setting, to restore it at the end</span></span></span>
+<span class="r-in"><span><span class="va">old_dir</span> <span class="op">&lt;-</span> <span class="fu"><a href="get_censobr_cache_dir.html">get_censobr_cache_dir</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Set custom cache directory</span></span></span>
 <span class="r-in"><span><span class="va">tempd</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">set_censobr_cache_dir</span><span class="op">(</span>path <span class="op">=</span> <span class="va">tempd</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> censobr files will be cached at <span style="color: #0000BB;">/tmp/RtmphGq7h5</span>.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> censobr files will be cached at <span style="color: #0000BB;">/tmp/RtmpGUNtgV</span>.</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># back to default path</span></span></span>
+<span class="r-in"><span><span class="co"># back to the default path</span></span></span>
 <span class="r-in"><span><span class="fu">set_censobr_cache_dir</span><span class="op">(</span>path <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> censobr files will be cached at <span style="color: #0000BB;">/home/runner/.cache/R/censobr</span>.</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># restore the previous setting</span></span></span>
+<span class="r-in"><span><span class="fu">set_censobr_cache_dir</span><span class="op">(</span>path <span class="op">=</span> <span class="va">old_dir</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> censobr files will be cached at <span style="color: #0000BB;">/home/runner/.cache/R/censobr</span>.</span>
 </code></pre></div>
     </div>

@@ -13,7 +13,8 @@ questionnaire(year, type, showProgress = TRUE, cache = TRUE, verbose = TRUE)
 
 - year:
 
-  Numeric. Year of reference in the format `yyyy`.
+  Numeric. Year of reference in the format `yyyy`. Available years:
+  1960, 1970, 1980, 1991, 2000, 2010, 2022.
 
 - type:
 
@@ -47,6 +48,12 @@ Returns the path to the downloaded file. When `verbose = TRUE` and the
 session is interactive, the file is also opened and the path is returned
 invisibly.
 
+## See also
+
+Other Census documentation:
+[`data_dictionary()`](https://ipea.github.io/censobr/dev/reference/data_dictionary.md),
+[`interview_manual()`](https://ipea.github.io/censobr/dev/reference/interview_manual.md)
+
 ## Examples
 
 ``` r
@@ -55,5 +62,5 @@ library(censobr)
 # Open questionnaire on browser
 questionnaire(year = 2010, type = 'long', showProgress = FALSE)
 #> ℹ Downloading data and storing it locally for future use.
-#> /home/runner/.cache/R/censobr/data_release_v0.6.0/2010_questionnaire_long.pdf
+#> /home/runner/.cache/R/censobr/data_release_v1.0.0/2010_questionnaire_long.pdf
 ```

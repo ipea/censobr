@@ -8,8 +8,8 @@ The width and the decimal places give the type:
 DEC &amp;gt; 0 becomes float64(). There are only seven such variables. The
 sample weights carry 13 decimal places and the income variables carry 9
 digits plus 2 decimals, so neither fits in a 32 bit float.
-DEC == 0 becomes an integer sized by INT: int8() up to 2 digits,
-int16() up to 4, int32() up to 9 and int64() for the 10 digit codes.
+DEC == 0 becomes an integer sized by INT: up to 4, int32() up to 9
+and int64() for the 10 digit codes.
 The "area de ponderacao" is one of the latter: from state 22 onwards it is
 above 2147483647 and overflows a 32 bit integer.
 F0101 and M0101 are the exception and become string(): they carry a
@@ -38,8 +38,8 @@ The width and the decimal places give the type:
 DEC &amp;gt; 0 becomes float64(). There are only seven such variables. The
 sample weights carry 13 decimal places and the income variables carry 9
 digits plus 2 decimals, so neither fits in a 32 bit float.
-DEC == 0 becomes an integer sized by INT: int8() up to 2 digits,
-int16() up to 4, int32() up to 9 and int64() for the 10 digit codes.
+DEC == 0 becomes an integer sized by INT: up to 4, int32() up to 9
+and int64() for the 10 digit codes.
 The "area de ponderacao" is one of the latter: from state 22 onwards it is
 above 2147483647 and overflows a 32 bit integer.
 F0101 and M0101 are the exception and become string(): they carry a
@@ -59,7 +59,7 @@ only the first block of the first file and therefore mistypes the variables
 that happen to be blank in it.
 These are functions, and not stored objects, because an arrow::schema() is
 an external pointer: an object created when the package is built would be
-restored as a null pointer when the package is loaded.'><meta property="og:image" content="https://ipeagit.github.io/censobr/logo.png"><meta name="robots" content="noindex"></head><body>
+restored as a null pointer when the package is loaded.'><meta property="og:image" content="https://ipea.github.io/censobr/logo.png"><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -67,7 +67,7 @@ restored as a null pointer when the package is loaded.'><meta property="og:image
 
     <a class="navbar-brand me-2" href="../index.html">censobr</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.902</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.0.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -115,8 +115,8 @@ Microdados CD2022 - acesso Controlado.xlsx"), which declares the width
 <p>The width and the decimal places give the type:</p><ul><li><p><code>DEC &gt; 0</code> becomes <code>float64()</code>. There are only seven such variables. The
 sample weights carry 13 decimal places and the income variables carry 9
 digits plus 2 decimals, so neither fits in a 32 bit float.</p></li>
-<li><p><code>DEC == 0</code> becomes an integer sized by <code>INT</code>: <code>int8()</code> up to 2 digits,
-<code>int16()</code> up to 4, <code>int32()</code> up to 9 and <code>int64()</code> for the 10 digit codes.
+<li><p><code>DEC == 0</code> becomes an integer sized by <code>INT</code>: up to 4, <code>int32()</code> up to 9
+and <code>int64()</code> for the 10 digit codes.
 The "area de ponderacao" is one of the latter: from state 22 onwards it is
 above 2147483647 and overflows a 32 bit integer.</p></li>
 <li><p><code>F0101</code> and <code>M0101</code> are the exception and become <code>string()</code>: they carry a
