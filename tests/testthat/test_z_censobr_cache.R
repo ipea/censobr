@@ -44,7 +44,7 @@ test_that("censobr_cache", {
   )
 
   # cache dir is created even when cache = FALSE (regression: fresh-install failure)
-  # the cache dir was just deleted above, so this exercises the empty-cache path
+  # the release dir was just deleted above, so this exercises the empty-cache path
   testthat::expect_null( download_file(file_url = "http://127.0.0.1:1/x.parquet",
                                        showProgress = FALSE,
                                        cache = FALSE,

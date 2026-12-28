@@ -14,6 +14,10 @@ messages. Defaults to \code{TRUE}.}
 The paths deleted, invisibly.
 }
 \description{
+Called after a download or an import has succeeded, never before: a failure
+must not leave the user with neither the old files nor the new ones.
+}
+\details{
 Wraps \code{\link[=delete_old_cache_dirs]{delete_old_cache_dirs()}} so that the check runs only the first time a
 versioned cache directory is resolved in a session. The cache directory
 already checked is recorded, rather than a flag, so that a user who switches

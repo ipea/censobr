@@ -25,10 +25,15 @@ decisions that merely happen to both read `v0.6.0` today.
 looks like an inconsistency but is correct — documentation is not re-released per data version.
 Do not "unify" it with the pin.
 
-[LEARN:cache] `censobr_cache()` deliberately lists files recursively from the cache **root**, not
-from the versioned subdirectory — the versioning line at `R/cache.R:162` is commented out on
-purpose. This lets users see and delete files left behind by *older* data releases. Uncommenting
-it would hide exactly the files users most need to clean up.
+[LEARN:cache] `censobr_cache()` deliberately lists the files of **all** data releases, not only the
+current one, so that users can see and delete files left behind by *older* releases. Since 2026-12-27 it
+lists and deletes only censobr's own files (`cache_files()` in `R/cache.R`), because the cache can be any
+folder the user chose. v0.3.0 to v0.5.0 saved files directly in a chosen folder, with no `data_release_*`
+folder: they are recognised by exact name.
+
+[LEARN:check] Examples and vignettes do not use the test sandbox of `tests/testthat/setup.R`. With
+`NOT_CRAN=true` they run on the real cache, and one example deletes the 2010 mortality file. Run
+`devtools::check()` with `R_USER_CACHE_DIR` and `R_USER_CONFIG_DIR` set to temporary folders.
 
 [LEARN:arrow] `read_*()` returning an arrow `Dataset` (`as_data_frame = FALSE`) is the package's
 core promise, not a default worth tuning. Never change it, and never introduce a step that

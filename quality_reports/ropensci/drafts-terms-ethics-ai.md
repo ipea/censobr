@@ -93,7 +93,7 @@ merges the per-state files.
 - Independent of IBGE's answer, add to the docs of `import_microdata22()` and `set_censobr_cache_dir()`:
   - a warning that the cache directory must not be in a cloud-synced or shared folder (Dropbox,
     OneDrive, Google Drive, network shares) while it holds controlled-access data;
-  - how to delete the data: `censobr_cache(delete_file = "controlado")`.
+  - how to delete the data: by the exact names of the files, as the vignette `microdata_2022` shows.
   - New plan row **B8**.
 
 ---

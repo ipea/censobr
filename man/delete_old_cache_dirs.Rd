@@ -19,10 +19,11 @@ The cache directory is versioned by data release
 files of the previous one behind. This deletes them.
 }
 \details{
-Only directories named \verb{data_release_*} are considered, and the current
-release is matched by equality rather than by pattern: the cache directory
-can be any directory the user chose with \code{\link[=set_censobr_cache_dir]{set_censobr_cache_dir()}}, so
-anything else living there is none of the package's business.
+Only directories named \verb{data_release_v<x.y.z>} are considered: the cache
+directory can be any directory the user chose with \code{\link[=set_censobr_cache_dir]{set_censobr_cache_dir()}},
+so anything else living there is none of the package's business. Versions are
+compared as numbers, and only those older than the current one are deleted. A
+newer one can be there because another project uses a newer censobr.
 
 Microdata imported with \code{import_microdata22()} are never deleted.
 They come from a zip file IBGE distributes under controlled access, so
