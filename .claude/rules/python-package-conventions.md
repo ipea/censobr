@@ -24,6 +24,11 @@ Rscript python-package/helpers/export_from_r.R --check   # compare only, as in C
 ## Rules
 
 - A function without Python code is listed in `PARITY.md` with the reason. A test checks it both ways.
+- `output` (`"duckdb"`, `"polars"`, `"arrow"`, `"pandas"`) replaces `as_data_frame` of R, on purpose. It is set
+  under `renamed` in `python_side.yml`. `"arrow"` is a pyarrow Dataset (`_arrow.py`), and a Table only with
+  `add_labels`. With the household merge, the Dataset is in memory, because pyarrow has no lazy merge.
+- `output="polars"` reads the files with polars (`_polars.py`). Never use `relation.pl(lazy=True)`: joining two
+  results fails and can block DuckDB's connection.
 - `path` and `zip_path` are never in `declared_by_user`: turning a left-out `path` into `None` would silently
   reset the user's cache folder.
 - Results use DuckDB's default connection. Results opened on separate cursors cannot be joined with

@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from importlib import import_module
 from pathlib import Path
 from typing import NamedTuple
 
+from . import _arrow, _polars
 from ._cache import CONTROLLED, cache_dir, release_dir
 from ._checks import check_available, check_bool, check_text, check_texts, check_year
 from ._download import download_file
@@ -15,6 +17,9 @@ from ._open import open_parquet, open_sql, quote_name, quote_text, reading
 from ._registry import labels, registry
 
 LANGUAGES = ("pt",)
+OUTPUTS = ("duckdb", "polars", "arrow", "pandas")
+#: Packages that are not installed with censobr
+OPTIONAL = {"polars": "polars", "arrow": "pyarrow"}
 
 #: Columns that identify a household, as (main table, household table). A
 #: household number is only unique within a municipality, except in 2022.
@@ -93,14 +98,35 @@ def _source(file: Path) -> str:
     return f"read_parquet({quote_text(file.as_posix())})"
 
 
-def _result(sql: str, files: list[Path], as_data_frame: bool, verbose: bool):
+def _check_output(output) -> None:
+    check_text("output", output)
+    if output not in OUTPUTS:
+        options = ", ".join(f'"{option}"' for option in OUTPUTS)
+        raise ValueError(f"`output` must be one of {options}, not {output!r}.")
+    if output in OPTIONAL:
+        try:
+            import_module(OPTIONAL[output])
+        except ImportError:
+            raise ImportError(
+                f'`output="{output}"` needs the {OPTIONAL[output]} package. '
+                f'Install it with `pip install "censobr[{output}]"`.'
+            ) from None
+
+
+def _say_controlled(files: list[Path], verbose: bool) -> None:
     if verbose and any(CONTROLLED in file.name for file in files):
         inform("info", "controlled_data")
+
+
+def _result(sql: str, files: list[Path], output: str):
+    """A DuckDB relation, a pyarrow table or a pandas data frame."""
     relation = open_sql(sql, files)
-    if not as_data_frame:
+    if output == "duckdb":
         return relation
     with reading(files):
-        data = relation.df()
+        data = relation.to_arrow_table() if output == "arrow" else relation.df()
+    if output == "arrow":
+        return data
     # DuckDB returns ordered categories, but most of them have no order
     for name, kind in data.dtypes.items():
         if kind == "category":
@@ -113,7 +139,7 @@ def _read_microdata(
     year,
     columns,
     add_labels,
-    as_data_frame,
+    output,
     showProgress,
     cache,
     verbose,
@@ -124,7 +150,7 @@ def _read_microdata(
     columns = check_texts("columns", columns)
     if columns == []:
         raise ValueError("`columns` is empty. Use `None` to read all columns.")
-    check_bool("as_data_frame", as_data_frame)
+    _check_output(output)
     check_bool("showProgress", showProgress)
     check_bool("cache", cache)
     check_bool("verbose", verbose)
@@ -150,6 +176,7 @@ def _read_microdata(
     household_columns: list[str] = []
     files = [main]
     sources = f"{_source(main)} AS main"
+    keys: list[tuple[str, str]] = []
     if merge_households:
         if verbose and dataset == "population":
             inform("info", "merging")
@@ -176,19 +203,38 @@ def _read_microdata(
     codes = labels(dataset, year) if add_labels else {}
     household_codes = labels("households", year) if add_labels else {}
     in_households = set(household_columns)
-    selected = []
-    for name in names:
-        if name in in_households:
-            sql = column_sql("households", name, household_codes, as_data_frame)
-        else:
-            sql = column_sql("main", name, codes, as_data_frame)
-        selected.append(sql)
 
     if year == 1960:
         warn(Census1960Warning, "warning_1960")
-    return _result(
-        f"SELECT {', '.join(selected)} FROM {sources}", files, as_data_frame, verbose
-    )
+    _say_controlled(files, verbose)
+
+    if output == "polars":
+        data = _polars.scan(main)
+        if merge_households:
+            wanted = [name for name in names if name in in_households]
+            data = _polars.add_households(data, households, keys, wanted)
+        return _polars.select(
+            data,
+            {
+                name: (household_codes if name in in_households else codes).get(name)
+                for name in names
+            },
+        )
+
+    if output == "arrow" and add_labels is None and not merge_households:
+        return _arrow.scan(main, columns=None if columns is None else names)
+
+    selected = []
+    for name in names:
+        table, labelled = "main", codes
+        if name in in_households:
+            table, labelled = "households", household_codes
+        selected.append(column_sql(table, name, labelled, output != "duckdb"))
+    data = _result(f"SELECT {', '.join(selected)} FROM {sources}", files, output)
+    if output == "arrow" and add_labels is None:
+        # pyarrow has no lazy merge, so these data are in memory
+        return _arrow.in_memory(data)
+    return data
 
 
 def read_population(**arguments):
@@ -211,9 +257,9 @@ def read_emigration(**arguments):
     return _read_microdata("emigration", **arguments)
 
 
-def read_tracts(year, dataset, as_data_frame, showProgress, cache, verbose):
+def read_tracts(year, dataset, output, showProgress, cache, verbose):
     year = check_year(year)
-    check_bool("as_data_frame", as_data_frame)
+    _check_output(output)
     check_bool("showProgress", showProgress)
     check_bool("cache", cache)
     check_bool("verbose", verbose)
@@ -232,4 +278,7 @@ def read_tracts(year, dataset, as_data_frame, showProgress, cache, verbose):
 
     how = Download(showProgress, cache, verbose)
     file = _download(_file_name(year, f"tracts_{dataset.lower()}"), how)
-    return _result(f"SELECT * FROM {_source(file)}", [file], as_data_frame, verbose)
+    if output in ("polars", "arrow"):
+        open_parquet(file)  # says if the file is corrupted
+        return (_polars if output == "polars" else _arrow).scan(file)
+    return _result(f"SELECT * FROM {_source(file)}", [file], output)

@@ -92,3 +92,27 @@ In progress: phase 0.
   Errors give the column and line only, never the values. A test found that DuckDB's own error shows a whole record.
 - Not tested: the real IBGE zip.
 - R finding: the DOI link of the Paper badge in `README.md` ends in `006x`; the DOI ends in `006`.
+
+## Phase 5 (2026-12-25)
+
+- Built: `vignettes/articles/python.qmd`, Python menu, `python-article.yaml` (own file instead of a job in
+  `python-parity.yaml`, so that a weekly run does not repeat the R comparison), Quarto in `pkgdown.yaml`.
+- `test_article.py` runs every Python block and compares the numbers with R.
+- Corrected: the first example of missing labels used `M0703`, which marks imputed values and has none missing. It
+  now uses `V0207`, where pandas would lose 23,863 deaths.
+- Left for the first PyPI version: badges and a Python section in the root `README.md`.
+- Not done yet: the page is not online and no workflow has run, because nothing was pushed.
+
+## `output` replaces `as_data_frame` in Python (2026-12-27)
+
+- Asked by the maintainer: `output` is `"duckdb"` (default), `"polars"` or `"pandas"`. R keeps `as_data_frame`.
+  Precedent: `output` in geobr, in both languages.
+- Chosen here: `"polars"` gives a `LazyFrame`, not a `DataFrame`, so it also works with data larger than memory.
+- `relation.pl(lazy=True)` was rejected. With polars 2.2, joining two results fails and leaves DuckDB's connection
+  blocked. `_polars.py` reads the files with polars, so pyarrow is no longer needed.
+- `r_parity` now also compares every polars result with R. It caught a mistake in the polars merge.
+- Then `output="arrow"` was asked for. It is a pyarrow Table, in memory, as in geocodebr and geobr: a pyarrow Dataset
+  cannot hold the labels and the household merge. Labels are dictionary columns. Optional: `censobr[arrow]`.
+- Corrected by the maintainer: `output="arrow"` gives a Table only when labels are asked for, and a Dataset otherwise.
+  `columns` is kept lazy with `Dataset.replace_schema()`. The household merge gives a Dataset in memory, because
+  pyarrow has no lazy merge.

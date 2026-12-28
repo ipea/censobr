@@ -13,6 +13,11 @@ from pathlib import Path
 
 import duckdb
 import made_up
+import pandas
+import polars
+import pyarrow
+import pyarrow.dataset
+import pyarrow.parquet
 import pytest
 import yaml
 
@@ -195,6 +200,14 @@ def _as_python(text):
     return _flat(text)
 
 
+def _in_python(arguments):
+    """`as_data_frame` is `output` in Python."""
+    arguments = dict(arguments)
+    if arguments.pop("as_data_frame", False):
+        arguments["output"] = "pandas"
+    return arguments
+
+
 @pytest.mark.parametrize("call", CALLS)
 def test_same_as_r(call, folders, r_answers, capsys, monkeypatch, new_duckdb):
     folder, function, arguments = CALLS[call]
@@ -206,7 +219,7 @@ def test_same_as_r(call, folders, r_answers, capsys, monkeypatch, new_duckdb):
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         try:
-            result = getattr(censobr, function)(**arguments)
+            result = getattr(censobr, function)(**_in_python(arguments))
         except (ValueError, TypeError) as raised:
             error = str(raised)
 
@@ -233,11 +246,41 @@ def test_same_as_r(call, folders, r_answers, capsys, monkeypatch, new_duckdb):
     _assert_same_data(result, folders / "out" / f"{call}.parquet")
 
 
+@pytest.mark.parametrize("output", ["polars", "arrow"])
+@pytest.mark.parametrize(
+    "call", [c for c, (_, function, _) in CALLS.items() if function.startswith("read_")]
+)
+def test_other_outputs_same_as_r(call, output, folders, r_answers, monkeypatch, new_duckdb):
+    if "error" in r_answers[call]:
+        pytest.skip("an error in R, compared above")
+    folder, function, arguments = CALLS[call]
+    monkeypatch.setattr(
+        _cache, "cache_dir", lambda: folders / IN_PYTHON.get(folder, folder)
+    )
+    arguments = _in_python(arguments) | {"output": output, "verbose": False}
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        result = getattr(censobr, function)(**arguments)
+    if output == "arrow":
+        labelled = arguments.get("add_labels") is not None
+        assert isinstance(result, pyarrow.Table) == labelled
+        result = result if labelled else result.to_table()
+    _assert_same_data(result, folders / "out" / f"{call}.parquet")
+
+
 def _assert_same_data(result, file):
     with duckdb.connect() as connection:
-        if isinstance(result, duckdb.DuckDBPyRelation):
+        if not isinstance(result, pandas.DataFrame):
             python_file = file.with_suffix(".python")
-            result.write_parquet(python_file.as_posix())
+            if isinstance(result, polars.LazyFrame):
+                # an Enum is text in R
+                enums = [c for c, t in result.collect_schema().items() if t == polars.Enum]
+                result = result.with_columns(polars.col(enums).cast(polars.String))
+                result.collect().write_parquet(python_file)
+            elif isinstance(result, pyarrow.Table):
+                pyarrow.parquet.write_table(result, python_file)
+            else:
+                result.write_parquet(python_file.as_posix())
             source = f"read_parquet({quote_text(python_file.as_posix())})"
         else:
             # a pandas category is text in R

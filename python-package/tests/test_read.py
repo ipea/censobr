@@ -1,13 +1,17 @@
+import sys
 import warnings
 from pathlib import Path
 
 import duckdb
 import made_up
 import pandas
+import polars
+import pyarrow
+import pyarrow.dataset
 import pytest
 
 import censobr
-from censobr import _cache, _open, _read
+from censobr import _cache, _open, _polars, _read
 from censobr._labels import label_sql
 from censobr._registry import labels, registry
 
@@ -60,7 +64,7 @@ def test_columns(data):
 
 def test_data_frame(data):
     data("2010_mortality")
-    df = censobr.read_mortality(2010, add_labels="pt", as_data_frame=True, **QUIET)
+    df = censobr.read_mortality(2010, add_labels="pt", output="pandas", **QUIET)
     assert isinstance(df, pandas.DataFrame)
     assert len(df) == made_up.MAIN_ROWS
     sex = df["V0704"].cat
@@ -68,6 +72,96 @@ def test_data_frame(data):
     assert not sex.ordered
     lazy = censobr.read_mortality(2010, add_labels="pt", **QUIET).df()
     assert df["V0704"].astype(object).equals(lazy["V0704"].astype(object))
+
+
+def test_polars(data):
+    data("2010_mortality")
+    lazy = censobr.read_mortality(2010, add_labels="pt", output="polars", **QUIET)
+    assert isinstance(lazy, polars.LazyFrame)
+    sex = list(labels("mortality", 2010)["V0704"].values())
+    assert lazy.collect_schema()["V0704"] == polars.Enum(sex)
+    df = lazy.collect()
+    assert df.height == made_up.MAIN_ROWS
+    expected = censobr.read_mortality(2010, add_labels="pt", output="pandas", **QUIET)
+    assert df["V0704"].null_count() == expected["V0704"].isna().sum() > 0
+    # sorted in the order of the codes, not of the alphabet
+    assert df["V0704"].drop_nulls().unique().sort().to_list() == sex
+
+
+def test_arrow_with_labels(data):
+    data("2010_mortality")
+    table = censobr.read_mortality(2010, add_labels="pt", output="arrow", **QUIET)
+    assert isinstance(table, pyarrow.Table)
+    assert table.num_rows == made_up.MAIN_ROWS
+    sex = table.column("V0704")
+    assert pyarrow.types.is_dictionary(sex.type)
+    assert not sex.type.ordered
+    codes = labels("mortality", 2010)["V0704"].values()
+    assert set(sex.to_pylist()) == {*codes, None}
+    # also when none of the columns has labels
+    table = censobr.read_mortality(
+        2010, columns="V0300", add_labels="pt", output="arrow", **QUIET
+    )
+    assert isinstance(table, pyarrow.Table)
+
+
+def test_arrow_without_labels(data):
+    data("2010_mortality", "2010_households", "2010_tracts_basico")
+    how = {"output": "arrow", **QUIET}
+    on_disk = pyarrow.dataset.FileSystemDataset
+    everything = censobr.read_mortality(2010, **how)
+    assert isinstance(everything, on_disk)
+    assert everything.schema.names == list(made_up.real_columns()["2010_mortality"])
+    two = censobr.read_mortality(2010, columns=["V0704", "V0300", "V0704"], **how)
+    assert isinstance(two, on_disk)
+    assert two.schema.names == ["V0704", "V0300"]
+    assert two.to_table().equals(everything.to_table(columns=["V0704", "V0300"]))
+    assert isinstance(censobr.read_tracts(2010, "Basico", **how), on_disk)
+    # DuckDB reads it by the name of the variable
+    assert duckdb.sql("SELECT count(*) FROM two").fetchall() == [(made_up.MAIN_ROWS,)]
+
+    merged = censobr.read_mortality(
+        2010, columns=["V0704", "V0201"], merge_households=True, **how
+    )
+    assert isinstance(merged, pyarrow.dataset.Dataset)
+    assert merged.schema.names == ["V0704", "V0201"]
+    assert merged.count_rows() == made_up.MAIN_ROWS
+
+
+def test_polars_results_can_be_joined(data):
+    data("2010_mortality", "2010_households")
+    how = {"output": "polars", **QUIET}
+    m = censobr.read_mortality(2010, columns=["V0300", "V0704"], **how)
+    h = censobr.read_households(2010, columns=["V0300", "V0201"], **how)
+    # a query of DuckDB that the user has not read yet does not matter
+    duckdb.execute("SELECT * FROM range(1000000)")
+    duckdb.fetchone()
+    for _ in range(5):
+        assert m.join(h, on="V0300").collect().height > 0
+    assert len(duckdb.fetchall()) == 999_999
+
+
+def test_polars_in_a_folder_with_brackets(tmp_path, monkeypatch):
+    file = made_up.write(tmp_path / "a[1]", "2010_mortality")
+    assert _polars.scan(file).select(polars.len()).collect().item() == made_up.MAIN_ROWS
+
+
+def test_output(data, monkeypatch):
+    for read in (
+        lambda output: censobr.read_mortality(2010, output=output),
+        lambda output: censobr.read_tracts(2010, "Basico", output=output),
+    ):
+        with pytest.raises(ValueError, match='one of "duckdb", "polars", "arrow"'):
+            read("dplyr")
+        with pytest.raises(TypeError, match="`output` must be a text"):
+            read(True)
+        with monkeypatch.context() as patch:
+            # as if they were not installed. Nothing is downloaded
+            patch.setitem(sys.modules, "polars", None)
+            patch.setitem(sys.modules, "pyarrow", None)
+            for output in ("polars", "arrow"):
+                with pytest.raises(ImportError, match=rf"censobr\[{output}\]"):
+                    read(output)
 
 
 def test_labels_in_sql():
@@ -102,13 +196,15 @@ def test_merge(data, year):
         # one row for each person, also without a household
         assert len(merged.fetchall()) == made_up.MAIN_ROWS
         assert merged.columns == [*main_keys, *only_there]
+        lazy = _merged(year, [*main_keys, *only_there], output="polars")
+        assert lazy.collect().shape == (made_up.MAIN_ROWS, len(merged.columns))
 
 
-def _merged(year, columns):
+def _merged(year, columns, **arguments):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         return censobr.read_population(
-            year, columns=columns, merge_households=True, **QUIET
+            year, columns=columns, merge_households=True, **arguments, **QUIET
         )
 
 
@@ -137,6 +233,8 @@ def test_tracts(data, year):
         censobr.read_tracts(year)
     with pytest.raises(ValueError, match="currently available: Basico, Domicilio"):
         censobr.read_tracts(year, "x")
+    lazy = censobr.read_tracts(year, "Basico", output="polars", **QUIET)
+    assert lazy.collect_schema().names() == tracts.columns
 
 
 def test_errors_come_before_the_download(data):
@@ -202,24 +300,26 @@ def test_controlled_file_of_an_older_release(data, cached):
     assert old.as_posix() in str(w[0].message)
 
 
-def test_corrupted_household_file(data):
+@pytest.mark.parametrize("output", _read.OUTPUTS)
+def test_corrupted_household_file(data, output):
     data("2010_population", "2010_households")
     good, bad = sorted(_cache.release_dir().iterdir(), reverse=True)
     bad.write_bytes(bad.read_bytes()[:3000])
     with pytest.raises(censobr.CensobrCorruptedFileError):
         censobr.read_population(
-            2010, columns="V0601", merge_households=True, **QUIET
+            2010, columns="V0601", merge_households=True, output=output, **QUIET
         )
     assert good.exists()
     assert not bad.exists()
 
 
-def test_unread_result_and_data_frame(data):
+@pytest.mark.parametrize("output", ["arrow", "pandas"])
+def test_unread_result(data, output):
     data("2010_mortality")
     duckdb.execute("SELECT * FROM range(1000000)")
     duckdb.fetchone()
     with pytest.raises(RuntimeError, match="read its remaining rows"):
-        censobr.read_mortality(2010, as_data_frame=True, **QUIET)
+        censobr.read_mortality(2010, add_labels="pt", output=output, **QUIET)
     duckdb.fetchall()
 
 

@@ -17,7 +17,7 @@ HERE = Path(__file__).parent
 
 def test_emigration_with_households():
     # rows and people counted in R with the data release v1.0.0
-    df = censobr.read_emigration(2010, add_labels="pt", as_data_frame=True)
+    df = censobr.read_emigration(2010, add_labels="pt", output="pandas")
     assert len(df) == 53777
     assert set(df["V0303"].dropna()) == {"Masculino", "Feminino"}
 

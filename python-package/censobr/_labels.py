@@ -10,8 +10,8 @@ def label_sql(column: str, codes: dict[int | str, str], categories: bool) -> str
     """A `CASE` expression with the label of each code.
 
     `column` is SQL already. A code without a label becomes `NULL`, as in R. With
-    `categories`, the result is an ENUM, which becomes a pandas category and
-    takes far less memory than text.
+    `categories`, the result is an ENUM, which becomes a pandas category or an
+    Arrow dictionary, and takes far less memory than text.
     """
     whens = " ".join(
         f"WHEN {code} THEN {quote_text(label)}"

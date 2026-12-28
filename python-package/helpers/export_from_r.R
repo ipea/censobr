@@ -444,6 +444,15 @@ py_default <- function(value, fun, arg) {
        "Add it to py_default().")
 }
 
+# Some arguments have another name and default in Python
+renamed_used <- character()
+py_name <- function(arg) {
+  new <- side$renamed[[arg]]
+  if (is.null(new)) return(arg)
+  renamed_used <<- union(renamed_used, arg)
+  new$name
+}
+
 write_function <- function(fun) {
   page <- file.path(r_dir, "man", paste0(fun, ".Rd"))
   if (!is.function(r_env[[fun]]) || !file.exists(page)) {
@@ -461,8 +470,14 @@ write_function <- function(fun) {
   fm <- formals(r_env[[fun]])
   no_default <- vapply(fm, function(a) is.name(a) && !nzchar(as.character(a)), NA)
 
+  py_names <- vapply(names(fm), py_name, "")
+  default_of <- function(arg) {
+    if (arg %in% names(side$renamed)) side$renamed[[arg]]$default
+    else eval(fm[[arg]], baseenv())
+  }
+
   type_of <- function(arg) {
-    t <- side$types[[arg]]
+    t <- side$types[[py_names[[arg]]]]
     if (is.null(t)) {
       fail("`", arg, "`, an argument of ", fun, "(), has no Python type. ",
            "Add it under `types` in python_side.yml.")
@@ -475,8 +490,8 @@ write_function <- function(fun) {
   }
 
   signature <- vapply(names(fm), function(a) {
-    paste0("    ", a, ": ", type_of(a),
-           if (!no_default[[a]]) paste0(" = ", py_default(eval(fm[[a]], baseenv()), fun, a)),
+    paste0("    ", py_names[[a]], ": ", type_of(a),
+           if (!no_default[[a]]) paste0(" = ", py_default(default_of(a), fun, a)),
            ",")
   }, "")
 
@@ -490,7 +505,7 @@ write_function <- function(fun) {
   arguments <- unlist(lapply(names(fm), function(a) {
     p <- paragraphs(items[[match(a, documented)]][[2]])
     p[1] <- sub("^(Numeric|String|Character|Logical|A logical)\\. +", "", p[1])
-    c(paste0("    ", a, " : ", type_of(a)), format_block(python_words(p, fun), "        "))
+    c(paste0("    ", py_names[[a]], " : ", type_of(a)), format_block(python_words(p, fun), "        "))
   }))
 
   title <- part("\\title")
@@ -538,7 +553,7 @@ write_function <- function(fun) {
     doc,
     if (length(fm)) c(
       paste0("    return _impl.", fun, "("),
-      paste0("        ", names(fm), "=", names(fm), ","),
+      paste0("        ", py_names, "=", py_names, ","),
       "    )"
     ) else paste0("    return _impl.", fun, "()"))
 }
@@ -554,6 +569,11 @@ if (length(unused) > 0) {
        "Update or delete the replacement:\n",
        paste0("  ", vapply(side$replacements[unused], function(r) squish(r$r), ""),
               collapse = "\n"))
+}
+gone <- setdiff(names(side$renamed), renamed_used)
+if (length(gone)) {
+  fail("python_side.yml has `renamed` for arguments that R does not have: ",
+       paste(gone, collapse = ", "), ".")
 }
 for (part in c("returns", "examples")) {
   gone <- setdiff(names(side[[part]]), exported)
@@ -582,6 +602,8 @@ api <- c(
   "",
   "    import duckdb",
   "    import pandas",
+  "    import polars",
+  "    import pyarrow.dataset",
   "",
   "__all__ = [",
   paste0('    "', exported, '",'),

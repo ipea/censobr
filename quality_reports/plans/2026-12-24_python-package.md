@@ -28,7 +28,7 @@ change in R cannot silently leave Python behind.
 | Question | Decision |
 |---|---|
 | Folders | Python starts now in `python-package/`. R stays at the repo root until rOpenSci accepts it, then moves to `r-package/` |
-| What `read_*()` returns | A DuckDB relation: a query that has not run yet, like R's Arrow Dataset. `as_data_frame=True` returns a pandas DataFrame |
+| What `read_*()` returns | A DuckDB relation: a query that has not run yet, like R's Arrow Dataset. `output="polars"` returns a polars LazyFrame, `output="arrow"` a pyarrow Dataset (a Table with labels) and `output="pandas"` a pandas DataFrame (changed on 2026-12-27; it was `as_data_frame=True`) |
 | Argument names | The same as in R, including `showProgress` |
 | Cache | Each package has its own default folder, with the same subfolders and file names, so one folder can serve both |
 | Value labels | The R code stays the source and does not change. A script exports the labels for Python, so PR #83 is not needed |
@@ -143,7 +143,7 @@ duckdb.sql("SELECT abbrev_state, V0601, sum(V0010) AS people FROM pop GROUP BY A
 | Topic | Behaviour |
 |---|---|
 | Arguments | Same names, order and defaults. `read_population(merge_households=True)` also requires `columns`. A single name can be plain text: `columns="V0601"` |
-| Memory | Data are loaded only with `as_data_frame=True`. Column selection, labels and the household merge are part of the query |
+| Memory | Data are loaded only with `output="pandas"`, or `"arrow"` with labels or the household merge. Column selection, labels and the household merge are part of the query |
 | Cache | Same `data_release_{tag}/` folders and file names. The chosen folder is remembered between sessions. `*controlado*` files are never deleted automatically |
 | `censobr_cache()` | `delete_file` takes exact file names, `"all"` or `"old"`. Returns the paths of the files left |
 | Corrupted file | A downloaded file is removed, and the user is told to run the function again. A `*controlado*` file is kept, and the user is told to import it again. A file counts as corrupted only if a separate DuckDB connection cannot read it either, so a problem with the user's connection never deletes a good file |
@@ -159,7 +159,7 @@ duckdb.sql("SELECT abbrev_state, V0601, sum(V0010) AS people FROM pop GROUP BY A
 
 | Topic | R | Python | Why |
 |---|---|---|---|
-| Lazy result | Arrow Dataset with dplyr | DuckDB relation, with SQL or its own methods; `pop.pl(lazy=True)` gives polars | On the 2022 public population file (21.5 million rows), a labelled count took 86 MB of extra memory in DuckDB and 1.1 GB in polars |
+| Lazy result | Arrow Dataset with dplyr | DuckDB relation, with SQL or its own methods; `output="polars"` gives polars | On the 2022 public population file (21.5 million rows), a labelled count took 86 MB of extra memory in DuckDB and 1.1 GB in polars |
 | Showing a result | Column names and types | The first rows, after running the query | DuckDB works this way. Rows shown in a notebook are saved in the notebook file, so a message says so when controlled data are read |
 | Result in memory | tibble, labels as text | pandas DataFrame, labels as categories | For 10 labelled columns of the same file, I estimate 25 GB at the peak as text and 0.7 GB as categories, from a test with 4 million rows |
 | Failed download or corrupted file | Message and `NULL` | Error with the same text | Proposed default 5 |
@@ -270,7 +270,7 @@ vignettes. **They do change these files outside `python-package/`:**
   as R, write Parquet under a temporary name, rename it, and delete the folder. The next import also removes
   folders left behind by a session that was killed.
 - **Dependencies**: `duckdb>=2.0.1,<3`, `pandas>=2.2`, `platformdirs>=4.0`, `requests>=2.31`, `tqdm>=4.66`. The
-  optional `censobr[polars]` adds `polars>=1.0` and `pyarrow>=15.0`, both needed for `pop.pl()`. Build with
+  optional `censobr[polars]` adds `polars>=1.0` and `censobr[arrow]` adds `pyarrow>=15.0`, for `output`. Build with
   hatchling and uv, as in geocodebr.
 
 ## Documentation and website

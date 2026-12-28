@@ -22,7 +22,10 @@ listed here with the reason. The tests check it.
 | Default cache folder | That of R | That of Python. Use `set_censobr_cache_dir()` to share one |
 | `options(censobr.keep_old_cache = TRUE)` | `options()` | `censobr.options.keep_old_cache = True` |
 | Lazy result | Arrow Dataset | DuckDB relation. Printing it shows rows, not only column names |
-| `as_data_frame = TRUE` | tibble, labels as text | pandas DataFrame, labels as unordered categories, in the order of the codes |
+| Type of the result | `as_data_frame = FALSE` or `TRUE` | `output="duckdb"`, `"polars"`, `"arrow"` or `"pandas"` |
+| `as_data_frame = TRUE`, `output="pandas"` | tibble, labels as text | pandas DataFrame, labels as unordered categories, in the order of the codes |
+| `output="arrow"` | The lazy result is an Arrow Dataset | pyarrow Dataset. With labels, a pyarrow Table, in memory, with the labels as a dictionary. With the household merge, a Dataset in memory |
+| `output="polars"` | Does not exist | polars LazyFrame, labels as an Enum, in the order of the codes |
 | `columns = character(0)` | A table with no columns | An error |
 | 1960 or 2022 warning | At every call | Once for each line of code, as Python does |
 | Household merge | Written to a temporary file | Part of the query, with nothing written |

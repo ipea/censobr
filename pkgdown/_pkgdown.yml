@@ -7,6 +7,18 @@ template:
   bootstrap: 5
   light-switch: true
 
+navbar:
+  structure:
+    left: [intro, reference, articles, python, news]
+  components:
+    python:
+      text: Python
+      menu:
+      - text: censobr in R and Python
+        href: articles/python.html
+      - text: Differences between R and Python
+        href: https://github.com/ipea/censobr/blob/main/python-package/PARITY.md
+
 reference:
   - title: "Microdata"
   - contents:

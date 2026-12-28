@@ -16,6 +16,8 @@ if TYPE_CHECKING:
 
     import duckdb
     import pandas
+    import polars
+    import pyarrow.dataset
 
 __all__ = [
     "censobr_cache",
@@ -358,11 +360,11 @@ def read_emigration(
     columns: str | list[str] | None = None,
     add_labels: str | None = None,
     merge_households: bool = False,
-    as_data_frame: bool = False,
+    output: str = "duckdb",
     showProgress: bool = True,
     cache: bool = True,
     verbose: bool = True,
-) -> duckdb.DuckDBPyRelation | pandas.DataFrame:
+) -> duckdb.DuckDBPyRelation | polars.LazyFrame | pyarrow.dataset.Dataset | pyarrow.Table | pandas.DataFrame:
     r"""Download microdata of emigration records from Brazil's census.
 
     Download microdata of emigration records from Brazil's census. Data collected in
@@ -384,10 +386,14 @@ def read_emigration(
     merge_households : bool
         Indicate whether the function should merge household variables to the output
         data. Defaults to `False`.
-    as_data_frame : bool
-        When `False` (Default), the function returns a DuckDB relation, which allows
-        users to work with larger-than-memory data. If `True`, the function returns
-        a pandas `DataFrame`, with labels as categories.
+    output : str
+        Type of the result: `"duckdb"` (default) for a DuckDB relation, `"polars"`
+        for a polars `LazyFrame`, `"arrow"` for a pyarrow `Dataset`, or `"pandas"`
+        for a pandas `DataFrame`. The first three allow users to work with
+        larger-than-memory data. `"pandas"` loads all of the selected columns to
+        memory. So does `"arrow"` with labels, which gives a pyarrow `Table`, or
+        with household variables. `"polars"` needs `pip install "censobr[polars]"`,
+        and `"arrow"` needs `pip install "censobr[arrow]"`.
     showProgress : bool
         Defaults to `True` display download progress bar. The progress bar only
         reflects only the downloading time, not the time to load the data to memory.
@@ -402,12 +408,18 @@ def read_emigration(
 
     Returns
     -------
-    `duckdb.DuckDBPyRelation | pandas.DataFrame`
+    `duckdb.DuckDBPyRelation | polars.LazyFrame | pyarrow.dataset.Dataset |
+    pyarrow.Table | pandas.DataFrame`
 
-    A DuckDB relation or a pandas `DataFrame`. A relation is a query that has not
-    run yet. Use its variable name in `duckdb.sql()`, or its own methods, such as
-    `.filter()`, `.aggregate()` and `.df()`. Printing a relation runs the query and
-    shows its first rows.
+    A DuckDB relation, a polars `LazyFrame`, a pyarrow `Dataset` (a `Table` with
+    labels) or a pandas `DataFrame`, depending on `output`. With labels, a column is
+    text in DuckDB, an `Enum` in polars, a dictionary in pyarrow and a category in
+    pandas. A `LazyFrame` is a query that has not run yet, and `.collect()` runs it.
+    A relation is also a query that has not run yet. Use its variable name in
+    `duckdb.sql()`, or its own methods, such as `.filter()`, `.aggregate()` and
+    `.df()`. Printing a relation runs the query and shows its first rows. Code with
+    several threads needs a `duckdb.cursor()` in each of them. To use tables of your
+    own DuckDB database in the same query, open it with `duckdb.sql("ATTACH ...")`.
 
     Examples
     --------
@@ -419,7 +431,7 @@ def read_emigration(
         columns=columns,
         add_labels=add_labels,
         merge_households=merge_households,
-        as_data_frame=as_data_frame,
+        output=output,
         showProgress=showProgress,
         cache=cache,
         verbose=verbose,
@@ -431,11 +443,11 @@ def read_families(
     year: int,
     columns: str | list[str] | None = None,
     add_labels: str | None = None,
-    as_data_frame: bool = False,
+    output: str = "duckdb",
     showProgress: bool = True,
     cache: bool = True,
     verbose: bool = True,
-) -> duckdb.DuckDBPyRelation | pandas.DataFrame:
+) -> duckdb.DuckDBPyRelation | polars.LazyFrame | pyarrow.dataset.Dataset | pyarrow.Table | pandas.DataFrame:
     r"""Download microdata of family records from Brazil's census.
 
     Download microdata of family records from Brazil's census. Data collected in the
@@ -452,10 +464,14 @@ def read_families(
         Whether the function should add labels to the responses of categorical
         variables. When `add_labels="pt"`, the function adds labels in Portuguese.
         Defaults to `None`.
-    as_data_frame : bool
-        When `False` (Default), the function returns a DuckDB relation, which allows
-        users to work with larger-than-memory data. If `True`, the function returns
-        a pandas `DataFrame`, with labels as categories.
+    output : str
+        Type of the result: `"duckdb"` (default) for a DuckDB relation, `"polars"`
+        for a polars `LazyFrame`, `"arrow"` for a pyarrow `Dataset`, or `"pandas"`
+        for a pandas `DataFrame`. The first three allow users to work with
+        larger-than-memory data. `"pandas"` loads all of the selected columns to
+        memory. So does `"arrow"` with labels, which gives a pyarrow `Table`, or
+        with household variables. `"polars"` needs `pip install "censobr[polars]"`,
+        and `"arrow"` needs `pip install "censobr[arrow]"`.
     showProgress : bool
         Defaults to `True` display download progress bar. The progress bar only
         reflects only the downloading time, not the time to load the data to memory.
@@ -470,12 +486,18 @@ def read_families(
 
     Returns
     -------
-    `duckdb.DuckDBPyRelation | pandas.DataFrame`
+    `duckdb.DuckDBPyRelation | polars.LazyFrame | pyarrow.dataset.Dataset |
+    pyarrow.Table | pandas.DataFrame`
 
-    A DuckDB relation or a pandas `DataFrame`. A relation is a query that has not
-    run yet. Use its variable name in `duckdb.sql()`, or its own methods, such as
-    `.filter()`, `.aggregate()` and `.df()`. Printing a relation runs the query and
-    shows its first rows.
+    A DuckDB relation, a polars `LazyFrame`, a pyarrow `Dataset` (a `Table` with
+    labels) or a pandas `DataFrame`, depending on `output`. With labels, a column is
+    text in DuckDB, an `Enum` in polars, a dictionary in pyarrow and a category in
+    pandas. A `LazyFrame` is a query that has not run yet, and `.collect()` runs it.
+    A relation is also a query that has not run yet. Use its variable name in
+    `duckdb.sql()`, or its own methods, such as `.filter()`, `.aggregate()` and
+    `.df()`. Printing a relation runs the query and shows its first rows. Code with
+    several threads needs a `duckdb.cursor()` in each of them. To use tables of your
+    own DuckDB database in the same query, open it with `duckdb.sql("ATTACH ...")`.
 
     Examples
     --------
@@ -486,7 +508,7 @@ def read_families(
         year=year,
         columns=columns,
         add_labels=add_labels,
-        as_data_frame=as_data_frame,
+        output=output,
         showProgress=showProgress,
         cache=cache,
         verbose=verbose,
@@ -498,11 +520,11 @@ def read_households(
     year: int,
     columns: str | list[str] | None = None,
     add_labels: str | None = None,
-    as_data_frame: bool = False,
+    output: str = "duckdb",
     showProgress: bool = True,
     cache: bool = True,
     verbose: bool = True,
-) -> duckdb.DuckDBPyRelation | pandas.DataFrame:
+) -> duckdb.DuckDBPyRelation | polars.LazyFrame | pyarrow.dataset.Dataset | pyarrow.Table | pandas.DataFrame:
     r"""Download microdata of household records from Brazil's census.
 
     Download microdata of household records from Brazil's census. Data collected in
@@ -520,10 +542,14 @@ def read_households(
         Whether the function should add labels to the responses of categorical
         variables. When `add_labels="pt"`, the function adds labels in Portuguese.
         Defaults to `None`.
-    as_data_frame : bool
-        When `False` (Default), the function returns a DuckDB relation, which allows
-        users to work with larger-than-memory data. If `True`, the function returns
-        a pandas `DataFrame`, with labels as categories.
+    output : str
+        Type of the result: `"duckdb"` (default) for a DuckDB relation, `"polars"`
+        for a polars `LazyFrame`, `"arrow"` for a pyarrow `Dataset`, or `"pandas"`
+        for a pandas `DataFrame`. The first three allow users to work with
+        larger-than-memory data. `"pandas"` loads all of the selected columns to
+        memory. So does `"arrow"` with labels, which gives a pyarrow `Table`, or
+        with household variables. `"polars"` needs `pip install "censobr[polars]"`,
+        and `"arrow"` needs `pip install "censobr[arrow]"`.
     showProgress : bool
         Defaults to `True` display download progress bar. The progress bar only
         reflects only the downloading time, not the time to load the data to memory.
@@ -538,12 +564,18 @@ def read_households(
 
     Returns
     -------
-    `duckdb.DuckDBPyRelation | pandas.DataFrame`
+    `duckdb.DuckDBPyRelation | polars.LazyFrame | pyarrow.dataset.Dataset |
+    pyarrow.Table | pandas.DataFrame`
 
-    A DuckDB relation or a pandas `DataFrame`. A relation is a query that has not
-    run yet. Use its variable name in `duckdb.sql()`, or its own methods, such as
-    `.filter()`, `.aggregate()` and `.df()`. Printing a relation runs the query and
-    shows its first rows.
+    A DuckDB relation, a polars `LazyFrame`, a pyarrow `Dataset` (a `Table` with
+    labels) or a pandas `DataFrame`, depending on `output`. With labels, a column is
+    text in DuckDB, an `Enum` in polars, a dictionary in pyarrow and a category in
+    pandas. A `LazyFrame` is a query that has not run yet, and `.collect()` runs it.
+    A relation is also a query that has not run yet. Use its variable name in
+    `duckdb.sql()`, or its own methods, such as `.filter()`, `.aggregate()` and
+    `.df()`. Printing a relation runs the query and shows its first rows. Code with
+    several threads needs a `duckdb.cursor()` in each of them. To use tables of your
+    own DuckDB database in the same query, open it with `duckdb.sql("ATTACH ...")`.
 
     1960 Census
     -----------
@@ -581,7 +613,7 @@ def read_households(
         year=year,
         columns=columns,
         add_labels=add_labels,
-        as_data_frame=as_data_frame,
+        output=output,
         showProgress=showProgress,
         cache=cache,
         verbose=verbose,
@@ -594,11 +626,11 @@ def read_mortality(
     columns: str | list[str] | None = None,
     add_labels: str | None = None,
     merge_households: bool = False,
-    as_data_frame: bool = False,
+    output: str = "duckdb",
     showProgress: bool = True,
     cache: bool = True,
     verbose: bool = True,
-) -> duckdb.DuckDBPyRelation | pandas.DataFrame:
+) -> duckdb.DuckDBPyRelation | polars.LazyFrame | pyarrow.dataset.Dataset | pyarrow.Table | pandas.DataFrame:
     r"""Download microdata of death records from Brazil's census.
 
     Download microdata of death records from Brazil's census. Data collected in the
@@ -620,10 +652,14 @@ def read_mortality(
     merge_households : bool
         Indicate whether the function should merge household variables to the output
         data. Defaults to `False`.
-    as_data_frame : bool
-        When `False` (Default), the function returns a DuckDB relation, which allows
-        users to work with larger-than-memory data. If `True`, the function returns
-        a pandas `DataFrame`, with labels as categories.
+    output : str
+        Type of the result: `"duckdb"` (default) for a DuckDB relation, `"polars"`
+        for a polars `LazyFrame`, `"arrow"` for a pyarrow `Dataset`, or `"pandas"`
+        for a pandas `DataFrame`. The first three allow users to work with
+        larger-than-memory data. `"pandas"` loads all of the selected columns to
+        memory. So does `"arrow"` with labels, which gives a pyarrow `Table`, or
+        with household variables. `"polars"` needs `pip install "censobr[polars]"`,
+        and `"arrow"` needs `pip install "censobr[arrow]"`.
     showProgress : bool
         Defaults to `True` display download progress bar. The progress bar only
         reflects only the downloading time, not the time to load the data to memory.
@@ -638,12 +674,18 @@ def read_mortality(
 
     Returns
     -------
-    `duckdb.DuckDBPyRelation | pandas.DataFrame`
+    `duckdb.DuckDBPyRelation | polars.LazyFrame | pyarrow.dataset.Dataset |
+    pyarrow.Table | pandas.DataFrame`
 
-    A DuckDB relation or a pandas `DataFrame`. A relation is a query that has not
-    run yet. Use its variable name in `duckdb.sql()`, or its own methods, such as
-    `.filter()`, `.aggregate()` and `.df()`. Printing a relation runs the query and
-    shows its first rows.
+    A DuckDB relation, a polars `LazyFrame`, a pyarrow `Dataset` (a `Table` with
+    labels) or a pandas `DataFrame`, depending on `output`. With labels, a column is
+    text in DuckDB, an `Enum` in polars, a dictionary in pyarrow and a category in
+    pandas. A `LazyFrame` is a query that has not run yet, and `.collect()` runs it.
+    A relation is also a query that has not run yet. Use its variable name in
+    `duckdb.sql()`, or its own methods, such as `.filter()`, `.aggregate()` and
+    `.df()`. Printing a relation runs the query and shows its first rows. Code with
+    several threads needs a `duckdb.cursor()` in each of them. To use tables of your
+    own DuckDB database in the same query, open it with `duckdb.sql("ATTACH ...")`.
 
     Examples
     --------
@@ -655,7 +697,7 @@ def read_mortality(
         columns=columns,
         add_labels=add_labels,
         merge_households=merge_households,
-        as_data_frame=as_data_frame,
+        output=output,
         showProgress=showProgress,
         cache=cache,
         verbose=verbose,
@@ -667,12 +709,12 @@ def read_population(
     year: int,
     columns: str | list[str] | None = None,
     add_labels: str | None = None,
-    as_data_frame: bool = False,
+    output: str = "duckdb",
     showProgress: bool = True,
     cache: bool = True,
     verbose: bool = True,
     merge_households: bool = False,
-) -> duckdb.DuckDBPyRelation | pandas.DataFrame:
+) -> duckdb.DuckDBPyRelation | polars.LazyFrame | pyarrow.dataset.Dataset | pyarrow.Table | pandas.DataFrame:
     r"""Download microdata of population records from Brazil's census.
 
     Download microdata of population records from Brazil's census. Data collected in
@@ -692,10 +734,14 @@ def read_population(
         Whether the function should add labels to the responses of categorical
         variables. When `add_labels="pt"`, the function adds labels in Portuguese.
         Defaults to `None`.
-    as_data_frame : bool
-        When `False` (Default), the function returns a DuckDB relation, which allows
-        users to work with larger-than-memory data. If `True`, the function returns
-        a pandas `DataFrame`, with labels as categories.
+    output : str
+        Type of the result: `"duckdb"` (default) for a DuckDB relation, `"polars"`
+        for a polars `LazyFrame`, `"arrow"` for a pyarrow `Dataset`, or `"pandas"`
+        for a pandas `DataFrame`. The first three allow users to work with
+        larger-than-memory data. `"pandas"` loads all of the selected columns to
+        memory. So does `"arrow"` with labels, which gives a pyarrow `Table`, or
+        with household variables. `"polars"` needs `pip install "censobr[polars]"`,
+        and `"arrow"` needs `pip install "censobr[arrow]"`.
     showProgress : bool
         Defaults to `True` display download progress bar. The progress bar only
         reflects only the downloading time, not the time to load the data to memory.
@@ -715,12 +761,18 @@ def read_population(
 
     Returns
     -------
-    `duckdb.DuckDBPyRelation | pandas.DataFrame`
+    `duckdb.DuckDBPyRelation | polars.LazyFrame | pyarrow.dataset.Dataset |
+    pyarrow.Table | pandas.DataFrame`
 
-    A DuckDB relation or a pandas `DataFrame`. A relation is a query that has not
-    run yet. Use its variable name in `duckdb.sql()`, or its own methods, such as
-    `.filter()`, `.aggregate()` and `.df()`. Printing a relation runs the query and
-    shows its first rows.
+    A DuckDB relation, a polars `LazyFrame`, a pyarrow `Dataset` (a `Table` with
+    labels) or a pandas `DataFrame`, depending on `output`. With labels, a column is
+    text in DuckDB, an `Enum` in polars, a dictionary in pyarrow and a category in
+    pandas. A `LazyFrame` is a query that has not run yet, and `.collect()` runs it.
+    A relation is also a query that has not run yet. Use its variable name in
+    `duckdb.sql()`, or its own methods, such as `.filter()`, `.aggregate()` and
+    `.df()`. Printing a relation runs the query and shows its first rows. Code with
+    several threads needs a `duckdb.cursor()` in each of them. To use tables of your
+    own DuckDB database in the same query, open it with `duckdb.sql("ATTACH ...")`.
 
     Notes
     -----
@@ -776,7 +828,7 @@ def read_population(
         year=year,
         columns=columns,
         add_labels=add_labels,
-        as_data_frame=as_data_frame,
+        output=output,
         showProgress=showProgress,
         cache=cache,
         verbose=verbose,
@@ -788,11 +840,11 @@ def read_population(
 def read_tracts(
     year: int,
     dataset: str,
-    as_data_frame: bool = False,
+    output: str = "duckdb",
     showProgress: bool = True,
     cache: bool = True,
     verbose: bool = True,
-) -> duckdb.DuckDBPyRelation | pandas.DataFrame:
+) -> duckdb.DuckDBPyRelation | polars.LazyFrame | pyarrow.dataset.Dataset | pandas.DataFrame:
     r"""Download census tract-level data from Brazil's censuses.
 
     Download census tract-level aggregate data from Brazil's censuses.
@@ -829,10 +881,14 @@ def read_tracts(
         - `data_dictionary(year=2000, dataset="tracts")`,
         - `data_dictionary(year=2010, dataset="tracts")`,
         - `data_dictionary(year=2022, dataset="tracts")`.
-    as_data_frame : bool
-        When `False` (Default), the function returns a DuckDB relation, which allows
-        users to work with larger-than-memory data. If `True`, the function returns
-        a pandas `DataFrame`, with labels as categories.
+    output : str
+        Type of the result: `"duckdb"` (default) for a DuckDB relation, `"polars"`
+        for a polars `LazyFrame`, `"arrow"` for a pyarrow `Dataset`, or `"pandas"`
+        for a pandas `DataFrame`. The first three allow users to work with
+        larger-than-memory data. `"pandas"` loads all of the selected columns to
+        memory. So does `"arrow"` with labels, which gives a pyarrow `Table`, or
+        with household variables. `"polars"` needs `pip install "censobr[polars]"`,
+        and `"arrow"` needs `pip install "censobr[arrow]"`.
     showProgress : bool
         Defaults to `True` display download progress bar. The progress bar only
         reflects only the downloading time, not the time to load the data to memory.
@@ -847,27 +903,41 @@ def read_tracts(
 
     Returns
     -------
-    `duckdb.DuckDBPyRelation | pandas.DataFrame`
+    `duckdb.DuckDBPyRelation | polars.LazyFrame | pyarrow.dataset.Dataset |
+    pandas.DataFrame`
 
-    A DuckDB relation or a pandas `DataFrame`. A relation is a query that has not
-    run yet. Use its variable name in `duckdb.sql()`, or its own methods, such as
-    `.filter()`, `.aggregate()` and `.df()`. Printing a relation runs the query and
-    shows its first rows.
+    A DuckDB relation, a polars `LazyFrame`, a pyarrow `Dataset` (a `Table` with
+    labels) or a pandas `DataFrame`, depending on `output`. With labels, a column is
+    text in DuckDB, an `Enum` in polars, a dictionary in pyarrow and a category in
+    pandas. A `LazyFrame` is a query that has not run yet, and `.collect()` runs it.
+    A relation is also a query that has not run yet. Use its variable name in
+    `duckdb.sql()`, or its own methods, such as `.filter()`, `.aggregate()` and
+    `.df()`. Printing a relation runs the query and shows its first rows. Code with
+    several threads needs a `duckdb.cursor()` in each of them. To use tables of your
+    own DuckDB database in the same query, open it with `duckdb.sql("ATTACH ...")`.
 
     Examples
     --------
     >>> import censobr
     >>> # a DuckDB relation
     >>> tracts = censobr.read_tracts(year=2022, dataset="Domicilio", showProgress=False)
+    >>> # a polars LazyFrame
+    >>> tracts = censobr.read_tracts(
+    ...     year=2010, dataset="Basico", output="polars", showProgress=False
+    ... )
+    >>> # a pyarrow Dataset
+    >>> tracts = censobr.read_tracts(
+    ...     year=2010, dataset="Basico", output="arrow", showProgress=False
+    ... )
     >>> # a pandas DataFrame
     >>> tracts = censobr.read_tracts(
-    ...     year=2010, dataset="Basico", as_data_frame=True, showProgress=False
+    ...     year=2010, dataset="Basico", output="pandas", showProgress=False
     ... )
     """
     return _impl.read_tracts(
         year=year,
         dataset=dataset,
-        as_data_frame=as_data_frame,
+        output=output,
         showProgress=showProgress,
         cache=cache,
         verbose=verbose,

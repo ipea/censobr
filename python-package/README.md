@@ -2,8 +2,8 @@
 
 Download microdata, census tract data and documentation of Brazil's population
 censuses, from 1960 to 2022. This is the Python version of the R package
-[censobr](https://github.com/ipea/censobr), with the same functions, arguments
-and data.
+[censobr](https://github.com/ipea/censobr), with the same functions and data, and
+almost the same arguments.
 
 **This is a test version.** Functions may still change before version 0.1.0.
 
@@ -43,8 +43,20 @@ means, use `censobr.data_dictionary(2010, "microdata")`.
 
 `read_*()` functions return a [DuckDB](https://duckdb.org/docs/stable/clients/python/overview)
 relation: a query that has not run yet. This way, you can work with data larger
-than the memory of your computer. For a pandas `DataFrame`, use
-`as_data_frame=True`, and choose `columns` to keep it small.
+than the memory of your computer. The argument `output` gives other types:
+
+| `output` | Result | In memory? |
+|---|---|---|
+| `"duckdb"` (default) | DuckDB relation | No, until you call e.g. `.df()` |
+| `"polars"` | polars `LazyFrame` | No, until you call `.collect()` |
+| `"arrow"` | pyarrow `Dataset` | No, until you call e.g. `.to_table()` |
+| `"arrow"` with `add_labels` | pyarrow `Table` | Yes, so choose `columns` to keep it small |
+| `"pandas"` | pandas `DataFrame` | Yes, so choose `columns` to keep it small |
+
+With `output="arrow"` and `merge_households=True`, the data are always in memory.
+
+Two of these options need another package: `pip install "censobr[polars]"` or
+`pip install "censobr[arrow]"`.
 
 ## Functions
 
@@ -58,6 +70,9 @@ than the memory of your computer. For a pandas `DataFrame`, use
 
 Differences from R are listed in
 [PARITY.md](https://github.com/ipea/censobr/blob/main/python-package/PARITY.md).
+
+For more examples, with R and Python side by side, see the
+[article on the website](https://ipea.github.io/censobr/dev/articles/python.html).
 
 ## Citation
 

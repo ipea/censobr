@@ -60,7 +60,7 @@ jobs:
         run: >
           uv run --isolated --no-project
           --resolution lowest-direct
-          --with ./python-package --with 'pytest>=8.0' --with 'pyyaml>=6.0'
+          --with './python-package[arrow,polars]' --with 'pytest>=8.0' --with 'pyyaml>=6.0'
           pytest -c python-package/pyproject.toml python-package/tests
 
       # from the root, so that the report has the paths codecov.yml expects

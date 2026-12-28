@@ -33,14 +33,15 @@ def test_help_text(name):
 
 def test_signature_is_the_one_of_r():
     # written by hand on purpose: `merge_households` comes last here, and
-    # fourth in read_mortality(), as in R
+    # fourth in read_mortality(), as in R. `output` is `as_data_frame` in R
     population = inspect.signature(censobr.read_population).parameters
     assert list(population) == [
-        "year", "columns", "add_labels", "as_data_frame", "showProgress",
+        "year", "columns", "add_labels", "output", "showProgress",
         "cache", "verbose", "merge_households",
     ]  # fmt: skip
     assert population["year"].default is inspect.Parameter.empty
     assert population["columns"].default is None
+    assert population["output"].default == "duckdb"
     assert population["showProgress"].default is True
     assert population["merge_households"].default is False
     assert list(inspect.signature(censobr.read_mortality).parameters)[3] == (

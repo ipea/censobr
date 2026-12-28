@@ -26,13 +26,16 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
+arrow = [
+    { name = "pyarrow" },
+]
 polars = [
     { name = "polars" },
-    { name = "pyarrow" },
 ]
 
 [package.dev-dependencies]
 dev = [
+    { name = "censobr", extra = ["arrow", "polars"] },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "pyyaml" },
@@ -44,14 +47,15 @@ requires-dist = [
     { name = "pandas", specifier = ">=2.2" },
     { name = "platformdirs", specifier = ">=4.0" },
     { name = "polars", marker = "extra == 'polars'", specifier = ">=1.0" },
-    { name = "pyarrow", marker = "extra == 'polars'", specifier = ">=15.0" },
+    { name = "pyarrow", marker = "extra == 'arrow'", specifier = ">=15.0" },
     { name = "requests", specifier = ">=2.31" },
     { name = "tqdm", specifier = ">=4.66" },
 ]
-provides-extras = ["polars"]
+provides-extras = ["arrow", "polars"]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "censobr", extras = ["arrow", "polars"] },
     { name = "pytest", specifier = ">=8.0" },
     { name = "pytest-cov", specifier = ">=6.0" },
     { name = "pyyaml", specifier = ">=6.0" },

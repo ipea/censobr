@@ -33,10 +33,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-polars = ["polars>=1.0", "pyarrow>=15.0"]
+arrow = ["pyarrow>=15.0"]
+polars = ["polars>=1.0"]
 
 [dependency-groups]
-dev = ["pytest>=8.0", "pytest-cov>=6.0", "pyyaml>=6.0"]
+dev = ["censobr[arrow,polars]", "pytest>=8.0", "pytest-cov>=6.0", "pyyaml>=6.0"]
 
 [project.urls]
 Homepage = "https://ipea.github.io/censobr/"
@@ -52,8 +53,9 @@ include = ["censobr", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--strict-markers -m 'not r_parity and not network'"
+addopts = "--strict-markers -m 'not r_parity and not network and not article'"
 markers = [
   "r_parity: runs the same call in R and in Python (needs R and the R package)",
   "network: downloads small real files",
+  "article: runs the code of the website article (about 1 GB of downloads)",
 ]

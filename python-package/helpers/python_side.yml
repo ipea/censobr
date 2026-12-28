@@ -10,7 +10,7 @@ types:
   year: int
   columns: str | list[str] | None
   add_labels: str | None
-  as_data_frame: bool
+  output: str
   showProgress: bool
   cache: bool
   verbose: bool
@@ -23,14 +23,19 @@ types:
   path: str | Path | None
   zip_path: str | Path
 
+# Arguments with another name and default in Python. The script stops if R no
+# longer has them
+renamed:
+  as_data_frame: {name: output, default: duckdb}
+
 # Types of the results
 returns:
-  read_population: duckdb.DuckDBPyRelation | pandas.DataFrame
-  read_households: duckdb.DuckDBPyRelation | pandas.DataFrame
-  read_families: duckdb.DuckDBPyRelation | pandas.DataFrame
-  read_mortality: duckdb.DuckDBPyRelation | pandas.DataFrame
-  read_emigration: duckdb.DuckDBPyRelation | pandas.DataFrame
-  read_tracts: duckdb.DuckDBPyRelation | pandas.DataFrame
+  read_population: duckdb.DuckDBPyRelation | polars.LazyFrame | pyarrow.dataset.Dataset | pyarrow.Table | pandas.DataFrame
+  read_households: duckdb.DuckDBPyRelation | polars.LazyFrame | pyarrow.dataset.Dataset | pyarrow.Table | pandas.DataFrame
+  read_families: duckdb.DuckDBPyRelation | polars.LazyFrame | pyarrow.dataset.Dataset | pyarrow.Table | pandas.DataFrame
+  read_mortality: duckdb.DuckDBPyRelation | polars.LazyFrame | pyarrow.dataset.Dataset | pyarrow.Table | pandas.DataFrame
+  read_emigration: duckdb.DuckDBPyRelation | polars.LazyFrame | pyarrow.dataset.Dataset | pyarrow.Table | pandas.DataFrame
+  read_tracts: duckdb.DuckDBPyRelation | polars.LazyFrame | pyarrow.dataset.Dataset | pandas.DataFrame
   data_dictionary: str
   questionnaire: str
   interview_manual: str
@@ -46,18 +51,29 @@ returns:
 replacements:
   # results
   - r: >-
-      the function returns an Arrow Dataset, which allows users to work with
-      larger-than-memory data. If `True`, the function returns `data.frame`.
+      When `False` (Default), the function returns an Arrow Dataset, which allows
+      users to work with larger-than-memory data. If `True`, the function returns
+      `data.frame`.
     python: >-
-      the function returns a DuckDB relation, which allows users to work with
-      larger-than-memory data. If `True`, the function returns a pandas
-      `DataFrame`, with labels as categories.
+      Type of the result: `"duckdb"` (default) for a DuckDB relation, `"polars"`
+      for a polars `LazyFrame`, `"arrow"` for a pyarrow `Dataset`, or `"pandas"`
+      for a pandas `DataFrame`. The first three allow users to work with
+      larger-than-memory data. `"pandas"` loads all of the selected columns to
+      memory. So does `"arrow"` with labels, which gives a pyarrow `Table`, or with
+      household variables. `"polars"` needs `pip install "censobr[polars]"`, and `"arrow"`
+      needs `pip install "censobr[arrow]"`.
   - r: An arrow `Dataset` or a `"data.frame"` object.
     python: >-
-      A DuckDB relation or a pandas `DataFrame`. A relation is a query that has
-      not run yet. Use its variable name in `duckdb.sql()`, or its own methods,
+      A DuckDB relation, a polars `LazyFrame`, a pyarrow `Dataset` (a `Table` with
+      labels) or a pandas `DataFrame`, depending on `output`. With labels, a column is text in DuckDB,
+      an `Enum` in polars, a dictionary in pyarrow and a category in pandas. A
+      `LazyFrame` is a query that has not run yet,
+      and `.collect()` runs it. A relation is also a query that has not run yet.
+      Use its variable name in `duckdb.sql()`, or its own methods,
       such as `.filter()`, `.aggregate()` and `.df()`. Printing a relation runs
-      the query and shows its first rows.
+      the query and shows its first rows. Code with several threads needs a
+      `duckdb.cursor()` in each of them. To use tables of your own DuckDB
+      database in the same query, open it with `duckdb.sql("ATTACH ...")`.
   - r: >-
       When `verbose=True` and the session is interactive, the file is also
       opened and the path is returned invisibly.
@@ -127,7 +143,8 @@ r_only_words:
   - "::"
   - <-
   - data\.frame
-  - "[Aa]rrow"
+  - \bArrow\b
+  - "`arrow"
   - dplyr
   - \boptions\(
   - vignette\(
@@ -164,9 +181,17 @@ examples:
     >>> import censobr
     >>> # a DuckDB relation
     >>> tracts = censobr.read_tracts(year=2022, dataset="Domicilio", showProgress=False)
+    >>> # a polars LazyFrame
+    >>> tracts = censobr.read_tracts(
+    ...     year=2010, dataset="Basico", output="polars", showProgress=False
+    ... )
+    >>> # a pyarrow Dataset
+    >>> tracts = censobr.read_tracts(
+    ...     year=2010, dataset="Basico", output="arrow", showProgress=False
+    ... )
     >>> # a pandas DataFrame
     >>> tracts = censobr.read_tracts(
-    ...     year=2010, dataset="Basico", as_data_frame=True, showProgress=False
+    ...     year=2010, dataset="Basico", output="pandas", showProgress=False
     ... )
   data_dictionary: |
     >>> import censobr
